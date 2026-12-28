@@ -192,3 +192,43 @@ a pool using only the keyboard.
 
 **Check by hand:** load the example and read the drafts as a League player would. Then
 press "New series" and Escape: nothing should change.
+
+## 7. Draft plans: the rules
+
+> Read AGENTS.md. Build the rules and the saved store for draft plans. No screen yet: that
+> is the next task. Skip the plan.
+>
+> A draft plan is one line a coach prepares before a series: "If they ban Orianna, Lulit
+> picks Syndra, or else Viktor." Plans belong to the whole series, and any plan can be
+> checked against any game.
+>
+> In `src/rules/draftPlans.ts`:
+> - `DraftPlan`: `id`, `trigger` (`kind` is `ban` or `pick`, plus a `champion`; it is
+>   always something the opponent does), `role` (a `PlayerRole`), and `answers`, a list of
+>   champions with the best first.
+> - `checkPlan(series, gameIndex, plan)` returns a state, the best answer still possible,
+>   and the reason for each answer that is not possible.
+> - An answer is possible when we have an empty pick turn in that game where `findProblem`
+>   returns null. The trigger can still happen when the opponent has an empty turn of that
+>   kind where `findProblem` returns null. Use `findProblem`; don't write new lock rules.
+> - A reason is the `Problem` from `findProblem`, or `no-picks-left` when all five of our
+>   picks are filled.
+>
+> States, checked in this order:
+> 1. `not-needed`: the trigger has not happened in this game and can't any more.
+> 2. `done`: the trigger happened and we picked one of the answers in this game.
+> 3. `impossible`: no answer is possible.
+> 4. `now`: the trigger happened and an answer is possible.
+> 5. `ready`: the trigger can still happen and an answer is possible.
+>
+> In `src/store/planStore.ts`, saved like the pools under `fearless-draft-room-plans`:
+> `addPlan`, `updatePlan`, `removePlan` and `replacePlans`. Refuse a plan with no answers,
+> with the same answer twice, or with the trigger champion as an answer. "New series"
+> keeps the plans.
+>
+> Test every state, both kinds of trigger, a second answer taking over when the first is
+> locked, hard and soft Fearless, a game where they pick first, and that correcting an
+> earlier game brings a plan back. Run the tests and the build when you finish.
+
+**Check by hand:** nothing to see yet. Read the test names: they should sound like a coach
+talking.

@@ -1,6 +1,21 @@
 import { DRAFT_ORDER, createSeries, placeChampion, teamOnTurn } from '../rules'
-import type { ChampionId, PlayerPool, PlayerRole, Series } from '../rules'
-import { CHAMPIONS } from './champions'
+import type { ChampionId, PlayerPool, PlayerRole, Series, Team } from '../rules'
+
+const exampleBans: Record<Team, readonly ChampionId[]> = {
+  us: ['Yone', 'Skarner', 'Aurora', 'Draven', 'Thresh'],
+  them: ['Ambessa', 'Sylas', 'Camille', 'Caitlyn', 'Zeri'],
+}
+
+const examplePicks: readonly Record<Team, readonly ChampionId[]>[] = [
+  {
+    us: ['Vi', 'Ahri', 'Renekton', 'Jinx', 'Rell'],
+    them: ['Taliyah', 'Varus', 'LeeSin', 'Jax', 'Braum'],
+  },
+  {
+    us: ['Azir', 'Maokai', 'Gnar', 'Ashe', 'Leona'],
+    them: ['Lucian', 'Nami', 'Nocturne', 'Galio', 'Rumble'],
+  },
+]
 
 const playerPool = (
   role: PlayerRole,
@@ -27,36 +42,21 @@ export function createExample(): {
     bot: playerPool('bot', 'Dawit', ['Jinx', 'Kaisa', 'Ezreal'], ['Ashe', 'Xayah']),
     support: playerPool('support', 'Hana', ['Rell', 'Nautilus', 'Rakan'], ['Leona', 'Alistar']),
   }
-  const poolChampions = new Set(
-    Object.values(pools).flatMap((pool) => pool.champions.map((entry) => entry.champion)),
-  )
-  const draftChampions = CHAMPIONS
-    .map(({ id }) => id)
-    .filter((champion) => !poolChampions.has(champion))
-  const requiredDraftChampions = DRAFT_ORDER.length * 2 - 2
-  if (draftChampions.length < requiredDraftChampions) {
-    throw new Error(`The champion catalog needs ${requiredDraftChampions} unique champions for the example draft`)
-  }
-
-  let nextDraftChampion = 0
-  const takeDraftChampion = () => {
-    const champion = draftChampions[nextDraftChampion]
-    if (!champion) throw new Error('The example draft ran out of unique champions')
-    nextDraftChampion += 1
-    return champion
-  }
-
   let series = createSeries(5, 'hard')
   for (let gameIndex = 0; gameIndex < 2; gameIndex += 1) {
-    let ourPickNumber = 0
+    const teamTurnCounts: Record<Team, { ban: number; pick: number }> = {
+      us: { ban: 0, pick: 0 },
+      them: { ban: 0, pick: 0 },
+    }
     for (let turnIndex = 0; turnIndex < DRAFT_ORDER.length; turnIndex += 1) {
       const turn = DRAFT_ORDER[turnIndex]!
       const team = teamOnTurn(series.games[gameIndex]!, turnIndex)
-      const champion = turn.kind === 'pick' && team === 'us' && ourPickNumber === 0
-        ? gameIndex === 0 ? 'Ahri' : 'Azir'
-        : takeDraftChampion()
-
-      if (turn.kind === 'pick' && team === 'us') ourPickNumber += 1
+      const teamTurnCountsForKind = teamTurnCounts[team][turn.kind]
+      const champion = turn.kind === 'ban'
+        ? exampleBans[team][teamTurnCountsForKind]
+        : examplePicks[gameIndex]?.[team][teamTurnCountsForKind]
+      if (!champion) throw new Error(`The example draft is missing ${team}'s ${turn.kind} ${teamTurnCountsForKind + 1}`)
+      teamTurnCounts[team][turn.kind] += 1
 
       const placement = placeChampion(series, gameIndex, turnIndex, champion)
       if (!placement.ok) {

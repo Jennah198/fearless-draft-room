@@ -577,7 +577,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   place-items: center;
   border: 1px solid currentColor;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   line-height: 1;
   vertical-align: -2px;
@@ -611,6 +611,62 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .pool-health-cell.is-low:hover { border-color: #b4874d; background: #332a1c; }
 .pool-health-cell.is-out:hover { border-color: #b96660; background: #382324; }
 .pool-health-cell.is-ok:hover { border-color: #52716c; background: #222b2b; }
+
+dialog.confirmation-dialog:not([open]) { display: none; }
+
+dialog.confirmation-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(440px, calc(100vw - 32px));
+  max-width: none;
+  margin: auto;
+  border: 1px solid #354342;
+  border-radius: 10px;
+  padding: 18px;
+  background: #1a2222;
+  color: #e8ecec;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .5);
+}
+
+dialog.confirmation-dialog::backdrop { background: rgba(5, 9, 10, .78); }
+
+.confirmation-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.confirmation-dialog p {
+  margin: 8px 0 18px;
+  color: #b6c2c0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirmation-actions button {
+  min-height: 34px;
+  border: 1px solid #405452;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.confirmation-keep {
+  background: #202728;
+  color: #c4cfcd;
+}
+
+.confirmation-proceed {
+  background: #283936;
+  color: #f0f5f3;
+}
 
 dialog.pool-details:not([open]) { display: none; }
 

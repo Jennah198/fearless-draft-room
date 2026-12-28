@@ -13,6 +13,7 @@ import {
   type Team,
 } from '../../rules'
 import { championById, championImage, searchChampions, type Champion } from '../../data/champions'
+import { ConfirmationDialog, type ConfirmationRequest } from '../../components/ConfirmationDialog'
 import { useSeriesStore } from '../../store/seriesStore'
 import { PoolHealth } from '../pool-health/PoolHealth'
 import { resetDraftsIfConfirmed } from './seriesWorkflow'
@@ -202,6 +203,7 @@ export function SeriesBoard() {
   const placeChampionAt = useSeriesStore((state) => state.placeChampionAt)
   const clearTurnAt = useSeriesStore((state) => state.clearTurnAt)
   const [active, setActive] = useState<ActiveTurn | null>(null)
+  const [confirmation, setConfirmation] = useState<ConfirmationRequest | null>(null)
   const turnButtons = useRef(new Map<string, HTMLButtonElement>())
   const conflicts = useMemo(() => findConflicts(series), [series])
   const conflictByTurn = useMemo(
@@ -323,7 +325,13 @@ export function SeriesBoard() {
           </label>
           <button
             className="new-series-button"
-            onClick={() => resetDraftsIfConfirmed((message) => window.confirm(message), resetDrafts)}
+            onClick={(event) => setConfirmation({
+              title: 'Start a new series?',
+              message: 'This clears all draft entries, including hidden games. Pools and series settings will be kept.',
+              confirmLabel: 'Start a new series',
+              opener: event.currentTarget,
+              onConfirm: () => resetDraftsIfConfirmed(() => true, resetDrafts),
+            })}
             type="button"
           >
             New series
@@ -388,7 +396,7 @@ export function SeriesBoard() {
         ))}
       </section>
 
-      <PoolHealth />
+      <PoolHealth onRequestConfirmation={(request) => setConfirmation(request)} />
 
       <footer className="page-footer">
         <p><span className="legend-dot">!</span> Conflicts stay on the board. Focus a filled turn and press Backspace to clear it.</p>
@@ -396,6 +404,7 @@ export function SeriesBoard() {
       </footer>
 
       {active && <ChampionPicker active={active} onClose={closePicker} onPlace={placeChampion} series={series} />}
+      <ConfirmationDialog onClose={() => setConfirmation(null)} request={confirmation} />
     </div>
   )
 }

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { mostUrgentPoolProblem, type PoolHealthCell } from './urgency'
+import { mostUrgentPoolProblem, poolHealthHeadline, type PoolHealthCell } from './urgency'
 import {
   DRAFT_ORDER,
+  PLAYER_ROLES,
   createSeries,
   poolHealth,
   teamOnTurn,
@@ -32,6 +33,13 @@ const cell = (
   playerName: role[0]!.toUpperCase() + role.slice(1),
   gameIndex,
   result: health(state, champion),
+})
+
+const readyCell = (role: PoolHealthCell['role'], gameIndex: number): PoolHealthCell => ({
+  role,
+  playerName: role[0]!.toUpperCase() + role.slice(1),
+  gameIndex,
+  result: { ...health('ok'), counts: { comfort: 2, playable: 0 } },
 })
 
 function seriesWithPickCounts(
@@ -87,6 +95,26 @@ describe('mostUrgentPoolProblem', () => {
     ], createSeries(5))).toBeNull()
   })
 
+  it('hides the headline when no pools are entered and confirms fully healthy pools', () => {
+    const series = createSeries(5)
+    const cells = PLAYER_ROLES.map((role) => readyCell(role, 0))
+
+    expect(poolHealthHeadline(cells, series, false)).toBeNull()
+    expect(poolHealthHeadline(cells, series, true)).toBe('Every player has at least two comfort champions left.')
+  })
+
+  it('uses neutral copy when a player has no comfort pool, including playable-only pools', () => {
+    const series = createSeries(5)
+    const cells = PLAYER_ROLES.map((role) => role === 'mid'
+      ? {
+        ...cell(role, 0, 'not set'),
+        result: { ...health('not set'), counts: { comfort: 0, playable: 2 } },
+      }
+      : readyCell(role, 0))
+
+    expect(poolHealthHeadline(cells, series, true)).toBe('No warnings for the pools entered so far.')
+  })
+
   it.each<Team>(['us', 'them'])(
     'skips a completed game and warns on the next incomplete game when %s has first pick',
     (firstPick) => {
@@ -116,6 +144,16 @@ describe('mostUrgentPoolProblem', () => {
     const cells = series.games.map((_, gameIndex) => cell('top', gameIndex, 'out'))
 
     expect(mostUrgentPoolProblem(cells, series)).toBeNull()
+  })
+
+  it('bases the healthy headline only on unfinished games', () => {
+    const series = seriesWithPickCounts('us', [5, 0])
+    const cells = [
+      cell('top', 0, 'out'),
+      ...PLAYER_ROLES.map((role) => readyCell(role, 1)),
+    ]
+
+    expect(poolHealthHeadline(cells, series, true)).toBe('Every player has at least two comfort champions left.')
   })
 
   it('keeps earliest-game priority among incomplete games after completed games are skipped', () => {

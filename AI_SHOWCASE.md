@@ -76,3 +76,16 @@ For each task: what was asked, what Junie did, and what the review found.
   But the example drafts used champions in alphabetical order, which no League player
   would believe. The screen also said no player was low before any pools existed, and the
   questions used the browser's plain pop-up. These became task 6.
+
+### 6. Polish the first impression
+
+- **Asked for:** realistic example drafts, honest headlines, in-app questions instead of
+  browser pop-ups, and keyboard focus that never gets lost (task 6 in
+  `docs/junie-tasks.md`).
+- **Junie built:** all of it in 5 minutes 16 seconds, with one shared dialog for both
+  questions. It said openly that it had no browser this time, so it had not checked the
+  screen.
+- **Review in a real browser found:** nothing left to fix. A smaller task, with the exact
+  data and wording written down, came back right the first time.
+
+![The example series: two drafted games, and a warning about game 3](docs/screenshots/04-example-series.png)

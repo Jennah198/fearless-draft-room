@@ -37,6 +37,7 @@ export function PoolEditor({ onClose }: { onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
+  const removeButtonsRef = useRef(new Map<string, HTMLButtonElement>())
   const resultsId = 'pool-editor-results'
 
   useEffect(() => {
@@ -76,6 +77,16 @@ export function PoolEditor({ onClose }: { onClose: () => void }) {
 
   function closeDialog() {
     dialogRef.current?.close()
+  }
+
+  function removePoolChampion(championId: string) {
+    const index = player.champions.findIndex((entry) => entry.champion === championId)
+    const nextChampion = player.champions[index + 1]?.champion ?? player.champions[index - 1]?.champion
+    removeChampion(role, championId)
+    requestAnimationFrame(() => {
+      const nextButton = nextChampion ? removeButtonsRef.current.get(nextChampion) : undefined
+      ;(nextButton ?? searchRef.current)?.focus()
+    })
   }
 
   function handleClose() {
@@ -161,7 +172,11 @@ export function PoolEditor({ onClose }: { onClose: () => void }) {
                   <button
                     aria-label={`Remove ${championName} from ${player.name}’s pool`}
                     className="pool-remove-champion"
-                    onClick={() => removeChampion(role, entry.champion)}
+                    onClick={() => removePoolChampion(entry.champion)}
+                    ref={(element) => {
+                      if (element) removeButtonsRef.current.set(entry.champion, element)
+                      else removeButtonsRef.current.delete(entry.champion)
+                    }}
                     type="button"
                   >
                     Remove

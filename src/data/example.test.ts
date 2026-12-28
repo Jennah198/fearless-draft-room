@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { championById } from './champions'
 import { createExample } from './example'
-import { mostUrgentPoolProblem } from '../features/pool-health/urgency'
+import { mostUrgentPoolProblem, poolHealthHeadline } from '../features/pool-health/urgency'
 import {
   DRAFT_ORDER,
   PLAYER_ROLES,
   findConflicts,
   poolHealth,
+  teamOnTurn,
 } from '../rules'
 
 describe('example data', () => {
@@ -75,11 +76,14 @@ describe('example data', () => {
     )).toBe(true)
   })
 
-  it('builds two conflict-free completed games and warns that Orianna remains in game 3', () => {
+  it('builds the fixed conflict-free drafts and warns that Orianna remains in game 3', () => {
     const { series, pools } = createExample()
-    const ownPickTurns = DRAFT_ORDER.flatMap((turn, turnIndex) =>
-      turn.kind === 'pick' && turn.first ? [turnIndex] : [],
-    )
+    const championsFor = (gameIndex: number, team: 'us' | 'them', kind: 'ban' | 'pick') =>
+      DRAFT_ORDER.flatMap((turn, turnIndex) =>
+        turn.kind === kind && teamOnTurn(series.games[gameIndex]!, turnIndex) === team
+          ? [series.games[gameIndex]!.draft[turnIndex]]
+          : [],
+      )
     const cells = PLAYER_ROLES.flatMap((role) => series.games.slice(0, series.bestOf).map((_, gameIndex) => ({
       role,
       playerName: pools[role].name,
@@ -92,8 +96,14 @@ describe('example data', () => {
     expect(series.games.slice(0, 2).every((game) =>
       game.draft.length === DRAFT_ORDER.length && game.draft.every((champion) => champion !== null),
     )).toBe(true)
-    expect(series.games[0]?.draft[ownPickTurns[0]!]).toBe('Ahri')
-    expect(series.games[1]?.draft[ownPickTurns[0]!]).toBe('Azir')
+    expect(championsFor(0, 'us', 'ban')).toEqual(['Yone', 'Skarner', 'Aurora', 'Draven', 'Thresh'])
+    expect(championsFor(0, 'them', 'ban')).toEqual(['Ambessa', 'Sylas', 'Camille', 'Caitlyn', 'Zeri'])
+    expect(championsFor(1, 'us', 'ban')).toEqual(['Yone', 'Skarner', 'Aurora', 'Draven', 'Thresh'])
+    expect(championsFor(1, 'them', 'ban')).toEqual(['Ambessa', 'Sylas', 'Camille', 'Caitlyn', 'Zeri'])
+    expect(championsFor(0, 'us', 'pick')).toEqual(['Vi', 'Ahri', 'Renekton', 'Jinx', 'Rell'])
+    expect(championsFor(0, 'them', 'pick')).toEqual(['Taliyah', 'Varus', 'LeeSin', 'Jax', 'Braum'])
+    expect(championsFor(1, 'us', 'pick')).toEqual(['Azir', 'Maokai', 'Gnar', 'Ashe', 'Leona'])
+    expect(championsFor(1, 'them', 'pick')).toEqual(['Lucian', 'Nami', 'Nocturne', 'Galio', 'Rumble'])
     expect(findConflicts(series)).toEqual([])
     expect(mostUrgentPoolProblem(cells, series)).toMatchObject({
       role: 'mid',
@@ -102,5 +112,6 @@ describe('example data', () => {
       state: 'low',
       remainingComfortChampion: 'Orianna',
     })
+    expect(poolHealthHeadline(cells, series, true)).toBe('Lulit is down to one comfort champion in game 3: Orianna.')
   })
 })
