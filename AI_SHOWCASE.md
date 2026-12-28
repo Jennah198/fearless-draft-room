@@ -49,3 +49,18 @@ For each task: what was asked, what Junie did, and what the review found.
 - **Review in a real browser found:** nothing left to fix.
 
 ![The finished board: our side next to theirs, bans crossed out, a conflict marked in game 2](docs/screenshots/02-finished-board.png)
+
+### 4. Pool health
+
+- **Asked for:** a warning when a player is running out of comfort champions, with the
+  rules and tests written before the screen (task 4 in `docs/junie-tasks.md`).
+- **Junie built:** it asked where the series and the player pools should meet, then
+  wrote a plan (`.junie/plans/pool-health.md`) and followed it: rules, saved pools,
+  table, editor, and 20 new tests. It said openly that it couldn't check this one in a
+  browser.
+- **Review in a real browser found:** the warnings were right, down to the champion's
+  name. But pressing Enter on a player's tab closed the editor, and the page was 9px too
+  tall. The headline could also stay on a game whose picks were already in. That last one
+  was a gap in the task, not in Junie's work. These became task 5.
+
+![Pool health under the board: Lulit is out of comfort champions in game 3](docs/screenshots/03-pool-health.png)

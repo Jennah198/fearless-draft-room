@@ -14,6 +14,7 @@ import {
 } from '../../rules'
 import { championById, championImage, searchChampions, type Champion } from '../../data/champions'
 import { useSeriesStore } from '../../store/seriesStore'
+import { PoolHealth } from '../pool-health/PoolHealth'
 
 interface ActiveTurn {
   gameIndex: number
@@ -376,6 +377,8 @@ export function SeriesBoard() {
           </article>
         ))}
       </section>
+
+      <PoolHealth />
 
       <footer className="page-footer">
         <p><span className="legend-dot">!</span> Conflicts stay on the board. Focus a filled turn and press Backspace to clear it.</p>

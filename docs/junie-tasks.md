@@ -116,3 +116,45 @@ The main feature. Give this to Junie only after task 3 is reviewed and committed
 
 **Check by hand:** give Mid three comfort champions, use one in each of games 1 and 2, and
 the warning should name game 3. Then ban the last one in game 3.
+
+## 5. Make the warning impossible to miss
+
+> Read AGENTS.md. Improve pool health in `src/features/pool-health`.
+>
+> Fix three problems:
+> - In the pool editor, pressing Enter or Space on a player tab or on Remove closes the
+>   dialog. A click made with the keyboard has no pointer position, so the "clicked
+>   outside" check thinks it was outside. Close only when `event.target` is the dialog
+>   itself and the pointer is outside its box. Fix the same check in the board's champion
+>   search, and let the pool details dialog close the same way.
+> - The headline can point at a game that is already drafted. Ignore a game once all five
+>   of our picks in it are filled. Do this in the urgency code, with tests.
+> - At 1366 x 768 the page is 9px too tall. Best of 5 must fit without scrolling.
+>
+> Make the warning easy to see:
+> - The headline is the most important sentence in the app. Make it clearly larger than
+>   the text around it, and mark low and out with an icon as well as words.
+> - Cells that are ok should be quiet, and low and out cells should stand out, without
+>   relying on colour alone.
+>
+> Help a first-time visitor:
+> - When no player has any champions, show a short invitation in place of the table, with
+>   two buttons: "Edit pools" and "Load an example".
+> - The example fills in five invented players and a series that is two games in, so the
+>   headline shows a real warning. Put it in `src/data/example.ts` and build it through
+>   `placeChampion`, with a test that it has no conflicts and does produce a warning.
+> - If the board already has picks, ask before replacing them.
+> - Add a "New series" button that clears the board, after asking, and keeps the pools.
+>
+> Example pools, comfort then playable:
+> Abel, Top: Gnar, Aatrox, Ornn / Renekton, K'Sante.
+> Sami, Jungle: Vi, Sejuani, Xin Zhao / Maokai, Wukong.
+> Lulit, Mid: Ahri, Azir, Orianna / Syndra, Viktor.
+> Dawit, Bot: Jinx, Kai'Sa, Ezreal / Ashe, Xayah.
+> Hana, Support: Rell, Nautilus, Rakan / Leona, Alistar.
+>
+> Show me your plan first and wait for my approval. Run the tests and the build when you
+> finish.
+
+**Check by hand:** clear the site data, load the example, and read the headline. Then edit
+a pool using only the keyboard.
