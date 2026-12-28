@@ -158,3 +158,37 @@ the warning should name game 3. Then ban the last one in game 3.
 
 **Check by hand:** clear the site data, load the example, and read the headline. Then edit
 a pool using only the keyboard.
+
+## 6. Polish the first impression
+
+> Read AGENTS.md. A small polish task. Change only what is listed, and skip the plan.
+>
+> - The example drafts in `src/data/example.ts` take champions in alphabetical order, so
+>   they don't look like real drafts. Replace them with the fixed lists below, in turn
+>   order for each team, still built through `placeChampion`. Remove the code that picks
+>   from the catalog.
+> - When no player has any champions, don't say that nobody is low. Hide the headline and
+>   show only the invitation. When pools exist and nothing is wrong, say "Every player
+>   has at least two comfort champions left.", but only if that is true for every player
+>   in every unfinished game. If some players have no pool yet, say "No warnings for the
+>   pools entered so far."
+> - Replace both `window.confirm` calls with one shared in-app `<dialog>` that matches the
+>   app. "New series" offers "Keep my series" and "Start a new series". "Load an example"
+>   offers "Keep my series" and "Load the example". Focus "Keep my series" first. Escape
+>   and clicking outside also keep the series. Return focus to the button that opened it.
+> - In the pool editor, after Remove, move focus to the next Remove button, or to the
+>   champion search if none is left. It is lost at the moment.
+> - The icon in the low and out cells is 11px. Nothing should be under 12px.
+>
+> Both games, bans: us Yone, Skarner, Aurora, Draven, Thresh; them Ambessa, Sylas,
+> Camille, Caitlyn, Zeri.
+> Game 1 picks: us Vi, Ahri, Renekton, Jinx, Rell; them Taliyah, Varus, Lee Sin, Jax, Braum.
+> Game 2 picks: us Azir, Maokai, Gnar, Ashe, Leona; them Lucian, Nami, Nocturne, Galio,
+> Rumble.
+>
+> The headline must still be "Lulit is down to one comfort champion in game 3: Orianna."
+> Best of 5 must still fit 1366 x 768 without scrolling. Run the tests and the build when
+> you finish.
+
+**Check by hand:** load the example and read the drafts as a League player would. Then
+press "New series" and Escape: nothing should change.

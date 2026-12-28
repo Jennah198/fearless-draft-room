@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { PersistStorage } from 'zustand/middleware'
 import { createSeriesStore } from './seriesStore'
-import { findConflicts, type Series } from '../rules'
+import { createSeries, findConflicts, placeChampion, type Series } from '../rules'
 
 function memoryStorage() {
   const values = new Map<string, { state: { series: Series }; version?: number }>()
@@ -74,5 +74,40 @@ describe('series store', () => {
     const restored = createSeriesStore(storage)
     expect(restored.getState().series.bestOf).toBe(3)
     expect(restored.getState().series.games[0]?.draft[6]).toBe('Ahri')
+  })
+
+  it('replaces and persists a series', () => {
+    const storage = memoryStorage()
+    const store = createSeriesStore(storage)
+    const replacement = createSeries(3, 'ironman')
+    const placed = placeChampion(replacement, 0, 6, 'Ahri')
+    if (!placed.ok) throw new Error('Expected the replacement series pick to be legal')
+
+    store.getState().replaceSeries(placed.series)
+
+    const restored = createSeriesStore(storage)
+    expect(restored.getState().series).toMatchObject({ bestOf: 3, mode: 'ironman' })
+    expect(restored.getState().series.games).toHaveLength(3)
+    expect(restored.getState().series.games[0]?.draft[6]).toBe('Ahri')
+  })
+
+  it('resets visible and hidden drafts while preserving series settings and game slots', () => {
+    const store = createSeriesStore(memoryStorage())
+    store.getState().placeChampionAt(0, 6, 'Ahri')
+    store.getState().placeChampionAt(4, 6, 'Azir')
+    store.getState().setGameSides(4, 'them', 'them')
+    store.getState().setMode('ironman')
+    store.getState().setBestOf(3)
+    const beforeReset = store.getState().series
+
+    store.getState().resetDrafts()
+
+    const reset = store.getState().series
+    expect(beforeReset.games[0]?.draft[6]).toBe('Ahri')
+    expect(beforeReset.games[4]?.draft[6]).toBe('Azir')
+    expect(reset.games).toHaveLength(5)
+    expect(reset.games.every((game) => game.draft.every((champion) => champion === null))).toBe(true)
+    expect(reset).toMatchObject({ bestOf: 3, mode: 'ironman' })
+    expect(reset.games[4]).toMatchObject({ blueSide: 'them', firstPick: 'them' })
   })
 })

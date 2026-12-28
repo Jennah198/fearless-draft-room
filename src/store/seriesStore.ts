@@ -4,6 +4,8 @@ import { clearTurn, createSeries, placeChampion, type BestOf, type ChampionId, t
 
 export interface SeriesStore {
   series: Series
+  replaceSeries: (series: Series) => void
+  resetDrafts: () => void
   setBestOf: (bestOf: BestOf) => void
   setMode: (mode: FearlessMode) => void
   setGameSides: (gameIndex: number, blueSide: Team, firstPick: Team) => void
@@ -18,6 +20,19 @@ export function createSeriesStore(storage?: PersistStorage<PersistedSeries>) {
     persist(
       (set, get) => ({
         series: createSeries(5),
+        replaceSeries: (series) => set({ series }),
+        resetDrafts: () =>
+          set(({ series }) => ({
+            series: series.games.reduce(
+              (draftFree, game, gameIndex) => game.draft.reduce(
+                (updated, champion, turnIndex) => champion === null
+                  ? updated
+                  : clearTurn(updated, gameIndex, turnIndex),
+                draftFree,
+              ),
+              series,
+            ),
+          })),
         setBestOf: (bestOf) => set(({ series }) => ({ series: { ...series, bestOf } })),
         setMode: (mode) => set(({ series }) => ({ series: { ...series, mode } })),
         setGameSides: (gameIndex, blueSide, firstPick) =>

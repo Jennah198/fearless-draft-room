@@ -64,3 +64,15 @@ For each task: what was asked, what Junie did, and what the review found.
   was a gap in the task, not in Junie's work. These became task 5.
 
 ![Pool health under the board: Lulit is out of comfort champions in game 3](docs/screenshots/03-pool-health.png)
+
+### 5. A warning nobody can miss
+
+- **Asked for:** three fixes, a louder headline, and an example series for first-time
+  visitors (task 5 in `docs/junie-tasks.md`).
+- **Junie built:** all of it, with 16 new tests. It asked where loading the example should
+  live before writing it. The task was too big for one run: Junie reached its limit of 75
+  steps and had to be told to continue. The next task is smaller.
+- **Review in a real browser found:** every fix worked, and the page fits a laptop screen.
+  But the example drafts used champions in alphabetical order, which no League player
+  would believe. The screen also said no player was low before any pools existed, and the
+  questions used the browser's plain pop-up. These became task 6.

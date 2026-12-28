@@ -9,6 +9,7 @@ import {
 import { usePoolStore } from '../../store/poolStore'
 import { useSeriesStore } from '../../store/seriesStore'
 import { PoolEditor } from './PoolEditor'
+import { loadExampleIfConfirmed } from './exampleWorkflow'
 import { mostUrgentPoolProblem, type PoolHealthCell } from './urgency'
 
 const roleLabels: Record<PlayerRole, string> = {
@@ -47,7 +48,9 @@ const cellKey = ({ role, gameIndex }: Pick<PoolHealthCell, 'role' | 'gameIndex'>
 
 export function PoolHealth() {
   const series = useSeriesStore((state) => state.series)
+  const replaceSeries = useSeriesStore((state) => state.replaceSeries)
   const pools = usePoolStore((state) => state.pools)
+  const replacePools = usePoolStore((state) => state.replacePools)
   const [selected, setSelected] = useState<PoolHealthCell | null>(null)
   const [editing, setEditing] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -55,6 +58,7 @@ export function PoolHealth() {
   const editButtonRef = useRef<HTMLButtonElement>(null)
   const cellButtons = useRef(new Map<string, HTMLButtonElement>())
   const visibleGames = series.games.slice(0, series.bestOf)
+  const hasAnyChampions = PLAYER_ROLES.some((role) => pools[role].champions.length > 0)
   const cells = useMemo(
     () => PLAYER_ROLES.flatMap((role) => series.games.slice(0, series.bestOf).map((_, gameIndex) => ({
       role,
@@ -64,7 +68,7 @@ export function PoolHealth() {
     }))),
     [pools, series],
   )
-  const urgent = mostUrgentPoolProblem(cells)
+  const urgent = mostUrgentPoolProblem(cells, series)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -85,76 +89,136 @@ export function PoolHealth() {
     requestAnimationFrame(() => editButtonRef.current?.focus())
   }
 
+  function loadExample() {
+    const loaded = loadExampleIfConfirmed(
+      series,
+      (message) => window.confirm(message),
+      replaceSeries,
+      replacePools,
+    )
+    if (loaded) requestAnimationFrame(() => editButtonRef.current?.focus())
+  }
+
   const urgencyText = urgent
     ? urgent.state === 'low'
       ? `${urgent.playerName} is down to one comfort champion in game ${urgent.gameIndex + 1}: ${urgent.remainingComfortChampion ?? 'unknown champion'}.`
       : `${urgent.playerName} is out of comfort champions in game ${urgent.gameIndex + 1}.`
-    : 'No player is low or out of comfort champions in the visible games.'
+    : 'No player is low or out of comfort champions in the incomplete visible games.'
 
   return (
     <section aria-labelledby="pool-health-title" className="pool-health">
       <div className="pool-health-heading">
         <div>
           <h2 id="pool-health-title">Pool health</h2>
-          <p aria-live="polite" className="pool-health-alert" role="status">{urgencyText}</p>
+          <p
+            aria-atomic="true"
+            aria-live="polite"
+            className={`pool-health-alert${urgent ? ` is-${urgent.state}` : ''}`}
+            role="status"
+          >
+            {urgent && (
+              <span aria-hidden="true" className="pool-health-alert-icon">
+                {urgent.state === 'low' ? '!' : '×'}
+              </span>
+            )}
+            <span>{urgencyText}</span>
+          </p>
         </div>
-        <button
-          aria-label="Edit pools"
-          className="edit-pools-button"
-          onClick={() => setEditing(true)}
-          ref={editButtonRef}
-          type="button"
-        >
-          Edit pools
-        </button>
+        {hasAnyChampions && (
+          <button
+            aria-label="Edit pools"
+            className="edit-pools-button"
+            onClick={() => setEditing(true)}
+            ref={editButtonRef}
+            type="button"
+          >
+            Edit pools
+          </button>
+        )}
       </div>
 
-      <div className="pool-health-table-wrap">
-        <table className="pool-health-table">
-          <thead>
-            <tr>
-              <th scope="col">Player</th>
-              {visibleGames.map((_, gameIndex) => <th key={gameIndex} scope="col">Game {gameIndex + 1}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {PLAYER_ROLES.map((role) => (
-              <tr key={role}>
-                <th scope="row">
-                  <span className="pool-player-role">{roleLabels[role]}</span>
-                  {pools[role].name !== roleLabels[role] && <span className="pool-player-name">{pools[role].name}</span>}
-                </th>
-                {visibleGames.map((_, gameIndex) => {
-                  const cell = cells.find((candidate) => candidate.role === role && candidate.gameIndex === gameIndex)!
-                  const { counts, state } = cell.result
-                  return (
-                    <td key={gameIndex}>
-                      <button
-                        aria-label={`${pools[role].name}, game ${gameIndex + 1}: ${counts.comfort} comfort, ${counts.playable} playable, ${state}. View champion details.`}
-                        className={`pool-health-cell is-${state.replace(' ', '-')}`}
-                        onClick={() => setSelected(cell)}
-                        ref={(element) => {
-                          const key = cellKey(cell)
-                          if (element) cellButtons.current.set(key, element)
-                          else cellButtons.current.delete(key)
-                        }}
-                        type="button"
-                      >
-                        <span className="pool-counts">{counts.comfort} comfort · {counts.playable} playable</span>
-                        <strong className="pool-state">{state}</strong>
-                      </button>
-                    </td>
-                  )
-                })}
+      {hasAnyChampions ? (
+        <div className="pool-health-table-wrap">
+          <table className="pool-health-table">
+            <thead>
+              <tr>
+                <th scope="col">Player</th>
+                {visibleGames.map((_, gameIndex) => <th key={gameIndex} scope="col">Game {gameIndex + 1}</th>)}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {PLAYER_ROLES.map((role) => (
+                <tr key={role}>
+                  <th scope="row">
+                    <span className="pool-player-role">{roleLabels[role]}</span>
+                    {pools[role].name !== roleLabels[role] && <span className="pool-player-name">{pools[role].name}</span>}
+                  </th>
+                  {visibleGames.map((_, gameIndex) => {
+                    const cell = cells.find((candidate) => candidate.role === role && candidate.gameIndex === gameIndex)!
+                    const { counts, state } = cell.result
+                    return (
+                      <td key={gameIndex}>
+                        <button
+                          aria-label={`${pools[role].name}, game ${gameIndex + 1}: ${counts.comfort} comfort, ${counts.playable} playable, ${state}. View champion details.`}
+                          className={`pool-health-cell is-${state.replace(' ', '-')}`}
+                          onClick={() => setSelected(cell)}
+                          ref={(element) => {
+                            const key = cellKey(cell)
+                            if (element) cellButtons.current.set(key, element)
+                            else cellButtons.current.delete(key)
+                          }}
+                          type="button"
+                        >
+                          <span className="pool-counts">{counts.comfort} comfort · {counts.playable} playable</span>
+                          <strong className="pool-state">
+                            {(state === 'low' || state === 'out') && (
+                              <span aria-hidden="true" className={`pool-state-icon is-${state}`}>
+                                {state === 'low' ? '!' : '×'}
+                              </span>
+                            )}
+                            {state}
+                          </strong>
+                        </button>
+                      </td>
+                    )
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="pool-empty-invitation">
+          <p>Set up your players’ champion pools or load an example to see a live series warning.</p>
+          <div className="pool-empty-actions">
+            <button
+              className="edit-pools-button"
+              onClick={() => setEditing(true)}
+              ref={editButtonRef}
+              type="button"
+            >
+              Edit pools
+            </button>
+            <button className="load-example-button" onClick={loadExample} type="button">
+              Load an example
+            </button>
+          </div>
+        </div>
+      )}
 
       <dialog
         aria-labelledby="pool-details-title"
         className="pool-details"
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return
+          const bounds = event.currentTarget.getBoundingClientRect()
+          if (
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom
+          ) dialogRef.current?.close()
+        }}
         onClose={handleDialogClose}
         ref={dialogRef}
       >

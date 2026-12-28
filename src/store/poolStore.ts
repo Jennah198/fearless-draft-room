@@ -4,6 +4,7 @@ import type { ChampionId, PlayerPool, PlayerRole, PoolLevel } from '../rules'
 
 export interface PoolStore {
   pools: Record<PlayerRole, PlayerPool>
+  replacePools: (pools: Record<PlayerRole, PlayerPool>) => void
   renamePlayer: (role: PlayerRole, name: string) => void
   setChampion: (role: PlayerRole, champion: ChampionId, level: PoolLevel) => void
   removeChampion: (role: PlayerRole, champion: ChampionId) => void
@@ -32,6 +33,7 @@ export function createPoolStore(storage?: PersistStorage<PersistedPools>) {
     persist(
       (set) => ({
         pools: defaultPools(),
+        replacePools: (pools) => set({ pools }),
         renamePlayer: (role, name) =>
           set(({ pools }) => ({ pools: { ...pools, [role]: { ...pools[role], name } } })),
         setChampion: (role, champion, level) =>

@@ -80,4 +80,29 @@ describe('pool store', () => {
     })
     expect(createSeriesStore(seriesMemory.storage).getState().series.games[0]?.draft[6]).toBe('Ahri')
   })
+
+  it('replaces the full pool set and persists the replacement', () => {
+    const memory = memoryStorage<StoredPools>()
+    const store = createPoolStore(memory.storage)
+    const current = store.getState().pools
+    const replacement = {
+      ...current,
+      top: {
+        ...current.top,
+        name: 'Abel',
+        champions: [{ champion: 'Gnar', level: 'comfort' as const }],
+      },
+      mid: {
+        ...current.mid,
+        name: 'Lulit',
+        champions: [{ champion: 'Ahri', level: 'comfort' as const }],
+      },
+    }
+
+    store.getState().replacePools(replacement)
+
+    expect(store.getState().pools).toEqual(replacement)
+    expect(memory.values.get('fearless-draft-room-pools')?.state).toEqual({ pools: replacement })
+    expect(createPoolStore(memory.storage).getState().pools).toEqual(replacement)
+  })
 })

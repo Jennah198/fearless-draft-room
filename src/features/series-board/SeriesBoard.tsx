@@ -15,6 +15,7 @@ import {
 import { championById, championImage, searchChampions, type Champion } from '../../data/champions'
 import { useSeriesStore } from '../../store/seriesStore'
 import { PoolHealth } from '../pool-health/PoolHealth'
+import { resetDraftsIfConfirmed } from './seriesWorkflow'
 
 interface ActiveTurn {
   gameIndex: number
@@ -121,6 +122,7 @@ function ChampionPicker({
       aria-label={`Choose a champion for game ${active.gameIndex + 1}`}
       className="champion-picker"
       onClick={(event) => {
+        if (event.target !== event.currentTarget) return
         const bounds = event.currentTarget.getBoundingClientRect()
         if (
           event.clientX < bounds.left ||
@@ -195,6 +197,7 @@ export function SeriesBoard() {
   const series = useSeriesStore((state) => state.series)
   const setBestOf = useSeriesStore((state) => state.setBestOf)
   const setMode = useSeriesStore((state) => state.setMode)
+  const resetDrafts = useSeriesStore((state) => state.resetDrafts)
   const setGameSides = useSeriesStore((state) => state.setGameSides)
   const placeChampionAt = useSeriesStore((state) => state.placeChampionAt)
   const clearTurnAt = useSeriesStore((state) => state.clearTurnAt)
@@ -318,6 +321,13 @@ export function SeriesBoard() {
               <option value="off">Off · no carry-over</option>
             </select>
           </label>
+          <button
+            className="new-series-button"
+            onClick={() => resetDraftsIfConfirmed((message) => window.confirm(message), resetDrafts)}
+            type="button"
+          >
+            New series
+          </button>
         </div>
       </header>
 

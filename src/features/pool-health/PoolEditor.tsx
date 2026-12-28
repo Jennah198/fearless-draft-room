@@ -91,6 +91,7 @@ export function PoolEditor({ onClose }: { onClose: () => void }) {
         closeDialog()
       }}
       onClick={(event) => {
+        if (event.target !== event.currentTarget) return
         const bounds = event.currentTarget.getBoundingClientRect()
         if (
           event.clientX < bounds.left ||
