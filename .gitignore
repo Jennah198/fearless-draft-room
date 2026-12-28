@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+*.local
+.env*
+.vercel
+.DS_Store
+
+# .idea and .junie are committed on purpose: they show how the project is built.
+# Only the personal parts stay out.
+.idea/workspace.xml
+.idea/shelf
+.idea/usage.statistics.xml
+.idea/dataSources.local.xml
