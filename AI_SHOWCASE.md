@@ -13,5 +13,16 @@ did what, what was kept, and what had to be corrected.
 
 ## With Junie in WebStorm
 
-Nothing yet. For each task, note the prompt, what Junie changed, and what was
-fixed by hand.
+For each task: what was asked, what Junie did, and what the review found.
+
+### 1. The series board
+
+- **Asked for:** the whole series on one screen, with a keyboard champion search
+  (the prompt is task 1 in `docs/junie-tasks.md`).
+- **Junie built:** the board, the search, and a saved store with six tests, in
+  3 minutes 38 seconds. It used the rules module for every lock instead of
+  writing its own. It also kept games four and five when a coach switches to best
+  of three, which nobody had asked for.
+- **Review in a real browser found:** Tab could leave the open search, after which
+  Escape stopped working. A resting mouse pointer stole the highlight from the
+  arrow keys. The text was as small as 9px. These became task 2.

@@ -24,3 +24,35 @@ commit, and add two lines to `AI_SHOWCASE.md`: what was asked, and what was fixe
 
 **Check by hand:** pick a champion in game 1 and try it in game 2. Switch hard to soft.
 Change game 1 so that game 2 becomes illegal. Reload the page. Do it all without a mouse.
+
+## 2. Make the board fast and readable
+
+> Read AGENTS.md. Improve the series board in `src/features/series-board`. Keep its
+> behaviour and the rules module as they are.
+>
+> Fix two bugs:
+> - With the champion search open, pressing Tab moves focus to the page behind it, and
+>   then Escape no longer closes it. Use a native `<dialog>` opened with `showModal()`,
+>   so focus stays inside and Escape always works.
+> - If the mouse pointer rests on the results, the arrow keys jump back to the row under
+>   it. Only real mouse movement should change the highlight.
+>
+> Make it quicker in a live draft:
+> - After a champion is placed, move focus to the next empty turn of that game.
+> - On the board, the up and down arrows move between turns, and left and right move
+>   between games.
+>
+> Make it readable from a step away:
+> - Group each game by team: Us on the left, Them on the right. Bans are a compact row
+>   of portraits, picks are larger rows with portrait and name. Keep the turn number
+>   visible. Use `championImage`, and show the name if a portrait fails to load.
+> - Show which team is on blue side and which has first pick in words.
+> - No text under 12px. An empty turn shows only its turn number, not "Choose...".
+> - A conflict must not push the other rows down.
+> - Best of 5 must still fit in 1366 x 768 without scrolling.
+> - Remove the small capitals line above the title and the background gradients.
+>
+> Run the tests and the build when you finish.
+
+**Check by hand:** fill a whole game without the mouse. Open the search, press Tab a few
+times, then Escape.

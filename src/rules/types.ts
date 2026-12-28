@@ -30,6 +30,6 @@ export interface Game {
 export interface Series {
   bestOf: BestOf
   mode: FearlessMode
-  /** Always `bestOf` games, so later ones can be planned before they start. */
+  /** Up to five games, retaining games four and five when the view is best-of-three. */
   games: readonly Game[]
 }
