@@ -39,3 +39,13 @@ For each task: what was asked, what Junie did, and what the review found.
   laptop screen. But the turn numbers covered the ban portraits, long names were cut
   off, clicking outside the search no longer closed it, and old styles were left
   behind. These became task 3.
+
+### 3. Finishing the board
+
+- **Asked for:** readable bans, full names, portraits in the search, and a tidy
+  stylesheet (task 3 in `docs/junie-tasks.md`).
+- **Junie built:** all of it, with only a small change to the component. It checked the
+  result in Chromium before saying it was done.
+- **Review in a real browser found:** nothing left to fix.
+
+![The finished board: our side next to theirs, bans crossed out, a conflict marked in game 2](docs/screenshots/02-finished-board.png)

@@ -119,6 +119,15 @@ function ChampionPicker({
     <dialog
       aria-label={`Choose a champion for game ${active.gameIndex + 1}`}
       className="champion-picker"
+      onClick={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect()
+        if (
+          event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom
+        ) onClose()
+      }}
       onCancel={(event) => {
         event.preventDefault()
         onClose()
@@ -167,7 +176,10 @@ function ChampionPicker({
               tabIndex={-1}
               type="button"
             >
-              <span>{champion.name}</span>
+              <span className="champion-result-main">
+                <ChampionPortrait champion={champion} />
+                <span>{champion.name}</span>
+              </span>
               {reason && <span className="result-reason">{reason}</span>}
             </button>
           )
@@ -232,7 +244,7 @@ export function SeriesBoard() {
     const conflict = conflictByTurn.get(`${gameIndex}:${turnIndex}`)
     const reason = conflict ? problemText(conflict, series, gameIndex) : null
     const turnLabel = `${turn.kind === 'ban' ? 'Ban' : 'Pick'} ${turnIndex + 1}, ${teamName(team)}`
-    const portrait = champion && <ChampionPortrait champion={champion} compact={compact} />
+    const portrait = champion && <ChampionPortrait champion={champion} compact={compact} key={championId} />
 
     return (
       <li className="draft-turn" key={turnIndex}>
@@ -262,9 +274,10 @@ export function SeriesBoard() {
           title={reason ?? undefined}
           type="button"
         >
-          <span className="turn-number">{turnIndex + 1}</span>
+          {!(compact && champion) && <span className="turn-number">{turnIndex + 1}</span>}
           {portrait}
           {!compact && champion && <span className="turn-champion">{champion.name}</span>}
+          {compact && champion && <span className="ban-name-tooltip">{champion.name}</span>}
           {reason && <span aria-hidden="true" className="conflict-marker">!</span>}
         </button>
         {reason && <span aria-hidden="true" className="conflict-reason">{reason}</span>}
