@@ -56,3 +56,26 @@ Change game 1 so that game 2 becomes illegal. Reload the page. Do it all without
 
 **Check by hand:** fill a whole game without the mouse. Open the search, press Tab a few
 times, then Escape.
+
+## 3. Finish the board
+
+> Read AGENTS.md. Finish the series board in `src/features/series-board`. Keep the
+> rules module and the keyboard behaviour as they are.
+>
+> - Bans: the turn number covers the portrait. When a ban is filled, show the whole
+>   portrait and hide the number. Cross the portrait out with a diagonal line, so it
+>   reads as a ban without relying on colour. Hovering or focusing it shows the name.
+> - Names such as Miss Fortune, Renata Glasc and Aurelion Sol are cut off. Let a pick's
+>   name wrap onto two lines without making the row taller.
+> - Clicking outside the champion search should close it, as it did before.
+> - In `ChampionPortrait`, a failed image leaves the name showing after a different
+>   champion is placed in that turn. Reset it when the champion changes.
+> - Show each champion's portrait in the search results.
+> - `src/index.css` has old rules that later rules override, and classes nothing uses.
+>   Merge them so each selector is defined once, apart from media queries. The page
+>   must look the same afterwards.
+> - Keep the empty space under the board. The next feature goes there.
+>
+> Run the tests and the build when you finish.
+
+**Check by hand:** fill all ten bans of a game and name them from the portraits alone.

@@ -12,7 +12,7 @@ import {
   type Series,
   type Team,
 } from '../../rules'
-import { championById, searchChampions, type Champion } from '../../data/champions'
+import { championById, championImage, searchChampions, type Champion } from '../../data/champions'
 import { useSeriesStore } from '../../store/seriesStore'
 
 interface ActiveTurn {
@@ -25,13 +25,13 @@ const teamName = (team: Team) => (team === 'us' ? 'Us' : 'Them')
 function problemText(problem: Problem, series: Series, gameIndex: number): string {
   if (problem.type === 'locked') {
     const action = problem.lock.kind === 'pick' ? 'Picked' : 'Banned'
-    return `${action} by ${problem.lock.team} in game ${problem.lock.gameIndex + 1}`
+    return `${action} by ${teamName(problem.lock.team)} in game ${problem.lock.gameIndex + 1}`
   }
 
   const game = series.games[gameIndex]!
   const turn = turnAt(problem.turnIndex)
   const action = turn.kind === 'pick' ? 'picked' : 'banned'
-  return `Already ${action} by ${teamOnTurn(game, problem.turnIndex)} in this game`
+  return `Already ${action} by ${teamName(teamOnTurn(game, problem.turnIndex))} in this game`
 }
 
 function TeamSelect({
@@ -54,6 +54,19 @@ function TeamSelect({
   )
 }
 
+function ChampionPortrait({ champion, compact = false }: { champion: Champion; compact?: boolean }) {
+  const [failed, setFailed] = useState(false)
+
+  return (
+    <>
+      <span className={`champion-portrait${compact ? ' is-compact' : ''}`}>
+        <img alt="" onError={() => setFailed(true)} src={championImage(champion.id)} />
+      </span>
+      {failed && compact && <span className="portrait-fallback">{champion.name}</span>}
+    </>
+  )
+}
+
 function ChampionPicker({
   active,
   series,
@@ -67,6 +80,7 @@ function ChampionPicker({
 }) {
   const [query, setQuery] = useState('')
   const [highlighted, setHighlighted] = useState(0)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
   const results = useMemo(() => searchChampions(query), [query])
@@ -74,6 +88,8 @@ function ChampionPicker({
     findProblem(series, active.gameIndex, active.turnIndex, champion.id)
 
   useEffect(() => {
+    const dialog = dialogRef.current
+    if (dialog && !dialog.open) dialog.showModal()
     inputRef.current?.focus()
   }, [])
 
@@ -100,71 +116,65 @@ function ChampionPicker({
   }
 
   return (
-    <div className="picker-backdrop" onMouseDown={onClose}>
-      <section
-        aria-label={`Choose a champion for game ${active.gameIndex + 1}`}
-        aria-modal="true"
-        className="champion-picker"
-        onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
-          if (event.key === 'Escape') {
-            event.preventDefault()
-            onClose()
-          }
-        }}
-        onMouseDown={(event) => event.stopPropagation()}
-        role="dialog"
-      >
-        <div className="picker-heading">
-          <div>
-            <p className="eyebrow">GAME {active.gameIndex + 1} · TURN {active.turnIndex + 1}</p>
-            <h2>Choose a champion</h2>
-          </div>
-          <button aria-label="Close champion search" className="close-picker" onClick={onClose} type="button">
-            ×
-          </button>
+    <dialog
+      aria-label={`Choose a champion for game ${active.gameIndex + 1}`}
+      className="champion-picker"
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
+      ref={dialogRef}
+    >
+      <div className="picker-heading">
+        <div>
+          <p>Game {active.gameIndex + 1} · Turn {active.turnIndex + 1}</p>
+          <h2>Choose a champion</h2>
         </div>
-        <label className="search-label" htmlFor="champion-search">Champion search</label>
-        <input
-          aria-activedescendant={results[highlighted] ? `champion-option-${results[highlighted].id}` : undefined}
-          aria-controls="champion-results"
-          aria-expanded="true"
-          aria-haspopup="listbox"
-          autoComplete="off"
-          id="champion-search"
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Type a champion name…"
-          ref={inputRef}
-          role="combobox"
-          value={query}
-        />
-        <div className="result-hint">↑ ↓ to browse · Enter to place · Esc to close</div>
-        <div aria-label="Champions" className="champion-results" id="champion-results" ref={resultsRef} role="listbox">
-          {results.map((champion, index) => {
-            const problem = currentProblem(champion)
-            const reason = problem ? problemText(problem, series, active.gameIndex) : null
-            return (
-              <button
-                aria-disabled={Boolean(problem)}
-                aria-selected={highlighted === index}
-                className={`champion-result${problem ? ' is-unavailable' : ''}${highlighted === index ? ' is-highlighted' : ''}`}
-                id={`champion-option-${champion.id}`}
-                key={champion.id}
-                onClick={() => !problem && onPlace(champion)}
-                onMouseEnter={() => setHighlighted(index)}
-                role="option"
-                tabIndex={-1}
-                type="button"
-              >
-                <span>{champion.name}</span>
-                {reason && <span className="result-reason">{reason}</span>}
-              </button>
-            )
-          })}
-          {results.length === 0 && <p className="no-results">No champions match that search.</p>}
-        </div>
-      </section>
-    </div>
+        <button aria-label="Close champion search" className="close-picker" onClick={onClose} type="button">
+          ×
+        </button>
+      </div>
+      <label className="search-label" htmlFor="champion-search">Champion search</label>
+      <input
+        aria-activedescendant={results[highlighted] ? `champion-option-${results[highlighted].id}` : undefined}
+        aria-controls="champion-results"
+        aria-expanded="true"
+        aria-haspopup="listbox"
+        autoComplete="off"
+        id="champion-search"
+        onChange={(event) => setQuery(event.target.value)}
+        onKeyDown={handleKeyDown}
+        placeholder="Type a champion name…"
+        ref={inputRef}
+        role="combobox"
+        value={query}
+      />
+      <div className="result-hint">↑ ↓ to browse · Enter to place · Esc to close</div>
+      <div aria-label="Champions" className="champion-results" id="champion-results" ref={resultsRef} role="listbox">
+        {results.map((champion, index) => {
+          const problem = currentProblem(champion)
+          const reason = problem ? problemText(problem, series, active.gameIndex) : null
+          return (
+            <button
+              aria-disabled={Boolean(problem)}
+              aria-selected={highlighted === index}
+              className={`champion-result${problem ? ' is-unavailable' : ''}${highlighted === index ? ' is-highlighted' : ''}`}
+              id={`champion-option-${champion.id}`}
+              key={champion.id}
+              onClick={() => !problem && onPlace(champion)}
+              onMouseMove={() => setHighlighted(index)}
+              role="option"
+              tabIndex={-1}
+              type="button"
+            >
+              <span>{champion.name}</span>
+              {reason && <span className="result-reason">{reason}</span>}
+            </button>
+          )
+        })}
+        {results.length === 0 && <p className="no-results">No champions match that search.</p>}
+      </div>
+    </dialog>
   )
 }
 
@@ -176,29 +186,96 @@ export function SeriesBoard() {
   const placeChampionAt = useSeriesStore((state) => state.placeChampionAt)
   const clearTurnAt = useSeriesStore((state) => state.clearTurnAt)
   const [active, setActive] = useState<ActiveTurn | null>(null)
-  const activeButton = useRef<HTMLButtonElement | null>(null)
+  const turnButtons = useRef(new Map<string, HTMLButtonElement>())
   const conflicts = useMemo(() => findConflicts(series), [series])
   const conflictByTurn = useMemo(
     () => new Map(conflicts.map((conflict) => [`${conflict.gameIndex}:${conflict.turnIndex}`, conflict.problem])),
     [conflicts],
   )
 
-  const closePicker = () => {
+  const closePicker = (focusTarget: ActiveTurn | null = active) => {
     setActive(null)
-    requestAnimationFrame(() => activeButton.current?.focus())
+    requestAnimationFrame(() => {
+      const target = focusTarget && turnButtons.current.get(`${focusTarget.gameIndex}:${focusTarget.turnIndex}`)
+      const originalTurn = active && turnButtons.current.get(`${active.gameIndex}:${active.turnIndex}`)
+      ;(target ?? originalTurn)?.focus()
+    })
   }
 
   const placeChampion = (champion: Champion) => {
     if (!active) return
     const result = placeChampionAt(active.gameIndex, active.turnIndex, champion.id)
-    if (result.ok) closePicker()
+    if (result.ok) {
+      const draft = result.series.games[active.gameIndex]!.draft
+      let nextEmptyTurn = active.turnIndex
+      for (let offset = 1; offset <= DRAFT_ORDER.length; offset += 1) {
+        const candidate = (active.turnIndex + offset) % DRAFT_ORDER.length
+        if (draft[candidate] === null) {
+          nextEmptyTurn = candidate
+          break
+        }
+      }
+      closePicker({ gameIndex: active.gameIndex, turnIndex: nextEmptyTurn })
+    }
+  }
+
+  const focusTurn = (gameIndex: number, turnIndex: number) => {
+    turnButtons.current.get(`${gameIndex}:${turnIndex}`)?.focus()
+  }
+
+  const renderTurn = (gameIndex: number, turnIndex: number, compact: boolean) => {
+    const game = series.games[gameIndex]!
+    const turn = DRAFT_ORDER[turnIndex]!
+    const team = teamOnTurn(game, turnIndex)
+    const championId = game.draft[turnIndex]
+    const champion = championId ? championById(championId) : undefined
+    const conflict = conflictByTurn.get(`${gameIndex}:${turnIndex}`)
+    const reason = conflict ? problemText(conflict, series, gameIndex) : null
+    const turnLabel = `${turn.kind === 'ban' ? 'Ban' : 'Pick'} ${turnIndex + 1}, ${teamName(team)}`
+    const portrait = champion && <ChampionPortrait champion={champion} compact={compact} />
+
+    return (
+      <li className="draft-turn" key={turnIndex}>
+        <button
+          aria-label={`${turnLabel}${champion ? `: ${champion.name}` : ': empty'}${reason ? `. Conflict: ${reason}` : ''}`}
+          className={`turn-button${compact ? ' is-ban' : ' is-pick'}${champion ? ' is-filled' : ''}${reason ? ' has-conflict' : ''}`}
+          onClick={() => setActive({ gameIndex, turnIndex })}
+          onKeyDown={(event) => {
+            if (event.key === 'Backspace' && championId) {
+              event.preventDefault()
+              clearTurnAt(gameIndex, turnIndex)
+            } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+              event.preventDefault()
+              const nextTurn = Math.max(0, Math.min(DRAFT_ORDER.length - 1, turnIndex + (event.key === 'ArrowUp' ? -1 : 1)))
+              focusTurn(gameIndex, nextTurn)
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault()
+              const nextGame = gameIndex + (event.key === 'ArrowLeft' ? -1 : 1)
+              if (nextGame >= 0 && nextGame < series.bestOf) focusTurn(nextGame, turnIndex)
+            }
+          }}
+          ref={(element) => {
+            const key = `${gameIndex}:${turnIndex}`
+            if (element) turnButtons.current.set(key, element)
+            else turnButtons.current.delete(key)
+          }}
+          title={reason ?? undefined}
+          type="button"
+        >
+          <span className="turn-number">{turnIndex + 1}</span>
+          {portrait}
+          {!compact && champion && <span className="turn-champion">{champion.name}</span>}
+          {reason && <span aria-hidden="true" className="conflict-marker">!</span>}
+        </button>
+        {reason && <span aria-hidden="true" className="conflict-reason">{reason}</span>}
+      </li>
+    )
   }
 
   return (
     <div className="app-shell">
       <header className="topbar">
         <div className="brand-block">
-          <p className="eyebrow">SERIES PLANNER</p>
           <h1>Fearless Draft Room</h1>
           <p className="subtitle">Plan every game. Keep every pick in view.</p>
         </div>
@@ -256,50 +333,39 @@ export function SeriesBoard() {
               </div>
             </header>
 
-            <ol aria-label={`Game ${gameIndex + 1} draft turns`} className="draft-turns">
-              {DRAFT_ORDER.map((turn, turnIndex) => {
-                const team = teamOnTurn(game, turnIndex)
-                const championId = game.draft[turnIndex]
-                const champion = championId ? championById(championId) : undefined
-                const conflict = conflictByTurn.get(`${gameIndex}:${turnIndex}`)
-                const reason = conflict ? problemText(conflict, series, gameIndex) : null
-                const turnLabel = `${turn.kind === 'ban' ? 'Ban' : 'Pick'} ${turnIndex + 1}, ${teamName(team)}`
+            <div className="team-groups">
+              {(['us', 'them'] as const).map((team) => {
+                const teamTurns = DRAFT_ORDER.flatMap((turn, turnIndex) =>
+                  teamOnTurn(game, turnIndex) === team ? [{ turn, turnIndex }] : [],
+                )
+                const bans = teamTurns.filter(({ turn }) => turn.kind === 'ban')
+                const picks = teamTurns.filter(({ turn }) => turn.kind === 'pick')
 
                 return (
-                  <li className="draft-turn" key={turnIndex}>
-                    <span aria-hidden="true" className={`team-marker team-${team}`}>
-                      {team === 'us' ? 'U' : 'T'}
-                    </span>
-                    <button
-                      aria-label={`${turnLabel}${champion ? `: ${champion.name}` : ': empty'}${reason ? `. Conflict: ${reason}` : ''}`}
-                      className={`turn-button${champion ? ' is-filled' : ''}${reason ? ' has-conflict' : ''}`}
-                      onClick={(event) => {
-                        activeButton.current = event.currentTarget
-                        setActive({ gameIndex, turnIndex })
-                      }}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Backspace' && championId) {
-                          event.preventDefault()
-                          clearTurnAt(gameIndex, turnIndex)
-                        }
-                      }}
-                      type="button"
-                    >
-                      <span className="turn-kind">{turn.kind}</span>
-                      <span className="turn-champion">{champion?.name ?? 'Choose…'}</span>
-                      {reason && <span aria-label="Conflict" className="conflict-marker">!</span>}
-                    </button>
-                    {reason && <p className="conflict-reason">{reason}</p>}
-                  </li>
+                  <section aria-label={`${teamName(team)} draft`} className={`team-draft team-${team}`} key={team}>
+                    <h3>{teamName(team)}</h3>
+                    <div className="turn-group">
+                      <h4>Bans</h4>
+                      <ol className="ban-turns">
+                        {bans.map(({ turnIndex }) => renderTurn(gameIndex, turnIndex, true))}
+                      </ol>
+                    </div>
+                    <div className="turn-group">
+                      <h4>Picks</h4>
+                      <ol className="pick-turns">
+                        {picks.map(({ turnIndex }) => renderTurn(gameIndex, turnIndex, false))}
+                      </ol>
+                    </div>
+                  </section>
                 )
               })}
-            </ol>
+            </div>
           </article>
         ))}
       </section>
 
       <footer className="page-footer">
-        <p><span className="team-legend">U = Us · T = Them</span><span className="legend-dot">!</span> Conflicts stay on the board. Focus a filled turn and press Backspace to clear it.</p>
+        <p><span className="legend-dot">!</span> Conflicts stay on the board. Focus a filled turn and press Backspace to clear it.</p>
         <p className="riot-notice">Fearless Draft Room is not affiliated with Riot Games. Riot Games, League of Legends, and all related properties are trademarks or registered trademarks of Riot Games, Inc.</p>
       </footer>
 
