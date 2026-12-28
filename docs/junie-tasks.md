@@ -79,3 +79,40 @@ times, then Escape.
 > Run the tests and the build when you finish.
 
 **Check by hand:** fill all ten bans of a game and name them from the portraits alone.
+
+## 4. Pool health
+
+The main feature. Give this to Junie only after task 3 is reviewed and committed.
+
+> Read AGENTS.md. Build pool health: it shows a coach which of our players is running
+> out of champions, and in which game.
+>
+> **Rules first, in `src/rules/poolHealth.ts`, pure and with tests:**
+> - Our team has five players, in the order Top, Jungle, Mid, Bot, Support. Each has a
+>   name and a pool of champions marked `comfort` or `playable`.
+> - For a player and a game, list what is still available and what is gone, with the
+>   reason for each one that is gone. A champion is gone if `locksFor` locks it for us
+>   in that game, if either team banned it in that game, or if they picked it in that
+>   game. Our own pick in that game does not count as gone until the next game.
+> - A player is `ok` with two or more comfort champions left, `low` with one, and `out`
+>   with none. A player with no comfort champions entered is `not set`, never `out`.
+> - The same champion may be in more than one player's pool.
+>
+> **Then the screen, in `src/features/pool-health`, under the board:**
+> - A table with a row per player and a column per game. Each cell shows how many comfort
+>   and playable champions are left for that game, and the state in words.
+> - Above it, one sentence for the most urgent problem, such as "Mid is down to one
+>   comfort champion in game 4: Ahri". Pick the earliest game, then the worst state.
+> - Selecting a cell lists that player's champions for that game with portraits, and says
+>   why each missing one is gone.
+> - An "Edit pools" dialog to rename players and to add and remove champions and set their
+>   level, with `searchChampions` and the same keyboard behaviour as the board's search.
+> - Keep pools in their own Zustand store saved to local storage, so starting a new series
+>   doesn't erase them.
+> - `low` and `out` must be clear without colour. Best of 5 with the table must fit in
+>   1366 x 768 without scrolling.
+>
+> Show me your plan first. Run the tests and the build when you finish.
+
+**Check by hand:** give Mid three comfort champions, use one in each of games 1 and 2, and
+the warning should name game 3. Then ban the last one in game 3.

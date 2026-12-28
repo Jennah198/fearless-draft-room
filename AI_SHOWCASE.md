@@ -27,6 +27,8 @@ For each task: what was asked, what Junie did, and what the review found.
   Escape stopped working. A resting mouse pointer stole the highlight from the
   arrow keys. The text was as small as 9px. These became task 2.
 
+![The first version of the board: one long list of turns per game](docs/screenshots/01-first-board.png)
+
 ### 2. A faster, more readable board
 
 - **Asked for:** two bug fixes, quicker keyboard flow, and a layout grouped by team
