@@ -5,8 +5,6 @@ commit, and add two lines to `AI_SHOWCASE.md`: what was asked, and what was fixe
 
 ## 1. Series board
 
-Needs the champion data in `src/data/` first.
-
 > Read AGENTS.md. Build the series board in `src/features/series-board`, and show it
 > in `App.tsx`.
 >
@@ -14,7 +12,8 @@ Needs the champion data in `src/data/` first.
 >   five picks, using the turns in `DRAFT_ORDER`.
 > - Let me choose best of 3 or 5, the Fearless mode, and per game who is on blue side
 >   and who has first pick.
-> - Selecting a turn opens a champion search. Typing filters by name, the arrow keys
+> - Selecting a turn opens a champion search. Typing filters with
+>   `searchChampions` from `src/data/champions.ts`, the arrow keys
 >   move, Enter places, Escape closes. Backspace on a filled turn clears it.
 > - Champions that `findProblem` refuses stay in the list, dimmed, with the reason in
 >   words, such as "Picked by them in game 2".

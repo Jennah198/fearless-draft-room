@@ -15,6 +15,7 @@ npm install
 npm run dev     # the app
 npm test        # the rules
 npm run build   # type check and production build
+npm run champions   # refresh the champion list after a new patch
 ```
 
 ## Credits
