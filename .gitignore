@@ -13,3 +13,11 @@ coverage
 .idea/usage.statistics.xml
 .idea/dataSources.local.xml
 .idea/dataSources.xml
+
+# Hackathon match data from GRID: licensed, must never be committed.
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb

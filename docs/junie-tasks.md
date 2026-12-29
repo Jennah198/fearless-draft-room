@@ -593,3 +593,47 @@ the page as if you were on stage with 30 seconds left.
 >
 > Use a fake `fetch`, and never call the real Groq. Run the tests and the build when you
 > finish. Never ask for the key.
+
+## 16. Opponent tendencies: the numbers
+
+> Read AGENTS.md. Count what each LCS team bans and picks, from the hackathon's official
+> match data. No screen yet. Don't add a dependency. Skip the plan.
+>
+> **The data** is in `../stl-hackathon-2026-grid-starter`, outside this project. Read its
+> `AGENTS.md` first. It is licensed: never copy a data file, or part of one, into this
+> project, and never print whole events. Only totals may be saved here.
+>
+> **1. The script**, `scripts/scout.py`, for Python 3.14 with only the standard library.
+> `STL_DATA_DIR` can change the data folder. If the folder is missing, explain how to get it.
+> - Use the matches in `lol/series.csv` whose event starts with "LCS". Stream each file line
+>   by line, and use the last full `seriesState` that has games. Skip events without one.
+> - Skip series that aren't `valid` and games that aren't finished or don't have 20 draft
+>   actions. Print how many were skipped.
+> - Turn champion names into ids with `src/data/champions.json`. Stop with an error if a
+>   name is unknown.
+> - Read the files in parallel, with at most 4 processes.
+>
+> **2. The counts**, for each team, over four stages: all games, game 1, game 2, and games 3
+> to 5 together:
+> - Games in that stage, and series in total.
+> - Bans by the team, bans against the team, picks by the team, and the team's first pick
+>   when it picks first (with how many games that was).
+> - These series are Hard Fearless, so a champion picked in an earlier game can't be picked
+>   again. For each champion, save `count` and `open`: the games in that stage, for that
+>   list, in which nobody had picked the champion earlier in the series. "5 of 9 open games"
+>   is fair, "5 of 14 games" is not.
+> - Keep the 8 highest counts per list, and leave out champions with a count of 1. Sort by
+>   count, then by the share of open games, then by id, so the file is always the same.
+>
+> **3. The result**, `src/data/lcsTendencies.json`: only these totals, the season, the first
+> and last match date, the number of series and games, and "Match data provided by GRID". No
+> player names, no match ids, no single drafts.
+>
+> **4. Tests.** Put the counting in functions that don't read files, and test them with
+> small made-up drafts in `scripts/test_scout.py` (`python3 -m unittest`): sides and pick
+> order that differ, `open` after an earlier pick, a skipped series, and the order of equal
+> counts. In `src/data/`, add a typed `lcsTendencies.ts` and a Vitest test: every champion
+> id exists, no count is above `open`, and no `open` is above the games in its stage.
+>
+> Add `npm run scout` for the script. Run it, the Python tests, `npm test` and the build
+> when you finish.
