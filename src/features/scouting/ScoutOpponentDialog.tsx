@@ -20,6 +20,13 @@ function currentStage(gameIndex: number): LcsStage {
   return 'games3to5'
 }
 
+function currentStageDescription(gameIndex: number): string {
+  const stage = currentStage(gameIndex)
+  if (stage === 'game1') return 'game 1'
+  if (stage === 'game2') return 'game 2'
+  return 'games 3 to 5'
+}
+
 function ScoutList({ list }: { list: ReturnType<typeof scoutingLists>[number] }) {
   return (
     <section aria-label={list.title} className="scout-list">
@@ -87,6 +94,7 @@ function WhatItMeans({
   return (
     <section aria-labelledby="scout-meaning-title" className="scout-meaning">
       <h3 id="scout-meaning-title">What this means for us</h3>
+      <p>Before game {currentGameIndex + 1}, using their {currentStageDescription(currentGameIndex)}.</p>
       {meaning.kind === 'no-pools' ? (
         <p>No pools are set yet.</p>
       ) : meaning.kind === 'none' ? (
@@ -101,7 +109,9 @@ function WhatItMeans({
                 : `${risk.championName} is one of ${risk.playerName}'s free comfort champions.`}{' '}
               {risk.planAnswers.length
                 ? `Your plan: ${risk.planAnswers.join(', or else ')}.`
-                : 'No plan yet for this ban.'}
+                : risk.planExists
+                  ? 'Your plan has no answers left.'
+                  : 'No plan yet for this ban.'}
             </li>
           ))}
         </ul>

@@ -103,6 +103,11 @@ describe('scouting presentation', () => {
       trigger: { kind: 'ban' as const, champion: 'Orianna' },
       role: 'mid' as const,
       answers: ['Syndra', 'Azir'],
+    }, {
+      id: 'orianna-second-answer',
+      trigger: { kind: 'ban' as const, champion: 'Orianna' },
+      role: 'mid' as const,
+      answers: ['Viktor'],
     }]
 
     const result = whatThisMeansForUs(opponent, 'all', series, 1, ownPools, plans)
@@ -113,10 +118,37 @@ describe('scouting presentation', () => {
     expect(result.risks[0]).toMatchObject({
       playerName: 'Lulit',
       isLastComfort: true,
-      planAnswers: ['Azir'],
+      planExists: true,
+      planAnswers: ['Azir', 'Viktor'],
       percentage: 25,
     })
     expect(result.risks[1]?.isLastComfort).toBe(false)
+  })
+
+  it('distinguishes no matching plan from a plan whose answers are all gone', () => {
+    let series = createSeries(3)
+    const firstGamePick = placeChampion(series, 0, 6, 'Syndra')
+    if (!firstGamePick.ok) throw new Error('Expected the first-game pick to be legal')
+    series = firstGamePick.series
+    const ownPools = pools()
+    ownPools.mid = player('mid', 'Mid', [{ champion: 'Orianna', level: 'comfort' }])
+    const opponent = team({ all: stage({ bansByTeam: [tendency('Orianna', 5, 20)] }) })
+    const plan = {
+      id: 'orianna-answer',
+      trigger: { kind: 'ban' as const, champion: 'Orianna' },
+      role: 'mid' as const,
+      answers: ['Syndra'],
+    }
+
+    const withoutPlan = whatThisMeansForUs(opponent, 'all', series, 1, ownPools, [])
+    const exhaustedPlan = whatThisMeansForUs(opponent, 'all', series, 1, ownPools, [plan])
+
+    expect(withoutPlan.kind).toBe('risks')
+    if (withoutPlan.kind !== 'risks') return
+    expect(withoutPlan.risks[0]).toMatchObject({ planExists: false, planAnswers: [] })
+    expect(exhaustedPlan.kind).toBe('risks')
+    if (exhaustedPlan.kind !== 'risks') return
+    expect(exhaustedPlan.risks[0]).toMatchObject({ planExists: true, planAnswers: [] })
   })
 
   it('distinguishes no pools from no qualifying bans', () => {

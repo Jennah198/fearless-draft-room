@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createExample } from '../../data/example'
 import { createSeries } from '../../rules'
+import { savedExample } from './savedExample'
 import type { DraftFacts } from './draftFacts'
 import { draftFacts } from './draftFacts'
 import {
@@ -14,6 +15,7 @@ import {
   savedSuggestionsForFacts,
   serializeFacts,
   suggestionErrorText,
+  suggestionsForDisplay,
   type Suggestion,
 } from './aiHelper'
 
@@ -141,6 +143,16 @@ describe('AI helper logic', () => {
     expect(cachedSuggestions(facts)).toEqual([suggestion])
     expect(cachedSuggestions({ ...facts, gameNumber: 2 })).toBeNull()
     expect(serializeFacts(facts)).not.toContain('playerName')
+  })
+
+  it('keeps a cached exact-facts answer ahead of the saved example after an error', () => {
+    if (!savedExample) throw new Error('Expected the saved example to be available')
+    rememberSuggestions(savedExample.facts, [suggestion])
+
+    expect(suggestionsForDisplay(savedExample.facts, null, true)).toEqual({
+      suggestions: [suggestion],
+      savedAnswerDate: null,
+    })
   })
 
   it('uses a saved answer only for identical facts and checks it like a new answer', () => {

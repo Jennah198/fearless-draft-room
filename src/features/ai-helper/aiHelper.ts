@@ -128,6 +128,22 @@ export function savedSuggestionsForFacts(
   return suggestions.length ? { date: example.date, suggestions } : null
 }
 
+export function suggestionsForDisplay(
+  facts: DraftFacts,
+  answer: { key: string; suggestions: Suggestion[] } | null,
+  hasError: boolean,
+): { suggestions: Suggestion[]; savedAnswerDate: string | null } {
+  const answerForFacts = answer?.key === serializeFacts(facts) ? answer.suggestions : null
+  const inMemory = answerForFacts?.length ? answerForFacts : cachedSuggestions(facts)
+  if (inMemory?.length) return { suggestions: inMemory, savedAnswerDate: null }
+
+  const savedAnswer = hasError ? savedSuggestionsForFacts(facts) : null
+  return {
+    suggestions: savedAnswer?.suggestions ?? [],
+    savedAnswerDate: savedAnswer?.date ?? null,
+  }
+}
+
 export function clearSuggestionCache(): void {
   cache.clear()
 }

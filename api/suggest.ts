@@ -194,6 +194,7 @@ In the last game, or when the mode is off, play a comfort champion if there is o
 "save" is always null.
 "reason" is one short sentence in simple English. It must use the numbers given: how
 many comfort or playable champions the role has left, and how many games remain.
+Always count games as 'games after this one', using gamesLeftAfterThis.
 Never name a champion in the reason, because the screen already shows them.
 Never describe a champion's strength, style, abilities, win rate or patch.
 Good reason: "Mid has only 1 comfort champion left and 2 more games after this one."`,

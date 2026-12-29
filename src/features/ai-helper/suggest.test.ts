@@ -166,6 +166,7 @@ describe('AI suggestion endpoint', () => {
     expect(messages[0]?.content).toContain('win rate or patch')
     expect(messages[0]?.content).toContain('each for a different role')
     expect(messages[0]?.content).toContain('Never name a champion in the reason')
+    expect(messages[0]?.content).toContain("Always count games as 'games after this one', using gamesLeftAfterThis.")
     expect(messages[0]?.content).toContain('"save" is always null')
     expect(JSON.parse(messages[1]!.content)).toMatchObject({
       gamesLeftAfterThis: 3,

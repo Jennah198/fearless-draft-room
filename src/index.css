@@ -1560,9 +1560,11 @@ dialog.champion-picker::backdrop {
 }
 
 @media (max-width: 500px) {
-  .series-settings { width: 100%; }
-  .setting-control { flex: 1; min-width: 0; }
+  .series-settings { width: 100%; flex-wrap: wrap; }
+  .setting-control, .series-settings > button { flex: 1 1 calc(50% - 5px); min-width: 0; }
   .setting-control select { width: 100%; }
+  /* Finger-sized everywhere: wins over the smaller sizes set for each button. */
+  button, select { min-height: 40px !important; }
   .series-board { grid-template-columns: minmax(0, 1fr); }
   .pool-empty-actions { width: 100%; }
   .pool-empty-actions button { flex: 1; }
@@ -1749,7 +1751,7 @@ dialog.scout-dialog::backdrop { background: rgba(5, 9, 10, .78); }
 .scout-dialog-heading h2 { margin: 0; font-size: 19px; }
 .scout-dialog-heading p { margin: 3px 0 0; color: #9eacab; font-size: 12px; }
 .scout-close { border: 0; padding: 0 4px; background: transparent; color: #aab6b4; font-size: 25px; cursor: pointer; }
-.scout-dialog-content { min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; padding: 10px 2px 2px; }
+.scout-dialog-content { min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; padding: 10px 5px 2px; }
 .scout-meaning { border: 1px solid #3b514d; border-radius: 7px; padding: 9px 11px; background: #202a28; }
 .scout-meaning h3, .scout-changes h3 { margin: 0 0 5px; font-size: 15px; }
 .scout-meaning p, .scout-changes > p { margin: 0; color: #c1ccca; font-size: 13px; line-height: 1.4; }
@@ -1843,7 +1845,7 @@ dialog.prep-sheet-dialog::backdrop { background: rgba(5, 9, 10, .78); }
 
 .prep-sheet-page {
   display: grid;
-  width: min(7.6in, calc(100vw - 80px));
+  width: 7.6in;
   height: 10.25in;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: .11in;

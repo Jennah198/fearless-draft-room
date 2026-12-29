@@ -234,3 +234,15 @@ For each task: what was asked, what Junie did, and what the review found.
   yet". That and the phone layout are in task 18.
 
 ![Scouting Team Liquid before game 3 of the example series](docs/screenshots/09-scout-opponent.png)
+
+### 18. Polish before the video
+
+- **Asked for:** small repairs in scouting, the AI helper, phones and the page itself (task
+  18 in `docs/junie-tasks.md`).
+- **Junie fixed:** a plan with no answers left now says so, a real AI answer stays on screen
+  when a later request fails, and the top bar wraps on phones. The page has its own icon and
+  description.
+- **Review found:** at four desktop sizes, all 752 elements are exactly where they were. On a
+  phone, the page fits, but most buttons were still 28 to 34px high: Junie's 40px rule lost
+  against older, more specific rules.
+- **Fixed by hand in review:** one CSS line, so the 40px rule wins on phones.

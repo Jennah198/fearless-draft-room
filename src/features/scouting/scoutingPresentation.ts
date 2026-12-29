@@ -56,6 +56,7 @@ export interface BanRisk {
   open: number
   percentage: number
   isLastComfort: boolean
+  planExists: boolean
   planAnswers: readonly string[]
 }
 
@@ -88,15 +89,13 @@ export function whatThisMeansForUs(
       const matchingPlans = plans.filter((plan) =>
         plan.role === role && plan.trigger.kind === 'ban' && plan.trigger.champion === entry.champion,
       )
-      const planAnswers = matchingPlans
-        .map((plan) => {
+      const planAnswers = [...new Set(matchingPlans.flatMap((plan) => {
           const check = checkPlan(series, gameIndex, plan)
           const gone = new Set(check.answerReasons
             .filter(({ reason }) => reason.type !== 'no-picks-left')
             .map(({ champion }) => champion))
           return plan.answers.filter((answer) => !gone.has(answer))
-        })
-        .find((answers) => answers.length > 0) ?? []
+        }))]
 
       risks.push({
         champion: entry.champion,
@@ -106,6 +105,7 @@ export function whatThisMeansForUs(
         open: tendency.open,
         percentage: percentage(tendency),
         isLastComfort: freeComfort.length === 1,
+        planExists: matchingPlans.length > 0,
         planAnswers: planAnswers.map((answer) => championById(answer)?.name ?? answer),
         roleOrder,
       })

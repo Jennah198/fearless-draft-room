@@ -4,14 +4,13 @@ import type { PlayerRole } from '../../rules'
 import { usePoolStore } from '../../store/poolStore'
 import { useSeriesStore } from '../../store/seriesStore'
 import {
-  cachedSuggestions,
   checkedLine,
   readinessMessage,
   rememberSuggestions,
   requestSuggestions,
-  savedSuggestionsForFacts,
   serializeFacts,
   suggestionErrorText,
+  suggestionsForDisplay,
   type Suggestion,
   type SuggestionError,
 } from './aiHelper'
@@ -42,9 +41,8 @@ export function AiHelperDialog({ initialGameIndex, onClose }: { initialGameIndex
   factsKeyRef.current = factsKey
   const readyMessage = readinessMessage(facts)
   const currentError = error?.key === factsKey ? error.code : null
-  const savedAnswer = currentError ? savedSuggestionsForFacts(facts) : null
-  const suggestions = savedAnswer?.suggestions
-    ?? (answer?.key === factsKey ? answer.suggestions : cachedSuggestions(facts) ?? [])
+  const displayedAnswer = suggestionsForDisplay(facts, answer, Boolean(currentError))
+  const suggestions = displayedAnswer.suggestions
   const isWaiting = waitingForKey === factsKey
 
   useEffect(() => {
@@ -136,7 +134,7 @@ export function AiHelperDialog({ initialGameIndex, onClose }: { initialGameIndex
       {readyMessage && <p className="ai-helper-status" role="status">{readyMessage}</p>}
       {isWaiting && <p className="ai-helper-status" role="status">Getting suggestions. Please wait.</p>}
       {currentError && <p className="ai-helper-error" role="alert">{suggestionErrorText(currentError)}</p>}
-      {savedAnswer && <h3 className="ai-helper-saved-title">Saved answer from {savedAnswer.date}, not a new one</h3>}
+      {displayedAnswer.savedAnswerDate && <h3 className="ai-helper-saved-title">Saved answer from {displayedAnswer.savedAnswerDate}, not a new one</h3>}
 
       <section
         aria-busy={isWaiting}
