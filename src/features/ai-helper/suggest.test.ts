@@ -32,8 +32,13 @@ function makeRequest(body: string, origin = host): Request {
   })
 }
 
-function suggestion(role = 'mid', champion = 'Ahri', advice = 'pick now', reason = 'Ahri remains free for mid.') {
-  return { role, champion, advice, reason }
+function suggestion(
+  role = 'mid',
+  play = 'Syndra',
+  save: string | null = null,
+  reason = 'Mid has 1 comfort and 1 playable champion left with 3 games after this one.',
+) {
+  return { role, play, save, reason }
 }
 
 function groqResponse(suggestions: unknown, status = 200): Response {
@@ -153,12 +158,15 @@ describe('AI suggestion endpoint', () => {
     expect(format.json_schema.strict).toBe(true)
     expect(format.json_schema.schema).toMatchObject({ additionalProperties: false })
     const suggestionSchema = (format.json_schema.schema.properties as Record<string, {
-      items: { additionalProperties?: boolean }
+      items: { additionalProperties?: boolean; required?: string[]; properties?: Record<string, { type?: unknown }> }
     }>).suggestions
     expect(suggestionSchema?.items.additionalProperties).toBe(false)
+    expect(suggestionSchema?.items.required).toEqual(['role', 'play', 'save', 'reason'])
+    expect(suggestionSchema?.items.properties?.save?.type).toEqual(['string', 'null'])
     expect(messages[0]?.content).toContain('win rate or patch')
-    expect(messages[0]?.content).toContain('the role has another free')
-    expect(messages[0]?.content).toContain('Never say "save for later" in the last game or when the mode is off.')
+    expect(messages[0]?.content).toContain('each for a different role')
+    expect(messages[0]?.content).toContain('Never name a champion in the reason')
+    expect(messages[0]?.content).toContain('"save" is always null')
     expect(JSON.parse(messages[1]!.content)).toMatchObject({
       gamesLeftAfterThis: 3,
       roleCounts: {
@@ -216,54 +224,85 @@ describe('AI suggestion endpoint', () => {
     expect(body).not.toContain('fake-test-key')
   })
 
-  it('drops illegal, repeated and last-game save suggestions', async () => {
+  it('keeps valid plays while nulling invalid saves and ignoring duplicate roles', async () => {
     const facts = makeFacts()
-    facts.gameNumber = facts.bestOf
     const fetchMock = vi.fn<typeof fetch>(async () => groqResponse([
-      suggestion('top', 'NotFree'),
-      suggestion('mid', 'Ahri'),
-      suggestion('mid', 'Ahri', 'save for later'),
+      suggestion('mid', 'Syndra', 'NotFree'),
+      suggestion('mid', 'Ahri', null),
+      suggestion('top', 'Gnar', 'Renekton'),
     ]))
     vi.stubGlobal('fetch', fetchMock)
 
     const response = await POST(makeRequest(JSON.stringify(facts)))
 
     expect(response.status).toBe(200)
-    expect(await json(response)).toEqual({ suggestions: [suggestion('mid', 'Ahri')] })
+    expect(await json(response)).toEqual({ suggestions: [
+      suggestion('mid', 'Syndra', null),
+      suggestion('top', 'Gnar', null),
+    ] })
   })
 
-  it('drops save advice when the mode is off or the role has no other free champion', async () => {
+  it('nulls saves in the last game or when the mode is off without dropping plays', async () => {
     const facts = makeFacts()
     facts.mode = 'off'
     facts.roles.top.comfort = ['Gnar']
     facts.roles.top.playable = []
     const fetchMock = vi.fn<typeof fetch>(async () => groqResponse([
-      suggestion('mid', 'Ahri', 'save for later'),
-      suggestion('top', 'Gnar', 'save for later'),
-      suggestion('bot', 'Jinx', 'pick now'),
+      suggestion('mid', 'Syndra', 'Ahri'),
+      suggestion('top', 'Gnar', 'Gnar'),
+      suggestion('bot', 'Ashe', 'Jinx'),
     ]))
     vi.stubGlobal('fetch', fetchMock)
 
     const response = await POST(makeRequest(JSON.stringify(facts)))
 
     expect(response.status).toBe(200)
-    expect(await json(response)).toEqual({ suggestions: [suggestion('bot', 'Jinx', 'pick now')] })
+    expect(await json(response)).toEqual({ suggestions: [
+      suggestion('mid', 'Syndra', null),
+      suggestion('top', 'Gnar', null),
+      suggestion('bot', 'Ashe', null),
+    ] })
   })
 
-  it('drops long reasons and malformed suggestions', async () => {
+  it('nulls a valid save in the last game while keeping its play', async () => {
     const facts = makeFacts()
     facts.gameNumber = facts.bestOf
     const fetchMock = vi.fn<typeof fetch>(async () => groqResponse([
-      suggestion('top', 'Gnar', 'save for later'),
-      suggestion('top', 'Renekton', 'pick now', 'R'.repeat(241)),
-      { role: 'top', champion: 'Gnar', advice: 'unknown', reason: 'Bad advice.' },
+      suggestion('mid', 'Syndra', 'Ahri'),
     ]))
     vi.stubGlobal('fetch', fetchMock)
 
     const response = await POST(makeRequest(JSON.stringify(facts)))
 
+    expect(response.status).toBe(200)
+    expect(await json(response)).toEqual({ suggestions: [suggestion('mid', 'Syndra', null)] })
+  })
+
+  it('drops long reasons and malformed suggestions', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => groqResponse([
+      suggestion('top', 'Gnar', null, 'R'.repeat(241)),
+      { role: 'top', play: 'Gnar', save: null, reason: 'Bad answer.', extra: true },
+    ]))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const response = await POST(makeRequest(JSON.stringify(makeFacts())))
+
     expect(response.status).toBe(502)
     expect(await json(response)).toEqual({ error: 'unavailable' })
+  })
+
+  it('clears reasons that name a champion id from the draft facts', async () => {
+    const facts = makeFacts()
+    const draftId = facts.draft.us.bans[0]!
+    const fetchMock = vi.fn<typeof fetch>(async () => groqResponse([
+      suggestion('mid', 'Syndra', null, `${draftId} is banned; mid has 1 comfort champion left.`),
+    ]))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const response = await POST(makeRequest(JSON.stringify(facts)))
+
+    expect(response.status).toBe(200)
+    expect(await json(response)).toEqual({ suggestions: [suggestion('mid', 'Syndra', null, '')] })
   })
 
   it('returns unavailable when no model suggestion survives validation', async () => {

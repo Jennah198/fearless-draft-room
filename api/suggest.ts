@@ -4,7 +4,6 @@ const ROLES = ['top', 'jungle', 'mid', 'bot', 'support'] as const
 const MODES = ['hard', 'soft', 'ironman', 'off'] as const
 const TEAMS = ['us', 'them'] as const
 const SIDES = ['blue', 'red'] as const
-const ADVICE = ['pick now', 'save for later'] as const
 const MAX_BODY_BYTES = 10 * 1024
 const MAX_CONCURRENT_REQUESTS = 4
 const REQUEST_TIMEOUT_MS = 20_000
@@ -13,7 +12,6 @@ const ID_PATTERN = /^[A-Za-z0-9]{1,20}$/
 
 type Role = (typeof ROLES)[number]
 type Team = (typeof TEAMS)[number]
-type Advice = (typeof ADVICE)[number]
 interface Facts {
   gameNumber: number
   bestOf: 3 | 5
@@ -25,8 +23,8 @@ interface Facts {
 }
 interface Suggestion {
   role: Role
-  champion: string
-  advice: Advice
+  play: string
+  save: string | null
   reason: string
 }
 
@@ -142,11 +140,11 @@ function schema() {
         items: {
           type: 'object',
           additionalProperties: false,
-          required: ['role', 'champion', 'advice', 'reason'],
+          required: ['role', 'play', 'save', 'reason'],
           properties: {
             role: { type: 'string', enum: ROLES },
-            champion: { type: 'string' },
-            advice: { type: 'string', enum: ADVICE },
+            play: { type: 'string' },
+            save: { type: ['string', 'null'] },
             reason: { type: 'string', description: 'One short, simple sentence.' },
           },
         },
@@ -185,48 +183,69 @@ What a pick costs depends on the mode:
 - soft: a champion is gone in later games only for the team that picked it.
 - ironman: like hard, and banned champions are gone in later games too.
 - off: nothing is lost between games.
-Give one to three suggestions, most important first. Start with the role that has the
-fewest comfort champions left for the games that remain.
-- "save for later": this champion is worth keeping, and the role has another free
-  champion to play now.
-- "pick now": the role can afford it, or there is no later game to save it for.
-Choose only champions from that role's comfort or playable list.
-Each reason is one short sentence in simple English. It must use the numbers given: how
-many comfort or playable champions the role has left, and how many games remain. Name
-the champion to play instead when you say "save for later".
+Give one to three suggestions, each for a different role, most important first. Start
+with the role that has the fewest comfort champions left for the games that remain.
+- "play": the champion to play in this game, from that role's comfort or playable list.
+- "save": a comfort champion of that role to keep for a later game, or null.
+If a role has fewer comfort champions than games left including this one, play a playable
+champion and save a comfort one. If a role has enough comfort champions, play a comfort
+one and set "save" to null.
+In the last game, or when the mode is off, play a comfort champion if there is one, and
+"save" is always null.
+"reason" is one short sentence in simple English. It must use the numbers given: how
+many comfort or playable champions the role has left, and how many games remain.
+Never name a champion in the reason, because the screen already shows them.
 Never describe a champion's strength, style, abilities, win rate or patch.
-Never say "save for later" in the last game or when the mode is off.
-Good reason: "Orianna is the only comfort mid left with 2 games to go, so play Syndra
-now."
-Bad reason: "Strong lane bully with good sustain."`,
+Good reason: "Mid has only 1 comfort champion left and 2 more games after this one."`,
       },
       { role: 'user', content: JSON.stringify(adviceFacts(facts)) },
     ],
   }
 }
 
+function reasonNamesChampion(reason: string, facts: Facts): boolean {
+  const ids = new Set<string>()
+  for (const team of TEAMS) {
+    for (const id of [...facts.draft[team].bans, ...facts.draft[team].picks]) ids.add(id)
+  }
+  for (const role of ROLES) {
+    for (const id of [...facts.roles[role].comfort, ...facts.roles[role].playable]) ids.add(id)
+  }
+  return [...ids].some((id) => new RegExp(`(?:^|[^A-Za-z0-9])${id}(?:$|[^A-Za-z0-9])`, 'i').test(reason))
+}
+
 function checkedSuggestions(value: unknown, facts: Facts): Suggestion[] {
   if (!hasExactKeys(value, ['suggestions']) || !Array.isArray(value.suggestions)
     || value.suggestions.length < 1 || value.suggestions.length > 3) return []
 
-  const seenChampions = new Set<string>()
+  const seenRoles = new Set<Role>()
   const suggestions: Suggestion[] = []
   for (const item of value.suggestions) {
-    if (!hasExactKeys(item, ['role', 'champion', 'advice', 'reason'])) continue
-    const { role, champion, advice, reason } = item
+    if (!hasExactKeys(item, ['role', 'play', 'save', 'reason'])) continue
+    const { role, play, save, reason } = item
     if (typeof role !== 'string' || !ROLES.includes(role as Role)) continue
-    if (typeof champion !== 'string' || !ID_PATTERN.test(champion) || seenChampions.has(champion)) continue
-    if (typeof advice !== 'string' || !ADVICE.includes(advice as Advice)) continue
-    if (typeof reason !== 'string' || reason.trim().length === 0 || reason.length > 240) continue
+    if (seenRoles.has(role as Role)) continue
+    if (typeof play !== 'string' || !ID_PATTERN.test(play)) continue
+    if (typeof reason !== 'string' || reason.length > 240) continue
     if (/[\r\n\u0000-\u001f]/.test(reason)) continue
-    if (advice === 'save for later' && (facts.gameNumber === facts.bestOf || facts.mode === 'off')) continue
 
     const rolePool = facts.roles[role as Role]
-    if (![...rolePool.comfort, ...rolePool.playable].includes(champion)) continue
-    if (advice === 'save for later'
-      && ![...rolePool.comfort, ...rolePool.playable].some((available) => available !== champion)) continue
-    seenChampions.add(champion)
-    suggestions.push({ role: role as Role, champion, advice: advice as Advice, reason: reason.trim() })
+    if (![...rolePool.comfort, ...rolePool.playable].includes(play)) continue
+    const checkedSave = typeof save === 'string'
+      && ID_PATTERN.test(save)
+      && save !== play
+      && rolePool.comfort.includes(save)
+      && facts.gameNumber !== facts.bestOf
+      && facts.mode !== 'off'
+      ? save
+      : null
+    seenRoles.add(role as Role)
+    suggestions.push({
+      role: role as Role,
+      play,
+      save: checkedSave,
+      reason: reasonNamesChampion(reason, facts) ? '' : reason.trim(),
+    })
   }
   return suggestions
 }

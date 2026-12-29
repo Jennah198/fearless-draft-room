@@ -9,6 +9,7 @@ import {
   readinessMessage,
   rememberSuggestions,
   requestSuggestions,
+  savedSuggestionsForFacts,
   serializeFacts,
   suggestionErrorText,
   type Suggestion,
@@ -40,8 +41,10 @@ export function AiHelperDialog({ initialGameIndex, onClose }: { initialGameIndex
   const factsKeyRef = useRef(factsKey)
   factsKeyRef.current = factsKey
   const readyMessage = readinessMessage(facts)
-  const suggestions = answer?.key === factsKey ? answer.suggestions : cachedSuggestions(facts) ?? []
   const currentError = error?.key === factsKey ? error.code : null
+  const savedAnswer = currentError ? savedSuggestionsForFacts(facts) : null
+  const suggestions = savedAnswer?.suggestions
+    ?? (answer?.key === factsKey ? answer.suggestions : cachedSuggestions(facts) ?? [])
   const isWaiting = waitingForKey === factsKey
 
   useEffect(() => {
@@ -133,6 +136,7 @@ export function AiHelperDialog({ initialGameIndex, onClose }: { initialGameIndex
       {readyMessage && <p className="ai-helper-status" role="status">{readyMessage}</p>}
       {isWaiting && <p className="ai-helper-status" role="status">Getting suggestions. Please wait.</p>}
       {currentError && <p className="ai-helper-error" role="alert">{suggestionErrorText(currentError)}</p>}
+      {savedAnswer && <h3 className="ai-helper-saved-title">Saved answer from {savedAnswer.date}, not a new one</h3>}
 
       <section
         aria-busy={isWaiting}
@@ -141,18 +145,26 @@ export function AiHelperDialog({ initialGameIndex, onClose }: { initialGameIndex
         className="ai-helper-suggestions"
       >
         {suggestions.map((item, index) => {
-          const champion = championById(item.champion)
+          const champion = championById(item.play)
+          const savedChampion = item.save ? championById(item.save) : undefined
           const playerName = pools[item.role].name
           return (
-            <article className="ai-helper-suggestion" key={`${item.role}:${item.champion}:${index}`}>
+            <article className="ai-helper-suggestion" key={`${item.role}:${item.play}:${index}`}>
               <span className="ai-helper-portrait">
-                <img alt="" onError={(event) => { event.currentTarget.hidden = true }} src={championImage(item.champion)} />
+                <img alt="" onError={(event) => { event.currentTarget.hidden = true }} src={championImage(item.play)} />
               </span>
               <div className="ai-helper-suggestion-copy">
-                <h3>{champion?.name ?? item.champion}</h3>
+                <h3>Play {champion?.name ?? 'champion unavailable'} now</h3>
                 <p className="ai-helper-player">{playerName} · {roleLabel[item.role]}</p>
-                <p className="ai-helper-advice">{item.advice === 'pick now' ? 'Pick now' : 'Save for later'}</p>
-                <p className="ai-helper-reason">{item.reason}</p>
+                {item.save && (
+                  <p className="ai-helper-save">
+                    <span className="ai-helper-save-portrait">
+                      <img alt="" onError={(event) => { event.currentTarget.hidden = true }} src={championImage(item.save)} />
+                    </span>
+                    Save {savedChampion?.name ?? 'champion'} for later
+                  </p>
+                )}
+                {item.reason && <p className="ai-helper-reason">{item.reason}</p>}
                 <p className="ai-helper-checked">{checkedLine(item.role, playerName, facts)}</p>
               </div>
             </article>
@@ -161,7 +173,7 @@ export function AiHelperDialog({ initialGameIndex, onClose }: { initialGameIndex
       </section>
 
       <footer className="ai-helper-actions">
-        <button disabled={isWaiting || Boolean(readyMessage)} onClick={getSuggestions} type="button">
+        <button aria-disabled={isWaiting || Boolean(readyMessage)} onClick={getSuggestions} type="button">
           {isWaiting ? 'Getting suggestions…' : suggestions.length ? 'Ask again' : 'Get suggestions'}
         </button>
         <button onClick={closeDialog} type="button">Close</button>

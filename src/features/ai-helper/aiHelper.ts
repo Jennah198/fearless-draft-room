@@ -1,12 +1,11 @@
 import type { DraftFacts } from './draftFacts'
 import type { PlayerRole } from '../../rules'
-
-export type Advice = 'pick now' | 'save for later'
+import { savedExample, type SavedExample } from './savedExample'
 
 export interface Suggestion {
   role: PlayerRole
-  champion: string
-  advice: Advice
+  play: string
+  save: string | null
   reason: string
 }
 
@@ -17,7 +16,6 @@ export type SuggestionRequest =
   | { ok: false; error: SuggestionError }
 
 const ROLES: readonly PlayerRole[] = ['top', 'jungle', 'mid', 'bot', 'support']
-const ADVICE: readonly Advice[] = ['pick now', 'save for later']
 const ID_PATTERN = /^[A-Za-z0-9]{1,20}$/
 const cache = new Map<string, Suggestion[]>()
 
@@ -33,33 +31,51 @@ export function serializeFacts(facts: DraftFacts): string {
   return JSON.stringify(facts)
 }
 
+function reasonNamesChampion(reason: string, facts: DraftFacts): boolean {
+  const ids = new Set<string>()
+  for (const team of ['us', 'them'] as const) {
+    for (const id of [...facts.draft[team].bans, ...facts.draft[team].picks]) ids.add(id)
+  }
+  for (const role of ROLES) {
+    for (const id of [...facts.roles[role].comfort, ...facts.roles[role].playable]) ids.add(id)
+  }
+  return [...ids].some((id) => new RegExp(`(?:^|[^A-Za-z0-9])${id}(?:$|[^A-Za-z0-9])`, 'i').test(reason))
+}
+
 /** Checks the server response against the current role pools before it reaches the screen. */
 export function checkSuggestions(value: unknown, facts: DraftFacts): Suggestion[] {
   if (!hasExactKeys(value, ['suggestions']) || !Array.isArray(value.suggestions)
     || value.suggestions.length < 1 || value.suggestions.length > 3) return []
 
-  const seen = new Set<string>()
+  const seenRoles = new Set<PlayerRole>()
   const checked: Suggestion[] = []
   for (const item of value.suggestions) {
-    if (!hasExactKeys(item, ['role', 'champion', 'advice', 'reason'])) continue
-    const { role, champion, advice, reason } = item
+    if (!hasExactKeys(item, ['role', 'play', 'save', 'reason'])) continue
+    const { role, play, save, reason } = item
     if (typeof role !== 'string' || !ROLES.includes(role as PlayerRole)) continue
-    if (typeof champion !== 'string' || !ID_PATTERN.test(champion) || seen.has(champion)) continue
-    if (typeof advice !== 'string' || !ADVICE.includes(advice as Advice)) continue
-    if (typeof reason !== 'string' || reason.trim().length === 0 || reason.length > 240) continue
+    if (seenRoles.has(role as PlayerRole)) continue
+    if (typeof play !== 'string' || !ID_PATTERN.test(play)) continue
+    if (typeof reason !== 'string' || reason.length > 240) continue
     if (/[\r\n\u0000-\u001f]/.test(reason)) continue
 
     const pool = facts.roles[role as PlayerRole]
-    const freeChampions = [...pool.comfort, ...pool.playable]
-    if (!freeChampions.includes(champion)) continue
-    if (advice === 'save for later' && (
-      facts.gameNumber === facts.bestOf
-      || facts.mode === 'off'
-      || !freeChampions.some((free) => free !== champion)
-    )) continue
+    if (![...pool.comfort, ...pool.playable].includes(play)) continue
+    const checkedSave = typeof save === 'string'
+      && ID_PATTERN.test(save)
+      && save !== play
+      && pool.comfort.includes(save)
+      && facts.gameNumber !== facts.bestOf
+      && facts.mode !== 'off'
+      ? save
+      : null
 
-    seen.add(champion)
-    checked.push({ role: role as PlayerRole, champion, advice: advice as Advice, reason: reason.trim() })
+    seenRoles.add(role as PlayerRole)
+    checked.push({
+      role: role as PlayerRole,
+      play,
+      save: checkedSave,
+      reason: reasonNamesChampion(reason, facts) ? '' : reason.trim(),
+    })
   }
   return checked
 }
@@ -101,6 +117,15 @@ export function rememberSuggestions(facts: DraftFacts, suggestions: Suggestion[]
   cache.delete(key)
   cache.set(key, suggestions)
   if (cache.size > 10) cache.delete(cache.keys().next().value as string)
+}
+
+export function savedSuggestionsForFacts(
+  facts: DraftFacts,
+  example: SavedExample | null = savedExample,
+): { date: string; suggestions: Suggestion[] } | null {
+  if (!example || serializeFacts(example.facts) !== serializeFacts(facts)) return null
+  const suggestions = checkSuggestions({ suggestions: example.suggestions }, facts)
+  return suggestions.length ? { date: example.date, suggestions } : null
 }
 
 export function clearSuggestionCache(): void {

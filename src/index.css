@@ -1636,7 +1636,7 @@ dialog.champion-picker::backdrop {
 .prep-sheet-dialog-actions button:hover { background: #283936; }
 
 .ai-helper-open-button:disabled,
-.ai-helper-actions button:disabled { cursor: not-allowed; opacity: .6; }
+.ai-helper-actions button[aria-disabled="true"] { cursor: not-allowed; opacity: .6; }
 
 dialog.ai-helper-dialog:not([open]) { display: none; }
 
@@ -1686,15 +1686,18 @@ dialog.ai-helper-dialog::backdrop { background: rgba(5, 9, 10, .78); }
 .ai-helper-status, .ai-helper-error { margin: 0; font-size: 13px; line-height: 1.4; }
 .ai-helper-status { color: #b9d8d1; }
 .ai-helper-error { border-left: 3px solid #c97866; padding-left: 9px; color: #f0c4b8; }
+.ai-helper-saved-title { margin: 0; color: #d7c795; font-size: 13px; }
 .ai-helper-suggestions { display: grid; min-height: 0; gap: 8px; overflow: auto; }
 .ai-helper-suggestion { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; border: 1px solid #303d3b; border-radius: 7px; padding: 9px; background: #202827; }
 .ai-helper-portrait { display: block; width: 48px; height: 48px; overflow: hidden; border-radius: 5px; background: #111717; }
 .ai-helper-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ai-helper-suggestion-copy { min-width: 0; }
 .ai-helper-suggestion-copy h3 { margin: 0; font-size: 15px; }
-.ai-helper-player, .ai-helper-advice, .ai-helper-reason, .ai-helper-checked { margin: 2px 0 0; font-size: 12px; line-height: 1.35; }
+.ai-helper-player, .ai-helper-save, .ai-helper-reason, .ai-helper-checked { margin: 2px 0 0; font-size: 12px; line-height: 1.35; }
 .ai-helper-player, .ai-helper-checked { color: #aab9b6; }
-.ai-helper-advice { color: #8de0c9; font-weight: 750; }
+.ai-helper-save { display: flex; align-items: center; gap: 6px; color: #8de0c9; font-weight: 750; }
+.ai-helper-save-portrait { display: block; width: 24px; height: 24px; flex: 0 0 24px; overflow: hidden; border-radius: 3px; background: #111717; }
+.ai-helper-save-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ai-helper-reason { color: #e5eeec; }
 .ai-helper-actions { justify-content: flex-end; }
 .ai-helper-actions button {

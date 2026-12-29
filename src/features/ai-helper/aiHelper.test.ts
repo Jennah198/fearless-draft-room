@@ -11,6 +11,7 @@ import {
   readinessMessage,
   rememberSuggestions,
   requestSuggestions,
+  savedSuggestionsForFacts,
   serializeFacts,
   suggestionErrorText,
   type Suggestion,
@@ -24,9 +25,9 @@ function makeFacts() {
 
 const suggestion: Suggestion = {
   role: 'mid',
-  champion: 'Azir',
-  advice: 'pick now',
-  reason: 'Azir is free for mid with four games after this one.',
+  play: 'Azir',
+  save: null,
+  reason: 'Mid has 2 comfort champions left with 4 games after this one.',
 }
 
 function response(body: unknown, status = 200): Response {
@@ -56,31 +57,52 @@ describe('AI helper logic', () => {
     expect(init?.signal).toBeInstanceOf(AbortSignal)
   })
 
-  it('checks free champions, repeat champions, advice rules and malformed answers', () => {
+  it('checks free champions, unique roles, save rules and malformed answers', () => {
     const { facts } = makeFacts()
+    const midFacts = {
+      ...facts,
+      roles: { ...facts.roles, mid: { comfort: ['Azir', 'Orianna'], playable: ['Syndra'] } },
+    }
     const result = checkSuggestions({ suggestions: [
-      suggestion,
-      { ...suggestion, role: 'top', champion: 'NotFree' },
-      { ...suggestion, champion: 'Azir', role: 'top' },
-    ] }, facts)
+      { ...suggestion, play: 'Syndra', save: 'Orianna' },
+      { ...suggestion, play: 'Azir' },
+      { ...suggestion, play: 'NotFree', role: 'top' },
+    ] }, midFacts)
 
-    expect(result).toEqual([suggestion])
+    expect(result).toEqual([{ ...suggestion, play: 'Syndra', save: 'Orianna' }])
     expect(checkSuggestions({ suggestions: 'not an array' }, facts)).toEqual([])
 
+    const invalidSave = checkSuggestions({ suggestions: [{ ...suggestion, save: 'NotFree' }] }, facts)
+    expect(invalidSave).toEqual([{ ...suggestion, save: null }])
     const finalGame = { ...facts, gameNumber: facts.bestOf }
-    expect(checkSuggestions({ suggestions: [{ ...suggestion, advice: 'save for later' }] }, finalGame)).toEqual([])
+    expect(checkSuggestions({ suggestions: [{ ...suggestion, save: 'Azir' }] }, finalGame)).toEqual([
+      { ...suggestion, save: null },
+    ])
     const modeOff = { ...facts, mode: 'off' as const }
-    expect(checkSuggestions({ suggestions: [{ ...suggestion, advice: 'save for later' }] }, modeOff)).toEqual([])
+    expect(checkSuggestions({ suggestions: [{ ...suggestion, save: 'Azir' }] }, modeOff)).toEqual([
+      { ...suggestion, save: null },
+    ])
   })
 
-  it('rejects save advice when there is no other champion free for that role', () => {
+  it('rejects a save equal to the play and removes fact champion ids from reasons', () => {
     const { facts } = makeFacts()
     const singleChampion = {
       ...facts,
-      roles: { ...facts.roles, mid: { comfort: ['Azir'], playable: [] } },
+      roles: { ...facts.roles, mid: { comfort: ['Azir'], playable: ['Syndra'] } },
     }
+    const factId = 'Azir'
 
-    expect(checkSuggestions({ suggestions: [{ ...suggestion, advice: 'save for later' }] }, singleChampion)).toEqual([])
+    expect(checkSuggestions({ suggestions: [{
+      ...suggestion,
+      play: 'Syndra',
+      save: 'Syndra',
+      reason: `${factId} is in this draft; mid has 1 comfort and 1 playable left.`,
+    }] }, singleChampion)).toEqual([{
+      ...suggestion,
+      play: 'Syndra',
+      save: null,
+      reason: '',
+    }])
   })
 
   it('explains when the draft or all player pools have no advice options', () => {
@@ -119,6 +141,25 @@ describe('AI helper logic', () => {
     expect(cachedSuggestions(facts)).toEqual([suggestion])
     expect(cachedSuggestions({ ...facts, gameNumber: 2 })).toBeNull()
     expect(serializeFacts(facts)).not.toContain('playerName')
+  })
+
+  it('uses a saved answer only for identical facts and checks it like a new answer', () => {
+    const { facts } = makeFacts()
+    const saved = {
+      facts,
+      suggestions: [{ ...suggestion, reason: 'Azir is in the draft.' }],
+      date: '2026-04-03',
+    }
+
+    expect(savedSuggestionsForFacts(facts, saved)).toEqual({
+      date: '2026-04-03',
+      suggestions: [{ ...suggestion, reason: '' }],
+    })
+    expect(savedSuggestionsForFacts({ ...facts, gameNumber: 2 }, saved)).toBeNull()
+    expect(savedSuggestionsForFacts(facts, {
+      ...saved,
+      suggestions: [{ ...suggestion, play: 'NotFree' }],
+    })).toBeNull()
   })
 
   it('explains server errors, network failures and unavailable development endpoints', async () => {
