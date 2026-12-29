@@ -89,3 +89,14 @@ For each task: what was asked, what Junie did, and what the review found.
   data and wording written down, came back right the first time.
 
 ![The example series: two drafted games, and a warning about game 3](docs/screenshots/04-example-series.png)
+
+### 7. Draft plans: the rules
+
+- **Asked for:** the logic behind "if they ban Orianna, Lulit picks Syndra, or else
+  Viktor", with tests and no screen (task 7 in `docs/junie-tasks.md`).
+- **Junie built:** the plan check, the saved plans and 16 tests in 3 minutes 11 seconds.
+  It used the board's own `findProblem` for every answer, so a plan and the board can't
+  disagree about a lock.
+- **Review found:** nothing to fix. Five example plans were tried against the example
+  series, and each one gave the expected state, including plans that come back when an
+  earlier game is corrected.

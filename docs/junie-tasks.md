@@ -232,3 +232,52 @@ press "New series" and Escape: nothing should change.
 
 **Check by hand:** nothing to see yet. Read the test names: they should sound like a coach
 talking.
+
+## 8. Draft plans: the screen
+
+> Read AGENTS.md. Show the saved draft plans next to pool health. This task only shows
+> plans. Adding and editing them is the next task. Skip the plan.
+>
+> Layout:
+> - Put a "Draft plans" panel to the right of pool health: about 60% pool health, 40%
+>   plans. Put the state under the counts in the pool cells if they get too narrow. Stack
+>   the panels on narrow screens.
+> - Best of 5 must still fit 1366 x 768 without scrolling the page, with no text under
+>   12px. If there are many plans, only the list scrolls.
+>
+> The panel, in `src/features/draft-plans`:
+> - Check the plans against one game. By default that is the current game: the first
+>   visible game where our five picks are not all filled, the same rule as the pool health
+>   headline. If all are filled, use the last visible game. A small select offers
+>   "Current game (3)" and each visible game.
+> - One row per plan, as a sentence: "If they ban Orianna, Lulit picks Syndra, or else
+>   Viktor." Use the player's name from the pools and champion names, not ids.
+> - Order the rows by state: now, ready, impossible, done, not needed. Keep the saved
+>   order inside each group.
+> - Each row says its state in words, with an icon. "Now" is the loudest thing in the
+>   panel and names the best answer: "Pick Syndra now". Impossible is greyed out and still
+>   readable. Done and not needed are quiet.
+> - Cross out an answer that is not possible and say why, such as "Rell: Picked by Us in
+>   game 1". Use the same wording as the board: move `problemText` out of `SeriesBoard`
+>   and share it. For `no-picks-left` say "Our five picks are in".
+> - Announce a plan that becomes "now" to screen readers.
+> - With no plans, show one line: "Prepare your answers before the draft: if they ban this,
+>   we pick that."
+>
+> The example:
+> - "Load an example" also loads the five plans below. Ask first if there are picks or
+>   plans to replace, and mention plans in the question.
+> - The "New series" question says that pools, plans and settings are kept.
+>
+> 1. They ban Orianna: mid picks Syndra, Viktor.
+> 2. They pick Ornn: top picks Gnar, Aatrox.
+> 3. They ban Kai'Sa: bot picks Ezreal, Xayah.
+> 4. They ban Nautilus: support picks Rell, Leona.
+> 5. They pick Nocturne: jungle picks Xin Zhao, Sejuani.
+>
+> In game 3 of the example these must be: ready with Syndra, ready with Aatrox, ready with
+> Ezreal, impossible, not needed. Test that, the row order and the current game rule. Run
+> the tests and the build when you finish.
+
+**Check by hand:** load the example, then enter Orianna as their first ban in game 3. The
+first plan should jump out and say to pick Syndra.
