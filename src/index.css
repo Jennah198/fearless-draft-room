@@ -1097,7 +1097,7 @@ dialog.pool-editor::backdrop { background: rgba(5, 9, 10, .78); }
   min-width: 0;
 }
 
-.draft-plan-selected-trigger-field .search-label { display: block; }
+.draft-plan-selected-trigger-field .search-label { display: block; margin-bottom: 0; }
 
 .draft-plan-selected-trigger {
   display: flex;
@@ -1241,8 +1241,18 @@ dialog.pool-editor::backdrop { background: rgba(5, 9, 10, .78); }
   justify-content: space-between;
   gap: 10px;
   border-top: 1px solid #303b3a;
-  padding-top: 8px;
+  padding: 8px 4px 5px;
 }
+
+.draft-plan-editor .champion-search input:disabled {
+  border-color: #3a4544;
+  background: #171e1e;
+  color: #a8b5b3;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.draft-plan-editor .champion-search .result-hint { color: #a8b5b3; }
 
 .draft-plan-editor-actions > div { display: flex; gap: 7px; }
 

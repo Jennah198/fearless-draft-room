@@ -4,6 +4,7 @@ import { ChampionSearch } from '../../components/ChampionSearch'
 import { PLAYER_ROLES, type ChampionId, type DraftPlan, type PlayerRole } from '../../rules'
 import { MAX_PLAN_ANSWERS, usePlanStore, validateDraftPlan } from '../../store/planStore'
 import { usePoolStore } from '../../store/poolStore'
+import { answerToFocusAfterInvalidSave, planAnswerSearchEmptyMessage } from './draftPlanEditorHelpers'
 
 const roleLabels: Record<PlayerRole, string> = {
   top: 'Top',
@@ -158,8 +159,11 @@ export function DraftPlanEditor({
   function focusFirstProblem(field: 'trigger' | 'role' | 'answers') {
     if (field === 'trigger') triggerSearchRef.current?.focus()
     else if (field === 'role') roleRef.current?.focus()
-    else if (answers[0]) answerActionRefs.current.get(answers[0])?.get('remove')?.focus()
-    else answerSearchRef.current?.focus()
+    else {
+      const answerToFocus = answerToFocusAfterInvalidSave(triggerChampion, answers)
+      if (answerToFocus) answerActionRefs.current.get(answerToFocus)?.get('remove')?.focus()
+      else answerSearchRef.current?.focus()
+    }
   }
 
   function savePlan() {
@@ -329,6 +333,12 @@ export function DraftPlanEditor({
             id="draft-plan-answer-search"
             inputRef={answerSearchRef}
             label="Search other champions"
+            noResultsMessage={(matchingChampions) => planAnswerSearchEmptyMessage(
+              matchingChampions,
+              poolEntries.map(({ champion }) => champion),
+              answers,
+              roleName,
+            )}
             onSelect={addSearchedChampion}
             resultsClassName="draft-plan-search-results"
           />

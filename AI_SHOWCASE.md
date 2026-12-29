@@ -140,3 +140,14 @@ For each task: what was asked, what Junie did, and what the review found.
   last row of pool health ran into the footer. Junie fixed that in a second round, and
   six window sizes were measured again. When the trigger champion is also an answer, a
   failed save can still focus the wrong answer. That starts task 11.
+
+### 11. Finish the plan editor
+
+- **Asked for:** the right answer focused after a failed save, and four small repairs to
+  how the editor looks and explains itself (task 11 in `docs/junie-tasks.md`). A second AI
+  assistant inside WebStorm read the task 10 code, found the focus bug and drafted this
+  task.
+- **Junie built:** all five in 2 minutes 5 seconds, with 6 new tests. It put the focus
+  choice and the search messages in small functions that can be tested without a screen.
+- **Review in a real browser found:** nothing to fix. The bug was tried with the champion
+  as the first, second and third answer, and the pool editor still worked.

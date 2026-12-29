@@ -376,3 +376,47 @@ outline should always be visible.
 
 **Check by hand:** write "If they ban Yone" with the answers Zeri, then Yone. Save. The
 teal outline should be on "Remove Yone".
+
+## 12. One-page prep sheet
+
+> Read AGENTS.md, then add a prep sheet: one printed page a coach can take on stage. Use
+> the browser's own print window, where a coach can also choose "Save as PDF". Don't add a
+> dependency. Skip the plan.
+>
+> **The button.** Add "Prep sheet" to the top bar, next to "New series". It opens a dialog
+> with a game select (starting on the current game, from `currentPlanGameIndex`), a preview
+> of the sheet, "Print or save as PDF" and "Close". Escape closes it, and focus goes back to
+> the button.
+>
+> **The sheet**, for the chosen game, from top to bottom:
+> - "Game 3 of 5", the Fearless mode, our side, and who picks first.
+> - The main warning for this game, if there is one, such as "Lulit is down to one comfort
+>   champion: Orianna."
+> - One row per player: name, role, comfort champions still free, playable champions still
+>   free, and champions that are gone with the reason. If a pool is empty, say "No pool
+>   set".
+> - Draft plans that can still matter (now and ready), in the panel's order. Leave out
+>   answers that are gone. Then list the impossible plans under "Needs a new answer".
+> - Every champion locked for us before this game, and for them, with who used it and in
+>   which game. If both lists are the same, show one list.
+> - An empty box with the title "Notes", using the space that is left.
+> - The Riot notice, small.
+>
+> **Rules.**
+> - Put the content of the sheet in a pure function in `src/features/prep-sheet`, with
+>   tests. Use `locksFor`, `poolHealth`, `checkPlansForGame` and `problemText`. Never work
+>   out locks again.
+> - Test it with the example series for games 1, 3 and 5, an empty series, soft mode, and
+>   fearless off.
+> - In print: only the sheet, black on white, no text under 9pt, and nothing shown by
+>   colour alone. No champion images, because browsers can print before they load.
+> - It must fit on one page, in both A4 and US Letter, for game 5 of a full series with 15
+>   plans. If plans don't fit, show the first ones and say how many more there are. Never
+>   cut anything silently.
+> - The main screen must keep its layout at 1366 x 768 and 1366 x 650.
+>
+> Run the tests and the build when you finish. Don't open the print window yourself: it
+> blocks the browser.
+
+**Check by hand:** load the example, press "Prep sheet", choose "Save as PDF", and read
+the page as if you were on stage with 30 seconds left.

@@ -27,6 +27,7 @@ export function ChampionSearch({
   resultsClassName = '',
   disabled = false,
   hideResultsWhenEmpty = false,
+  noResultsMessage,
 }: {
   id: string
   label: string
@@ -40,17 +41,20 @@ export function ChampionSearch({
   resultsClassName?: string
   disabled?: boolean
   hideResultsWhenEmpty?: boolean
+  noResultsMessage?: (matchingChampions: readonly Champion[]) => ReactNode
 }) {
   const [query, setQuery] = useState('')
   const [highlighted, setHighlighted] = useState(0)
   const resultsRef = useRef<HTMLDivElement>(null)
   const resultId = `${id}-results`
+  const matchingChampions = useMemo(() => searchChampions(query), [query])
   const results = useMemo(() => {
     const excluded = new Set(excludedChampions)
-    return searchChampions(query).filter((champion) => !excluded.has(champion.id))
-  }, [excludedChampions, query])
+    return matchingChampions.filter((champion) => !excluded.has(champion.id))
+  }, [excludedChampions, matchingChampions])
   const showResults = !hideResultsWhenEmpty || query.trim().length > 0
   const visibleResults = showResults ? results : []
+  const emptyResultsMessage = noResultsMessage?.(matchingChampions)
 
   useEffect(() => {
     setHighlighted(0)
@@ -129,7 +133,9 @@ export function ChampionSearch({
             {resultMeta?.(champion)}
           </button>
         ))}
-        {showResults && visibleResults.length === 0 && <p className="no-results">No champions match that search.</p>}
+        {showResults && visibleResults.length === 0 && (
+          <p className="no-results">{emptyResultsMessage ?? 'No champions match that search.'}</p>
+        )}
       </div>
     </div>
   )
