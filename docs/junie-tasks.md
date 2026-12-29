@@ -469,3 +469,72 @@ the page as if you were on stage with 30 seconds left.
 >
 > Run the tests and the build when you finish. Never ask for the key, and never write one in
 > a file.
+
+## 14. AI helper: better advice, and the screen
+
+> Read AGENTS.md. Two parts: better instructions for the AI in `api/suggest.ts`, and the
+> screen in `src/features/ai-helper`. Don't add a dependency. Skip the plan.
+>
+> **1. Better advice.** On the live site, the AI gave reasons such as "Strong lane bully",
+> which say nothing about this series.
+> - In the endpoint, work out these numbers from the facts and add them to what the AI gets:
+>   games left after this one, and for each role how many comfort and playable champions are
+>   still free.
+> - Replace the system message with this:
+>
+>   ```
+>   You help a League of Legends coach spend champions across a Fearless Draft series.
+>   What a pick costs depends on the mode:
+>   - hard: a champion picked by either team is gone for both teams in later games.
+>   - soft: a champion is gone in later games only for the team that picked it.
+>   - ironman: like hard, and banned champions are gone in later games too.
+>   - off: nothing is lost between games.
+>   Give one to three suggestions, most important first. Start with the role that has the
+>   fewest comfort champions left for the games that remain.
+>   - "save for later": this champion is worth keeping, and the role has another free
+>     champion to play now.
+>   - "pick now": the role can afford it, or there is no later game to save it for.
+>   Choose only champions from that role's comfort or playable list.
+>   Each reason is one short sentence in simple English. It must use the numbers given: how
+>   many comfort or playable champions the role has left, and how many games remain. Name
+>   the champion to play instead when you say "save for later".
+>   Never describe a champion's strength, style, abilities, win rate or patch.
+>   Never say "save for later" in the last game or when the mode is off.
+>   Good reason: "Orianna is the only comfort mid left with 2 games to go, so play Syndra
+>   now."
+>   Bad reason: "Strong lane bully with good sustain."
+>   ```
+> - In code, also drop "save for later" when the mode is off, or when the role has no other
+>   free champion.
+>
+> **2. The screen.**
+> - Add "Ask the AI" to the top bar, before "Prep sheet". It opens a dialog with a game
+>   select (starting on the current game) and a "Get suggestions" button. Opening the dialog
+>   never calls the AI. Only the button does.
+> - Each suggestion shows the portrait, the champion, the player's name and role, "Pick now"
+>   or "Save for later" in words, and the AI's reason. Under it, show a line from our own
+>   rules, such as "Checked: 1 comfort and 2 playable left for Lulit, 2 games after this
+>   one."
+> - Always show: "AI suggestions can be wrong. You decide." and "Sends champions and roles
+>   to Groq, never player names."
+> - While waiting, say so and disable the button. After 25 seconds, stop waiting. Ignore an
+>   answer that arrives after the dialog closed or the game changed.
+> - Explain every error in simple words: `busy` ("The free daily limit may be reached. Try
+>   again later."), `not-set-up`, `unavailable`, and no network. Always add that the rest of
+>   the app still works.
+> - If no player has a pool champion left, or our five picks are in, say so and don't call
+>   the AI.
+> - Check the answer in the browser too: show only champions that are still free for that
+>   role.
+> - Keep the last answer in memory for the same facts, so opening the dialog again doesn't
+>   use another request. Then the button says "Ask again".
+> - The AI never changes the draft, the pools or the plans.
+> - Escape closes the dialog, and focus goes back to "Ask the AI". Read the answer and
+>   errors out to screen readers. The main screen must keep its layout at 1366 x 768 and
+>   1366 x 650.
+>
+> Put the logic (what to send, checking the answer, error texts, the "Checked" line) in pure
+> functions with tests, and use a fake `fetch`. `npm run dev` has no server part, so there
+> the dialog should show the `unavailable` text.
+>
+> Run the tests and the build when you finish. Never ask for the key.

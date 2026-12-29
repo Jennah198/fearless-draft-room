@@ -166,3 +166,16 @@ For each task: what was asked, what Junie did, and what the review found.
   A4 and US Letter with 15 plans in Hard, Soft and Ironman mode, were one page each.
 
 ![The prep sheet for game 3 of the example series](docs/screenshots/07-prep-sheet.png)
+
+### 13. AI helper: the server part
+
+- **Asked for:** an endpoint that suggests which champions to pick now and which to save,
+  and can only choose from what the rules allow (task 13 in `docs/junie-tasks.md`).
+- **Junie built:** the anonymous draft facts, the endpoint and 18 tests with a fake AI. The
+  tests cover a wrong website, a request that is too big, a limit that is reached, and an
+  AI that suggests an illegal champion.
+- **Review on the live site found:** it answered in one second, and every suggestion was
+  legal. But the advice was weak. "Strong lane bully" has nothing to do with the series,
+  and it said to pick a player's last comfort champion without mentioning that it was the
+  last one. The legal check was good, but the instructions to the AI were not. They are
+  rewritten in task 14.
