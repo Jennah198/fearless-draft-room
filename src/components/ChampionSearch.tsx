@@ -20,6 +20,7 @@ export function ChampionSearch({
   hint,
   onSelect,
   inputRef,
+  focusAfterSelect,
   placeholder = 'Type a champion name…',
   excludedChampions = [],
   resultMeta,
@@ -32,6 +33,7 @@ export function ChampionSearch({
   hint: string
   onSelect: (champion: Champion) => void
   inputRef?: RefObject<HTMLInputElement | null>
+  focusAfterSelect?: () => void
   placeholder?: string
   excludedChampions?: readonly ChampionId[]
   resultMeta?: (champion: Champion) => ReactNode
@@ -62,7 +64,8 @@ export function ChampionSearch({
     onSelect(champion)
     setQuery('')
     setHighlighted(0)
-    inputRef?.current?.focus()
+    if (focusAfterSelect) focusAfterSelect()
+    else inputRef?.current?.focus()
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {

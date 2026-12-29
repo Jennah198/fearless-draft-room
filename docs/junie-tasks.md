@@ -350,3 +350,29 @@ then enter Yone as their pick and watch the plan jump to the top.
 
 **Check by hand:** add, reorder, remove and delete using only the keyboard. The teal
 outline should always be visible.
+
+## 11. Finish the plan editor
+
+> Read AGENTS.md. A small task in `src/features/draft-plans`,
+> `src/components/ChampionSearch.tsx` and `src/index.css`. Change only what is listed,
+> and skip the plan.
+>
+> - When the trigger champion is also an answer, a failed save must focus that answer's
+>   Remove button. Now it always focuses the first answer's, so a coach could remove the
+>   wrong champion. Keep the other focus rules as they are.
+> - Put the choice of which answer to focus in a small pure function, and test it with
+>   the trigger champion as the first, second and third answer.
+> - The focus outline of "Save plan" is cut off at the bottom. Show all of it, on
+>   "Cancel" and "Delete plan" too.
+> - When there are three answers, the answer search is disabled but looks usable. Make it
+>   look disabled. Keep the hint "Remove an answer before adding another." easy to read.
+> - The chosen trigger champion sits about 5px lower than the "They" select. Line them up.
+> - Typing a champion from the player's own pool into the answer search says "No champions
+>   match that search." Say why instead, such as "Syndra is in Lulit's pool. Choose them
+>   above." If they are already an answer, say that.
+>
+> The pool editor must keep working and looking exactly as it does now. Run the tests and
+> the build when you finish.
+
+**Check by hand:** write "If they ban Yone" with the answers Zeri, then Yone. Save. The
+teal outline should be on "Remove Yone".

@@ -128,7 +128,7 @@ export function DraftPlans() {
                       ))}.
                     </p>
                     <button
-                      aria-label={`Edit plan for ${pools[plan.role].name}`}
+                      aria-label={`Edit plan: if they ${plan.trigger.kind} ${championName(plan.trigger.champion)}, ${pools[plan.role].name} picks ${plan.answers.map(championName).join(', ')}`}
                       className="draft-plan-edit"
                       onClick={(event) => openEditor(plan.id, event.currentTarget)}
                       type="button"

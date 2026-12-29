@@ -33,6 +33,20 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   padding: 20px 24px 12px;
 }
 
+@media (min-width: 1101px) {
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  .planning-panels {
+    flex: 1 0 auto;
+  }
+
+  .draft-plans { contain: size; }
+}
+
 .topbar {
   display: flex;
   align-items: flex-end;
@@ -1075,6 +1089,44 @@ dialog.pool-editor::backdrop { background: rgba(5, 9, 10, .78); }
 .draft-plan-trigger-controls > label {
   display: grid;
   gap: 5px;
+}
+
+.draft-plan-selected-trigger-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.draft-plan-selected-trigger-field .search-label { display: block; }
+
+.draft-plan-selected-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 1px solid #405452;
+  border-radius: 5px;
+  padding: 2px 5px;
+  background: #111717;
+}
+
+.draft-plan-selected-trigger .pool-editor-portrait { width: 30px; height: 30px; flex-basis: 30px; }
+
+.draft-plan-selected-trigger-name {
+  min-width: 0;
+  flex: 1;
+  color: #eef5f3;
+}
+
+.draft-plan-selected-trigger button {
+  min-height: 28px;
+  border: 1px solid #405452;
+  border-radius: 4px;
+  padding: 3px 8px;
+  background: #202728;
+  color: #e5eeec;
+  font-size: 12px;
+  cursor: pointer;
 }
 
 .draft-plan-editor select {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { championById, type Champion } from '../../data/champions'
+import { championById, championImage, type Champion } from '../../data/champions'
 import { ChampionSearch } from '../../components/ChampionSearch'
 import { PLAYER_ROLES, type ChampionId, type DraftPlan, type PlayerRole } from '../../rules'
 import { MAX_PLAN_ANSWERS, usePlanStore, validateDraftPlan } from '../../store/planStore'
@@ -23,6 +23,9 @@ function answerListText(answers: readonly ChampionId[]): string {
   '')
 }
 
+type AnswerAction = 'up' | 'down' | 'remove'
+type PendingAnswerFocus = { champion: ChampionId; action: AnswerAction } | 'answer-search'
+
 export function DraftPlanEditor({
   plan,
   onClose,
@@ -33,14 +36,22 @@ export function DraftPlanEditor({
   const [id] = useState(() => plan?.id ?? crypto.randomUUID())
   const [triggerKind, setTriggerKind] = useState<'ban' | 'pick'>(plan?.trigger.kind ?? 'ban')
   const [triggerChampion, setTriggerChampion] = useState<ChampionId | null>(plan?.trigger.champion ?? null)
+  const [changingTrigger, setChangingTrigger] = useState(false)
   const [role, setRole] = useState<PlayerRole | null>(plan?.role ?? null)
   const [answers, setAnswers] = useState<ChampionId[]>(() => [...(plan?.answers ?? [])])
+  const [showValidationErrors, setShowValidationErrors] = useState(false)
   const pools = usePoolStore((state) => state.pools)
   const addPlan = usePlanStore((state) => state.addPlan)
   const updatePlan = usePlanStore((state) => state.updatePlan)
   const removePlan = usePlanStore((state) => state.removePlan)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerKindRef = useRef<HTMLSelectElement>(null)
+  const triggerSearchRef = useRef<HTMLInputElement>(null)
+  const roleRef = useRef<HTMLSelectElement>(null)
+  const answerSearchRef = useRef<HTMLInputElement>(null)
+  const saveButtonRef = useRef<HTMLButtonElement>(null)
+  const answerActionRefs = useRef(new Map<ChampionId, Map<AnswerAction, HTMLButtonElement>>())
+  const pendingAnswerFocusRef = useRef<PendingAnswerFocus | null>(null)
   const deletedRef = useRef(false)
   const rolePool = role ? pools[role] : null
   const poolEntries = rolePool?.champions ?? []
@@ -56,8 +67,9 @@ export function DraftPlanEditor({
     answers,
   }
   const validationErrors = validateDraftPlan(draft)
+  const visibleValidationErrors = showValidationErrors ? validationErrors : []
   const errorsFor = (field: 'trigger' | 'role' | 'answers') =>
-    validationErrors.filter((error) => error.field === field)
+    visibleValidationErrors.filter((error) => error.field === field)
   const answerSearchDisabled = answers.length >= MAX_PLAN_ANSWERS
   const roleName = role ? pools[role].name.trim() || roleLabels[role] : 'a player'
   const triggerName = triggerChampion ? championName(triggerChampion) : 'a champion'
@@ -69,6 +81,24 @@ export function DraftPlanEditor({
     triggerKindRef.current?.focus()
   }, [])
 
+  useEffect(() => {
+    if (changingTrigger) triggerSearchRef.current?.focus()
+  }, [changingTrigger])
+
+  useEffect(() => {
+    const pendingFocus = pendingAnswerFocusRef.current
+    if (!pendingFocus) return
+    pendingAnswerFocusRef.current = null
+    if (pendingFocus === 'answer-search') answerSearchRef.current?.focus()
+    else answerActionRefs.current.get(pendingFocus.champion)?.get(pendingFocus.action)?.focus()
+  }, [answers])
+
+  useEffect(() => {
+    if (answerSearchRef.current?.disabled && document.activeElement === answerSearchRef.current) {
+      saveButtonRef.current?.focus()
+    }
+  }, [answerSearchDisabled])
+
   function closeDialog() {
     dialogRef.current?.close()
   }
@@ -79,16 +109,39 @@ export function DraftPlanEditor({
       : current.length < MAX_PLAN_ANSWERS ? [...current, champion] : current)
   }
 
+  function setAnswerActionRef(answer: ChampionId, action: AnswerAction, element: HTMLButtonElement | null) {
+    const actions = answerActionRefs.current.get(answer) ?? new Map<AnswerAction, HTMLButtonElement>()
+    if (element) actions.set(action, element)
+    else actions.delete(action)
+    if (actions.size) answerActionRefs.current.set(answer, actions)
+    else answerActionRefs.current.delete(answer)
+  }
+
   function moveAnswer(index: number, direction: -1 | 1) {
+    const target = index + direction
+    const moving = answers[index]
+    if (!moving || target < 0 || target >= answers.length) return
+    const action = direction === -1
+      ? target === 0 ? 'down' : 'up'
+      : target === answers.length - 1 ? 'up' : 'down'
+    pendingAnswerFocusRef.current = { champion: moving, action }
     setAnswers((current) => {
       const next = [...current]
-      const target = index + direction
-      if (target < 0 || target >= next.length) return current
       const moving = next[index]!
       next[index] = next[target]!
       next[target] = moving
       return next
     })
+  }
+
+  function removeAnswer(answer: ChampionId) {
+    const index = answers.indexOf(answer)
+    const nextAnswers = answers.filter((current) => current !== answer)
+    const nextAnswer = nextAnswers[index] ?? nextAnswers[index - 1]
+    pendingAnswerFocusRef.current = nextAnswer
+      ? { champion: nextAnswer, action: 'remove' }
+      : 'answer-search'
+    setAnswers(nextAnswers)
   }
 
   function addSearchedChampion(champion: Champion) {
@@ -97,8 +150,24 @@ export function DraftPlanEditor({
       : current)
   }
 
+  function focusAfterAnswerSearchSelection() {
+    if (answers.length + 1 >= MAX_PLAN_ANSWERS) saveButtonRef.current?.focus()
+    else answerSearchRef.current?.focus()
+  }
+
+  function focusFirstProblem(field: 'trigger' | 'role' | 'answers') {
+    if (field === 'trigger') triggerSearchRef.current?.focus()
+    else if (field === 'role') roleRef.current?.focus()
+    else if (answers[0]) answerActionRefs.current.get(answers[0])?.get('remove')?.focus()
+    else answerSearchRef.current?.focus()
+  }
+
   function savePlan() {
-    if (validationErrors.length) return
+    if (validationErrors.length) {
+      setShowValidationErrors(true)
+      focusFirstProblem(validationErrors[0]!.field)
+      return
+    }
     const candidate: DraftPlan = {
       id,
       trigger: { kind: triggerKind, champion: triggerChampion! },
@@ -111,12 +180,12 @@ export function DraftPlanEditor({
 
   function deletePlan() {
     if (!plan) return
-    removePlan(plan.id)
     deletedRef.current = true
     closeDialog()
   }
 
   function handleClose() {
+    if (deletedRef.current && plan) removePlan(plan.id)
     onClose(deletedRef.current)
   }
 
@@ -169,22 +238,37 @@ export function DraftPlanEditor({
                   <option value="pick">pick</option>
                 </select>
               </label>
-              <ChampionSearch
-                hint="↑ ↓ to browse · Enter to choose"
-                hideResultsWhenEmpty
-                id="draft-plan-trigger-search"
-                label="Champion"
-                onSelect={(champion) => setTriggerChampion(champion.id)}
-                placeholder={triggerChampion ? championName(triggerChampion) : 'Type a champion name…'}
-                resultsClassName="draft-plan-search-results"
-              />
+              {triggerChampion && !changingTrigger ? (
+                <div className="draft-plan-selected-trigger-field">
+                  <span className="search-label">Champion</span>
+                  <div className="draft-plan-selected-trigger">
+                    <span className="pool-editor-portrait"><img alt="" src={championImage(triggerChampion)} /></span>
+                    <span className="draft-plan-selected-trigger-name">{championName(triggerChampion)}</span>
+                    <button onClick={() => setChangingTrigger(true)} type="button">Change</button>
+                  </div>
+                </div>
+              ) : (
+                <ChampionSearch
+                  focusAfterSelect={() => roleRef.current?.focus()}
+                  hint="↑ ↓ to browse · Enter to choose"
+                  hideResultsWhenEmpty
+                  id="draft-plan-trigger-search"
+                  inputRef={triggerSearchRef}
+                  label="Champion"
+                  onSelect={(champion) => {
+                    setTriggerChampion(champion.id)
+                    setChangingTrigger(false)
+                  }}
+                  resultsClassName="draft-plan-search-results"
+                />
+              )}
             </div>
             {errorsFor('trigger').map(({ message }) => <p className="draft-plan-field-error" key={message}>{message}</p>)}
           </div>
 
           <label className="draft-plan-field draft-plan-player-field">
             <span>Then</span>
-            <select onChange={(event) => setRole(event.target.value ? event.target.value as PlayerRole : null)} value={role ?? ''}>
+            <select onChange={(event) => setRole(event.target.value ? event.target.value as PlayerRole : null)} ref={roleRef} value={role ?? ''}>
               <option value="">Choose a player</option>
               {PLAYER_ROLES.map((playerRole) => (
                 <option key={playerRole} value={playerRole}>{pools[playerRole].name || roleLabels[playerRole]}</option>
@@ -220,12 +304,12 @@ export function DraftPlanEditor({
             {answers.length > 0 ? (
               <ol aria-label="Ordered plan answers" className="draft-plan-answer-list">
                 {answers.map((answer, index) => (
-                  <li key={`${answer}-${index}`}>
+                  <li key={answer}>
                     <span>{index + 1}. {championName(answer)}</span>
                     <div>
-                      <button aria-label={`Move ${championName(answer)} up`} disabled={index === 0} onClick={() => moveAnswer(index, -1)} type="button">↑</button>
-                      <button aria-label={`Move ${championName(answer)} down`} disabled={index === answers.length - 1} onClick={() => moveAnswer(index, 1)} type="button">↓</button>
-                      <button aria-label={`Remove ${championName(answer)}`} onClick={() => toggleAnswer(answer)} type="button">Remove</button>
+                      <button aria-label={`Move ${championName(answer)} up`} disabled={index === 0} onClick={() => moveAnswer(index, -1)} ref={(element) => setAnswerActionRef(answer, 'up', element)} type="button">↑</button>
+                      <button aria-label={`Move ${championName(answer)} down`} disabled={index === answers.length - 1} onClick={() => moveAnswer(index, 1)} ref={(element) => setAnswerActionRef(answer, 'down', element)} type="button">↓</button>
+                      <button aria-label={`Remove ${championName(answer)}`} onClick={() => removeAnswer(answer)} ref={(element) => setAnswerActionRef(answer, 'remove', element)} type="button">Remove</button>
                     </div>
                   </li>
                 ))}
@@ -239,9 +323,11 @@ export function DraftPlanEditor({
           <ChampionSearch
             disabled={answerSearchDisabled}
             excludedChampions={excludedChampions}
+            focusAfterSelect={focusAfterAnswerSearchSelection}
             hint={answerSearchDisabled ? 'Remove an answer before adding another.' : '↑ ↓ to browse · Enter to add an answer'}
             hideResultsWhenEmpty
             id="draft-plan-answer-search"
+            inputRef={answerSearchRef}
             label="Search other champions"
             onSelect={addSearchedChampion}
             resultsClassName="draft-plan-search-results"
@@ -255,7 +341,7 @@ export function DraftPlanEditor({
             {plan && <button className="draft-plan-delete" onClick={deletePlan} type="button">Delete plan</button>}
             <div>
               <button onClick={closeDialog} type="button">Cancel</button>
-              <button className="draft-plan-save" type="submit">Save plan</button>
+              <button className="draft-plan-save" ref={saveButtonRef} type="submit">Save plan</button>
             </div>
           </div>
         </div>

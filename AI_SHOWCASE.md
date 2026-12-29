@@ -128,3 +128,15 @@ For each task: what was asked, what Junie did, and what the review found.
   empty field, and the form showed errors before anyone had typed. These became task 10.
 
 ![The coach's own plan: they picked Yone, so Lulit picks Syndra](docs/screenshots/06-own-plan.png)
+
+### 10. Never lose the keyboard
+
+- **Asked for:** keyboard focus that never gets lost in the plan editor, and a page that
+  doesn't scroll because of plans (task 10 in `docs/junie-tasks.md`).
+- **Junie built:** every focus rule on the list, a clear box for the chosen champion, and
+  errors that wait for the first try to save.
+- **Review in a real browser found:** all the focus rules worked, and with 15 plans only
+  the list scrolled. But the task only named a 768px high screen. In a 650px window, the
+  last row of pool health ran into the footer. Junie fixed that in a second round, and
+  six window sizes were measured again. When the trigger champion is also an answer, a
+  failed save can still focus the wrong answer. That starts task 11.
