@@ -7,4 +7,66 @@ export interface SavedExample {
   date: string
 }
 
-export const savedExample: SavedExample | null = null
+/** A real answer from the live site for game 3 of the example series, copied unchanged. */
+export const savedExample: SavedExample | null = {
+  date: '29 December 2026',
+  facts: {
+    gameNumber: 3,
+    bestOf: 5,
+    mode: 'hard',
+    ourSide: 'blue',
+    firstPick: 'us',
+    draft: {
+      us: {
+        bans: [],
+        picks: [],
+      },
+      them: {
+        bans: [],
+        picks: [],
+      },
+    },
+    roles: {
+      top: {
+        comfort: ['Aatrox', 'Ornn'],
+        playable: ['KSante'],
+      },
+      jungle: {
+        comfort: ['Sejuani', 'XinZhao'],
+        playable: ['MonkeyKing'],
+      },
+      mid: {
+        comfort: ['Orianna'],
+        playable: ['Syndra', 'Viktor'],
+      },
+      bot: {
+        comfort: ['Kaisa', 'Ezreal'],
+        playable: ['Xayah'],
+      },
+      support: {
+        comfort: ['Nautilus', 'Rakan'],
+        playable: ['Alistar'],
+      },
+    },
+  },
+  suggestions: [
+    {
+      role: 'mid',
+      play: 'Syndra',
+      save: 'Orianna',
+      reason: 'Mid has only 1 comfort champion left and 3 games remaining.',
+    },
+    {
+      role: 'top',
+      play: 'KSante',
+      save: 'Aatrox',
+      reason: 'Top has 2 comfort champions left and 3 games remaining.',
+    },
+    {
+      role: 'jungle',
+      play: 'MonkeyKing',
+      save: 'Sejuani',
+      reason: 'Jungle has 2 comfort champions left and 3 games remaining.',
+    },
+  ],
+}

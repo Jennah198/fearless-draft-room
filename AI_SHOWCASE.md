@@ -192,3 +192,16 @@ For each task: what was asked, what Junie did, and what the review found.
   contradict itself: "Save for later: Syndra", with the reason "save Orianna and play
   Syndra now". No fake AI in a test would have shown this. In task 15, each suggestion says
   who to play and who to save in separate fields, so the two can't be mixed up.
+
+### 15. AI helper: advice that can't contradict itself
+
+- **Asked for:** an answer with separate places for who to play now and who to save, and a
+  saved answer for the example series (task 15 in `docs/junie-tasks.md`).
+- **Junie built:** the new answer, its checks on the server and in the browser, the cards,
+  and a place for the saved answer, which it left empty as asked.
+- **Review with the real AI found:** no contradictions in six answers, and the same three
+  champions to play and to save each time for game 3. The first of those answers was then
+  saved unchanged during review, not by Junie, with a test that it still fits the example.
+  It only appears when the AI can't answer, and it is labelled as saved.
+
+![The AI helper's suggestions for game 3 of the example series](docs/screenshots/08-ai-helper.png)

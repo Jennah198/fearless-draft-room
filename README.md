@@ -9,8 +9,8 @@ comfort champions can be gone, and a spreadsheet won't warn you in time.
 **Try it:** https://fearless-draft-room-theta.vercel.app. Press "Load an example" to
 see a series two games in.
 
-**Status:** in development. The series board, pool health, draft plans
-and the one-page prep sheet work.
+**Status:** in development. The series board, pool health, draft plans,
+the one-page prep sheet and the AI helper work.
 
 ## Run it
 
@@ -21,6 +21,9 @@ npm test        # the rules
 npm run build   # type check and production build
 npm run champions   # refresh the champion list after a new patch
 ```
+
+The AI helper runs only on the deployed site and needs a `GROQ_API_KEY` there. Without
+it, everything else still works. It sends champions and roles to Groq, never player names.
 
 ## Credits
 
