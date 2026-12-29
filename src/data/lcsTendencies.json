@@ -1,0 +1,5557 @@
+{
+  "season": "2026",
+  "firstMatchDate": "2026-01-24",
+  "lastMatchDate": "2026-10-12",
+  "series": 74,
+  "games": 210,
+  "source": "Match data provided by GRID",
+  "teams": [
+    {
+      "name": "Cloud9 Kia",
+      "stages": {
+        "all": {
+          "games": 78,
+          "series": 27,
+          "bansByTeam": [
+            {
+              "id": "Orianna",
+              "count": 23,
+              "open": 58
+            },
+            {
+              "id": "Karma",
+              "count": 20,
+              "open": 60
+            },
+            {
+              "id": "Nocturne",
+              "count": 20,
+              "open": 66
+            },
+            {
+              "id": "Varus",
+              "count": 18,
+              "open": 69
+            },
+            {
+              "id": "Lucian",
+              "count": 16,
+              "open": 57
+            },
+            {
+              "id": "Pantheon",
+              "count": 16,
+              "open": 71
+            },
+            {
+              "id": "Olaf",
+              "count": 14,
+              "open": 74
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 12,
+              "open": 66
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Ziggs",
+              "count": 34,
+              "open": 68
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 24,
+              "open": 66
+            },
+            {
+              "id": "Bard",
+              "count": 22,
+              "open": 65
+            },
+            {
+              "id": "Nocturne",
+              "count": 22,
+              "open": 66
+            },
+            {
+              "id": "Orianna",
+              "count": 16,
+              "open": 58
+            },
+            {
+              "id": "Varus",
+              "count": 16,
+              "open": 69
+            },
+            {
+              "id": "JarvanIV",
+              "count": 13,
+              "open": 57
+            },
+            {
+              "id": "Vi",
+              "count": 13,
+              "open": 61
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ezreal",
+              "count": 13,
+              "open": 51
+            },
+            {
+              "id": "Corki",
+              "count": 12,
+              "open": 59
+            },
+            {
+              "id": "KSante",
+              "count": 11,
+              "open": 55
+            },
+            {
+              "id": "Renekton",
+              "count": 11,
+              "open": 60
+            },
+            {
+              "id": "Yunara",
+              "count": 11,
+              "open": 62
+            },
+            {
+              "id": "Nautilus",
+              "count": 10,
+              "open": 54
+            },
+            {
+              "id": "Gnar",
+              "count": 10,
+              "open": 57
+            },
+            {
+              "id": "JarvanIV",
+              "count": 10,
+              "open": 57
+            }
+          ],
+          "firstPick": {
+            "games": 42,
+            "champions": [
+              {
+                "id": "Ezreal",
+                "count": 5,
+                "open": 29
+              },
+              {
+                "id": "JarvanIV",
+                "count": 3,
+                "open": 32
+              },
+              {
+                "id": "Karma",
+                "count": 3,
+                "open": 34
+              },
+              {
+                "id": "Cassiopeia",
+                "count": 3,
+                "open": 36
+              },
+              {
+                "id": "Taliyah",
+                "count": 3,
+                "open": 38
+              },
+              {
+                "id": "Varus",
+                "count": 3,
+                "open": 39
+              },
+              {
+                "id": "Orianna",
+                "count": 2,
+                "open": 32
+              },
+              {
+                "id": "Yunara",
+                "count": 2,
+                "open": 32
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 27,
+          "series": 27,
+          "bansByTeam": [
+            {
+              "id": "Varus",
+              "count": 12,
+              "open": 27
+            },
+            {
+              "id": "Karma",
+              "count": 9,
+              "open": 27
+            },
+            {
+              "id": "Nocturne",
+              "count": 9,
+              "open": 27
+            },
+            {
+              "id": "Orianna",
+              "count": 9,
+              "open": 27
+            },
+            {
+              "id": "JarvanIV",
+              "count": 6,
+              "open": 27
+            },
+            {
+              "id": "Pantheon",
+              "count": 6,
+              "open": 27
+            },
+            {
+              "id": "Rumble",
+              "count": 6,
+              "open": 27
+            },
+            {
+              "id": "Gnar",
+              "count": 5,
+              "open": 27
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 10,
+              "open": 27
+            },
+            {
+              "id": "Ziggs",
+              "count": 10,
+              "open": 27
+            },
+            {
+              "id": "Bard",
+              "count": 9,
+              "open": 27
+            },
+            {
+              "id": "Orianna",
+              "count": 8,
+              "open": 27
+            },
+            {
+              "id": "Nautilus",
+              "count": 6,
+              "open": 27
+            },
+            {
+              "id": "Nocturne",
+              "count": 6,
+              "open": 27
+            },
+            {
+              "id": "Annie",
+              "count": 5,
+              "open": 27
+            },
+            {
+              "id": "Rumble",
+              "count": 5,
+              "open": 27
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ezreal",
+              "count": 9,
+              "open": 27
+            },
+            {
+              "id": "Corki",
+              "count": 6,
+              "open": 27
+            },
+            {
+              "id": "KSante",
+              "count": 6,
+              "open": 27
+            },
+            {
+              "id": "Gnar",
+              "count": 5,
+              "open": 27
+            },
+            {
+              "id": "JarvanIV",
+              "count": 5,
+              "open": 27
+            },
+            {
+              "id": "Nautilus",
+              "count": 5,
+              "open": 27
+            },
+            {
+              "id": "Orianna",
+              "count": 5,
+              "open": 27
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 27
+            }
+          ],
+          "firstPick": {
+            "games": 18,
+            "champions": [
+              {
+                "id": "Ezreal",
+                "count": 4,
+                "open": 18
+              },
+              {
+                "id": "Azir",
+                "count": 2,
+                "open": 18
+              },
+              {
+                "id": "Nocturne",
+                "count": 2,
+                "open": 18
+              },
+              {
+                "id": "Taliyah",
+                "count": 2,
+                "open": 18
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 27,
+          "series": 27,
+          "bansByTeam": [
+            {
+              "id": "Orianna",
+              "count": 10,
+              "open": 19
+            },
+            {
+              "id": "Nocturne",
+              "count": 8,
+              "open": 23
+            },
+            {
+              "id": "Pantheon",
+              "count": 7,
+              "open": 22
+            },
+            {
+              "id": "Lucian",
+              "count": 6,
+              "open": 19
+            },
+            {
+              "id": "Karma",
+              "count": 6,
+              "open": 20
+            },
+            {
+              "id": "Jayce",
+              "count": 6,
+              "open": 25
+            },
+            {
+              "id": "Ryze",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "LeeSin",
+              "count": 5,
+              "open": 24
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Ziggs",
+              "count": 13,
+              "open": 25
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 9,
+              "open": 22
+            },
+            {
+              "id": "Bard",
+              "count": 8,
+              "open": 23
+            },
+            {
+              "id": "JarvanIV",
+              "count": 7,
+              "open": 19
+            },
+            {
+              "id": "Nocturne",
+              "count": 7,
+              "open": 23
+            },
+            {
+              "id": "Vi",
+              "count": 6,
+              "open": 19
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 6,
+              "open": 20
+            },
+            {
+              "id": "Varus",
+              "count": 6,
+              "open": 25
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Renekton",
+              "count": 6,
+              "open": 21
+            },
+            {
+              "id": "Seraphine",
+              "count": 6,
+              "open": 23
+            },
+            {
+              "id": "KSante",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "Annie",
+              "count": 5,
+              "open": 23
+            },
+            {
+              "id": "Ambessa",
+              "count": 5,
+              "open": 24
+            },
+            {
+              "id": "Yunara",
+              "count": 5,
+              "open": 24
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 19
+            },
+            {
+              "id": "Nautilus",
+              "count": 4,
+              "open": 19
+            }
+          ],
+          "firstPick": {
+            "games": 10,
+            "champions": [
+              {
+                "id": "JarvanIV",
+                "count": 2,
+                "open": 6
+              }
+            ]
+          }
+        },
+        "games3to5": {
+          "games": 24,
+          "series": 18,
+          "bansByTeam": [
+            {
+              "id": "Lucian",
+              "count": 6,
+              "open": 11
+            },
+            {
+              "id": "Caitlyn",
+              "count": 6,
+              "open": 16
+            },
+            {
+              "id": "Olaf",
+              "count": 6,
+              "open": 22
+            },
+            {
+              "id": "Karma",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Syndra",
+              "count": 5,
+              "open": 18
+            },
+            {
+              "id": "Anivia",
+              "count": 5,
+              "open": 21
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 4,
+              "open": 17
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Ziggs",
+              "count": 11,
+              "open": 16
+            },
+            {
+              "id": "Nocturne",
+              "count": 9,
+              "open": 16
+            },
+            {
+              "id": "Varus",
+              "count": 8,
+              "open": 17
+            },
+            {
+              "id": "Pantheon",
+              "count": 6,
+              "open": 22
+            },
+            {
+              "id": "Bard",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 5,
+              "open": 17
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Seraphine",
+              "count": 4,
+              "open": 13
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Sejuani",
+              "count": 5,
+              "open": 22
+            },
+            {
+              "id": "Yunara",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Gnar",
+              "count": 4,
+              "open": 14
+            },
+            {
+              "id": "Bard",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Ezreal",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 12
+            }
+          ],
+          "firstPick": {
+            "games": 14,
+            "champions": [
+              {
+                "id": "Cassiopeia",
+                "count": 2,
+                "open": 10
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Cupid Esports",
+      "stages": {
+        "all": {
+          "games": 9,
+          "series": 3,
+          "bansByTeam": [
+            {
+              "id": "Locke",
+              "count": 7,
+              "open": 9
+            },
+            {
+              "id": "Kalista",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Nocturne",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Vi",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "JarvanIV",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "KSante",
+              "count": 2,
+              "open": 7
+            },
+            {
+              "id": "Qiyana",
+              "count": 2,
+              "open": 7
+            },
+            {
+              "id": "Akali",
+              "count": 2,
+              "open": 9
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 7,
+              "open": 9
+            },
+            {
+              "id": "Vi",
+              "count": 5,
+              "open": 9
+            },
+            {
+              "id": "Qiyana",
+              "count": 4,
+              "open": 7
+            },
+            {
+              "id": "Lulu",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Nocturne",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Ezreal",
+              "count": 3,
+              "open": 7
+            },
+            {
+              "id": "Rakan",
+              "count": 2,
+              "open": 6
+            },
+            {
+              "id": "Karma",
+              "count": 2,
+              "open": 7
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Jhin",
+              "count": 3,
+              "open": 6
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "LeeSin",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Rumble",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Ryze",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Lucian",
+              "count": 2,
+              "open": 5
+            },
+            {
+              "id": "Milio",
+              "count": 2,
+              "open": 5
+            },
+            {
+              "id": "Syndra",
+              "count": 2,
+              "open": 5
+            }
+          ],
+          "firstPick": {
+            "games": 5,
+            "champions": []
+          }
+        },
+        "game1": {
+          "games": 3,
+          "series": 3,
+          "bansByTeam": [
+            {
+              "id": "KSante",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Locke",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Nocturne",
+              "count": 2,
+              "open": 3
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 3,
+              "open": 3
+            },
+            {
+              "id": "Qiyana",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Vi",
+              "count": 2,
+              "open": 3
+            }
+          ],
+          "picksByTeam": [],
+          "firstPick": {
+            "games": 2,
+            "champions": []
+          }
+        },
+        "game2": {
+          "games": 3,
+          "series": 3,
+          "bansByTeam": [
+            {
+              "id": "Kalista",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Locke",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Vi",
+              "count": 2,
+              "open": 3
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Lulu",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Nocturne",
+              "count": 2,
+              "open": 3
+            }
+          ],
+          "picksByTeam": [],
+          "firstPick": {
+            "games": 1,
+            "champions": []
+          }
+        },
+        "games3to5": {
+          "games": 3,
+          "series": 3,
+          "bansByTeam": [
+            {
+              "id": "Locke",
+              "count": 3,
+              "open": 3
+            },
+            {
+              "id": "Nautilus",
+              "count": 2,
+              "open": 3
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Ezreal",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Vi",
+              "count": 2,
+              "open": 3
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 3
+            },
+            {
+              "id": "Camille",
+              "count": 2,
+              "open": 3
+            }
+          ],
+          "firstPick": {
+            "games": 2,
+            "champions": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Dignitas",
+      "stages": {
+        "all": {
+          "games": 27,
+          "series": 12,
+          "bansByTeam": [
+            {
+              "id": "Bard",
+              "count": 14,
+              "open": 26
+            },
+            {
+              "id": "Orianna",
+              "count": 10,
+              "open": 22
+            },
+            {
+              "id": "Karma",
+              "count": 9,
+              "open": 27
+            },
+            {
+              "id": "Varus",
+              "count": 8,
+              "open": 24
+            },
+            {
+              "id": "Ryze",
+              "count": 7,
+              "open": 22
+            },
+            {
+              "id": "Rumble",
+              "count": 6,
+              "open": 18
+            },
+            {
+              "id": "Neeko",
+              "count": 6,
+              "open": 25
+            },
+            {
+              "id": "Jayce",
+              "count": 6,
+              "open": 26
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Nautilus",
+              "count": 9,
+              "open": 24
+            },
+            {
+              "id": "Karma",
+              "count": 8,
+              "open": 27
+            },
+            {
+              "id": "Varus",
+              "count": 7,
+              "open": 24
+            },
+            {
+              "id": "Jayce",
+              "count": 7,
+              "open": 26
+            },
+            {
+              "id": "Orianna",
+              "count": 6,
+              "open": 22
+            },
+            {
+              "id": "Anivia",
+              "count": 6,
+              "open": 24
+            },
+            {
+              "id": "Pantheon",
+              "count": 6,
+              "open": 24
+            },
+            {
+              "id": "JarvanIV",
+              "count": 5,
+              "open": 19
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "XinZhao",
+              "count": 7,
+              "open": 19
+            },
+            {
+              "id": "Ashe",
+              "count": 5,
+              "open": 22
+            },
+            {
+              "id": "Taliyah",
+              "count": 5,
+              "open": 25
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 18
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 19
+            },
+            {
+              "id": "Lulu",
+              "count": 4,
+              "open": 22
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 22
+            },
+            {
+              "id": "Alistar",
+              "count": 4,
+              "open": 24
+            }
+          ],
+          "firstPick": {
+            "games": 14,
+            "champions": [
+              {
+                "id": "Orianna",
+                "count": 3,
+                "open": 11
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 12,
+          "series": 12,
+          "bansByTeam": [
+            {
+              "id": "Bard",
+              "count": 6,
+              "open": 12
+            },
+            {
+              "id": "Orianna",
+              "count": 5,
+              "open": 12
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Azir",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Jayce",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Neeko",
+              "count": 3,
+              "open": 12
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Varus",
+              "count": 6,
+              "open": 12
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Nautilus",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Anivia",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "JarvanIV",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Akali",
+              "count": 2,
+              "open": 12
+            },
+            {
+              "id": "Aurora",
+              "count": 2,
+              "open": 12
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ashe",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Alistar",
+              "count": 2,
+              "open": 12
+            },
+            {
+              "id": "Azir",
+              "count": 2,
+              "open": 12
+            },
+            {
+              "id": "Corki",
+              "count": 2,
+              "open": 12
+            },
+            {
+              "id": "Lucian",
+              "count": 2,
+              "open": 12
+            },
+            {
+              "id": "Lulu",
+              "count": 2,
+              "open": 12
+            }
+          ],
+          "firstPick": {
+            "games": 7,
+            "champions": [
+              {
+                "id": "Orianna",
+                "count": 2,
+                "open": 7
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 11,
+          "series": 11,
+          "bansByTeam": [
+            {
+              "id": "Bard",
+              "count": 5,
+              "open": 10
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 8
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Ryze",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "Varus",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Jayce",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Neeko",
+              "count": 3,
+              "open": 11
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Pantheon",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Gwen",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Nautilus",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Jayce",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Karma",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Azir",
+              "count": 2,
+              "open": 8
+            },
+            {
+              "id": "Nocturne",
+              "count": 2,
+              "open": 8
+            },
+            {
+              "id": "Orianna",
+              "count": 2,
+              "open": 8
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "XinZhao",
+              "count": 5,
+              "open": 7
+            },
+            {
+              "id": "Taliyah",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Poppy",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Ezreal",
+              "count": 2,
+              "open": 8
+            },
+            {
+              "id": "Lulu",
+              "count": 2,
+              "open": 8
+            },
+            {
+              "id": "Orianna",
+              "count": 2,
+              "open": 8
+            },
+            {
+              "id": "Yunara",
+              "count": 2,
+              "open": 8
+            },
+            {
+              "id": "Alistar",
+              "count": 2,
+              "open": 9
+            }
+          ],
+          "firstPick": {
+            "games": 5,
+            "champions": []
+          }
+        },
+        "games3to5": {
+          "games": 4,
+          "series": 4,
+          "bansByTeam": [
+            {
+              "id": "Bard",
+              "count": 3,
+              "open": 4
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Anivia",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Leblanc",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Syndra",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Viktor",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Jhin",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "firstPick": {
+            "games": 2,
+            "champions": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Disguised",
+      "stages": {
+        "all": {
+          "games": 48,
+          "series": 17,
+          "bansByTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 18,
+              "open": 40
+            },
+            {
+              "id": "Varus",
+              "count": 17,
+              "open": 45
+            },
+            {
+              "id": "Vi",
+              "count": 11,
+              "open": 37
+            },
+            {
+              "id": "Nocturne",
+              "count": 10,
+              "open": 39
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 10,
+              "open": 42
+            },
+            {
+              "id": "Karma",
+              "count": 9,
+              "open": 37
+            },
+            {
+              "id": "Rumble",
+              "count": 8,
+              "open": 32
+            },
+            {
+              "id": "Jayce",
+              "count": 8,
+              "open": 43
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Nocturne",
+              "count": 16,
+              "open": 39
+            },
+            {
+              "id": "Orianna",
+              "count": 13,
+              "open": 36
+            },
+            {
+              "id": "Jayce",
+              "count": 13,
+              "open": 43
+            },
+            {
+              "id": "Varus",
+              "count": 13,
+              "open": 45
+            },
+            {
+              "id": "Pantheon",
+              "count": 12,
+              "open": 32
+            },
+            {
+              "id": "Akali",
+              "count": 12,
+              "open": 39
+            },
+            {
+              "id": "JarvanIV",
+              "count": 12,
+              "open": 40
+            },
+            {
+              "id": "Nautilus",
+              "count": 10,
+              "open": 40
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Pantheon",
+              "count": 9,
+              "open": 32
+            },
+            {
+              "id": "Jayce",
+              "count": 9,
+              "open": 43
+            },
+            {
+              "id": "Ryze",
+              "count": 8,
+              "open": 31
+            },
+            {
+              "id": "Rumble",
+              "count": 8,
+              "open": 32
+            },
+            {
+              "id": "Nami",
+              "count": 8,
+              "open": 36
+            },
+            {
+              "id": "Bard",
+              "count": 8,
+              "open": 42
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 7,
+              "open": 35
+            },
+            {
+              "id": "Kaisa",
+              "count": 7,
+              "open": 37
+            }
+          ],
+          "firstPick": {
+            "games": 18,
+            "champions": [
+              {
+                "id": "Rumble",
+                "count": 3,
+                "open": 14
+              },
+              {
+                "id": "Ryze",
+                "count": 3,
+                "open": 14
+              },
+              {
+                "id": "Azir",
+                "count": 2,
+                "open": 14
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 17,
+          "series": 17,
+          "bansByTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 9,
+              "open": 17
+            },
+            {
+              "id": "Varus",
+              "count": 6,
+              "open": 17
+            },
+            {
+              "id": "Vi",
+              "count": 6,
+              "open": 17
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Anivia",
+              "count": 3,
+              "open": 17
+            },
+            {
+              "id": "Bard",
+              "count": 3,
+              "open": 17
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 3,
+              "open": 17
+            },
+            {
+              "id": "Jayce",
+              "count": 3,
+              "open": 17
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Nocturne",
+              "count": 11,
+              "open": 17
+            },
+            {
+              "id": "Jayce",
+              "count": 6,
+              "open": 17
+            },
+            {
+              "id": "Orianna",
+              "count": 6,
+              "open": 17
+            },
+            {
+              "id": "Varus",
+              "count": 6,
+              "open": 17
+            },
+            {
+              "id": "Nautilus",
+              "count": 5,
+              "open": 17
+            },
+            {
+              "id": "Pantheon",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Akali",
+              "count": 3,
+              "open": 17
+            },
+            {
+              "id": "JarvanIV",
+              "count": 3,
+              "open": 17
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Nami",
+              "count": 6,
+              "open": 17
+            },
+            {
+              "id": "Pantheon",
+              "count": 6,
+              "open": 17
+            },
+            {
+              "id": "Rumble",
+              "count": 6,
+              "open": 17
+            },
+            {
+              "id": "Akali",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Azir",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Corki",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Ryze",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Lucian",
+              "count": 3,
+              "open": 17
+            }
+          ],
+          "firstPick": {
+            "games": 7,
+            "champions": [
+              {
+                "id": "Azir",
+                "count": 2,
+                "open": 7
+              },
+              {
+                "id": "Rumble",
+                "count": 2,
+                "open": 7
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 17,
+          "series": 17,
+          "bansByTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 8,
+              "open": 15
+            },
+            {
+              "id": "Varus",
+              "count": 7,
+              "open": 16
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Nocturne",
+              "count": 4,
+              "open": 14
+            },
+            {
+              "id": "Viktor",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Gnar",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "KSante",
+              "count": 3,
+              "open": 14
+            },
+            {
+              "id": "Lulu",
+              "count": 3,
+              "open": 14
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Orianna",
+              "count": 7,
+              "open": 12
+            },
+            {
+              "id": "Pantheon",
+              "count": 6,
+              "open": 11
+            },
+            {
+              "id": "Ryze",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Azir",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Seraphine",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Akali",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "Karma",
+              "count": 3,
+              "open": 13
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Jayce",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Kaisa",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Bard",
+              "count": 5,
+              "open": 16
+            },
+            {
+              "id": "Ryze",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 4,
+              "open": 14
+            },
+            {
+              "id": "Pantheon",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Taliyah",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "Ambessa",
+              "count": 3,
+              "open": 14
+            }
+          ],
+          "firstPick": {
+            "games": 8,
+            "champions": [
+              {
+                "id": "Ryze",
+                "count": 2,
+                "open": 7
+              }
+            ]
+          }
+        },
+        "games3to5": {
+          "games": 14,
+          "series": 11,
+          "bansByTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 5,
+              "open": 11
+            },
+            {
+              "id": "Nocturne",
+              "count": 4,
+              "open": 8
+            },
+            {
+              "id": "Lulu",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Rumble",
+              "count": 3,
+              "open": 6
+            },
+            {
+              "id": "Vi",
+              "count": 3,
+              "open": 7
+            },
+            {
+              "id": "Azir",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Syndra",
+              "count": 3,
+              "open": 11
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 6,
+              "open": 8
+            },
+            {
+              "id": "Akali",
+              "count": 6,
+              "open": 9
+            },
+            {
+              "id": "Jayce",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Nautilus",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Aurora",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Olaf",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Varus",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Gwen",
+              "count": 3,
+              "open": 13
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Bard",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Nautilus",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "KSante",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Yone",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Rumble",
+              "count": 2,
+              "open": 6
+            },
+            {
+              "id": "Yunara",
+              "count": 2,
+              "open": 6
+            },
+            {
+              "id": "Lucian",
+              "count": 2,
+              "open": 7
+            },
+            {
+              "id": "Nami",
+              "count": 2,
+              "open": 9
+            }
+          ],
+          "firstPick": {
+            "games": 3,
+            "champions": []
+          }
+        }
+      }
+    },
+    {
+      "name": "FlyQuest",
+      "stages": {
+        "all": {
+          "games": 47,
+          "series": 16,
+          "bansByTeam": [
+            {
+              "id": "Varus",
+              "count": 18,
+              "open": 45
+            },
+            {
+              "id": "JarvanIV",
+              "count": 16,
+              "open": 38
+            },
+            {
+              "id": "Bard",
+              "count": 13,
+              "open": 37
+            },
+            {
+              "id": "Ziggs",
+              "count": 13,
+              "open": 47
+            },
+            {
+              "id": "Pantheon",
+              "count": 12,
+              "open": 40
+            },
+            {
+              "id": "Orianna",
+              "count": 11,
+              "open": 34
+            },
+            {
+              "id": "Anivia",
+              "count": 10,
+              "open": 44
+            },
+            {
+              "id": "Nautilus",
+              "count": 9,
+              "open": 35
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Ambessa",
+              "count": 21,
+              "open": 36
+            },
+            {
+              "id": "Varus",
+              "count": 20,
+              "open": 45
+            },
+            {
+              "id": "Karma",
+              "count": 18,
+              "open": 35
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 15,
+              "open": 37
+            },
+            {
+              "id": "Orianna",
+              "count": 14,
+              "open": 34
+            },
+            {
+              "id": "Nocturne",
+              "count": 11,
+              "open": 36
+            },
+            {
+              "id": "Jayce",
+              "count": 9,
+              "open": 35
+            },
+            {
+              "id": "JarvanIV",
+              "count": 9,
+              "open": 38
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Rumble",
+              "count": 9,
+              "open": 27
+            },
+            {
+              "id": "Ezreal",
+              "count": 9,
+              "open": 30
+            },
+            {
+              "id": "Sion",
+              "count": 9,
+              "open": 30
+            },
+            {
+              "id": "Jayce",
+              "count": 7,
+              "open": 35
+            },
+            {
+              "id": "Jhin",
+              "count": 7,
+              "open": 35
+            },
+            {
+              "id": "Karma",
+              "count": 7,
+              "open": 35
+            },
+            {
+              "id": "Ambessa",
+              "count": 7,
+              "open": 36
+            },
+            {
+              "id": "KSante",
+              "count": 6,
+              "open": 31
+            }
+          ],
+          "firstPick": {
+            "games": 23,
+            "champions": [
+              {
+                "id": "Bard",
+                "count": 3,
+                "open": 16
+              },
+              {
+                "id": "Karma",
+                "count": 3,
+                "open": 17
+              },
+              {
+                "id": "Orianna",
+                "count": 2,
+                "open": 15
+              },
+              {
+                "id": "JarvanIV",
+                "count": 2,
+                "open": 17
+              },
+              {
+                "id": "Seraphine",
+                "count": 2,
+                "open": 18
+              },
+              {
+                "id": "Lulu",
+                "count": 2,
+                "open": 21
+              },
+              {
+                "id": "Taliyah",
+                "count": 2,
+                "open": 21
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 16,
+          "series": 16,
+          "bansByTeam": [
+            {
+              "id": "Varus",
+              "count": 7,
+              "open": 16
+            },
+            {
+              "id": "Bard",
+              "count": 6,
+              "open": 16
+            },
+            {
+              "id": "JarvanIV",
+              "count": 6,
+              "open": 16
+            },
+            {
+              "id": "Nautilus",
+              "count": 6,
+              "open": 16
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "XinZhao",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Akali",
+              "count": 3,
+              "open": 16
+            },
+            {
+              "id": "Anivia",
+              "count": 3,
+              "open": 16
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Karma",
+              "count": 8,
+              "open": 16
+            },
+            {
+              "id": "Ambessa",
+              "count": 7,
+              "open": 16
+            },
+            {
+              "id": "Varus",
+              "count": 7,
+              "open": 16
+            },
+            {
+              "id": "Orianna",
+              "count": 6,
+              "open": 16
+            },
+            {
+              "id": "JarvanIV",
+              "count": 5,
+              "open": 16
+            },
+            {
+              "id": "Nocturne",
+              "count": 5,
+              "open": 16
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Rumble",
+              "count": 3,
+              "open": 16
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ambessa",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Ezreal",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Annie",
+              "count": 3,
+              "open": 16
+            },
+            {
+              "id": "Jhin",
+              "count": 3,
+              "open": 16
+            },
+            {
+              "id": "KSante",
+              "count": 3,
+              "open": 16
+            }
+          ],
+          "firstPick": {
+            "games": 6,
+            "champions": [
+              {
+                "id": "Orianna",
+                "count": 2,
+                "open": 6
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 16,
+          "series": 16,
+          "bansByTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 6,
+              "open": 14
+            },
+            {
+              "id": "Bard",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Pantheon",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Anivia",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Gwen",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Ziggs",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 10
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Ambessa",
+              "count": 8,
+              "open": 11
+            },
+            {
+              "id": "Varus",
+              "count": 8,
+              "open": 15
+            },
+            {
+              "id": "Orianna",
+              "count": 5,
+              "open": 10
+            },
+            {
+              "id": "Karma",
+              "count": 5,
+              "open": 11
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Jayce",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 7
+            },
+            {
+              "id": "Nocturne",
+              "count": 4,
+              "open": 11
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Sion",
+              "count": 5,
+              "open": 11
+            },
+            {
+              "id": "Bard",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Jayce",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Ezreal",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "JarvanIV",
+              "count": 3,
+              "open": 14
+            },
+            {
+              "id": "Shen",
+              "count": 3,
+              "open": 15
+            },
+            {
+              "id": "Corki",
+              "count": 2,
+              "open": 10
+            },
+            {
+              "id": "Ambessa",
+              "count": 2,
+              "open": 11
+            }
+          ],
+          "firstPick": {
+            "games": 10,
+            "champions": [
+              {
+                "id": "Karma",
+                "count": 2,
+                "open": 7
+              },
+              {
+                "id": "Taliyah",
+                "count": 2,
+                "open": 9
+              }
+            ]
+          }
+        },
+        "games3to5": {
+          "games": 15,
+          "series": 12,
+          "bansByTeam": [
+            {
+              "id": "Varus",
+              "count": 7,
+              "open": 14
+            },
+            {
+              "id": "Ziggs",
+              "count": 6,
+              "open": 15
+            },
+            {
+              "id": "Pantheon",
+              "count": 5,
+              "open": 12
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 8
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 8
+            },
+            {
+              "id": "Yorick",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Anivia",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "Bard",
+              "count": 2,
+              "open": 8
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 6,
+              "open": 8
+            },
+            {
+              "id": "Ambessa",
+              "count": 6,
+              "open": 9
+            },
+            {
+              "id": "Karma",
+              "count": 5,
+              "open": 8
+            },
+            {
+              "id": "Varus",
+              "count": 5,
+              "open": 14
+            },
+            {
+              "id": "Nasus",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "Shen",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Anivia",
+              "count": 3,
+              "open": 13
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 4
+            },
+            {
+              "id": "Lulu",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Jhin",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "Neeko",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "Aurora",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "XinZhao",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Sion",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "KSante",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "firstPick": {
+            "games": 7,
+            "champions": [
+              {
+                "id": "Lulu",
+                "count": 2,
+                "open": 6
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Fuego",
+      "stages": {
+        "all": {
+          "games": 6,
+          "series": 2,
+          "bansByTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 6,
+              "open": 6
+            },
+            {
+              "id": "Nocturne",
+              "count": 4,
+              "open": 6
+            },
+            {
+              "id": "Lulu",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Ryze",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Karma",
+              "count": 2,
+              "open": 5
+            },
+            {
+              "id": "Olaf",
+              "count": 2,
+              "open": 6
+            },
+            {
+              "id": "Orianna",
+              "count": 2,
+              "open": 6
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Kalista",
+              "count": 6,
+              "open": 6
+            },
+            {
+              "id": "Vi",
+              "count": 5,
+              "open": 6
+            },
+            {
+              "id": "KSante",
+              "count": 3,
+              "open": 5
+            },
+            {
+              "id": "Locke",
+              "count": 3,
+              "open": 5
+            },
+            {
+              "id": "LeeSin",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Qiyana",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Ashe",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "JarvanIV",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Seraphine",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "firstPick": {
+            "games": 5,
+            "champions": [
+              {
+                "id": "Qiyana",
+                "count": 2,
+                "open": 2
+              },
+              {
+                "id": "JarvanIV",
+                "count": 2,
+                "open": 4
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 2,
+          "series": 2,
+          "bansByTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Nocturne",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "KSante",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Kalista",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Vi",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Qiyana",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "firstPick": {
+            "games": 2,
+            "champions": [
+              {
+                "id": "Qiyana",
+                "count": 2,
+                "open": 2
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 2,
+          "series": 2,
+          "bansByTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Nocturne",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Kalista",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Vi",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ashe",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "JarvanIV",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Seraphine",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "firstPick": {
+            "games": 2,
+            "champions": [
+              {
+                "id": "JarvanIV",
+                "count": 2,
+                "open": 2
+              }
+            ]
+          }
+        },
+        "games3to5": {
+          "games": 2,
+          "series": 2,
+          "bansByTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Kalista",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "picksByTeam": [],
+          "firstPick": {
+            "games": 1,
+            "champions": []
+          }
+        }
+      }
+    },
+    {
+      "name": "LYON",
+      "stages": {
+        "all": {
+          "games": 61,
+          "series": 20,
+          "bansByTeam": [
+            {
+              "id": "Seraphine",
+              "count": 16,
+              "open": 50
+            },
+            {
+              "id": "Pantheon",
+              "count": 16,
+              "open": 56
+            },
+            {
+              "id": "Vi",
+              "count": 14,
+              "open": 49
+            },
+            {
+              "id": "Ambessa",
+              "count": 14,
+              "open": 50
+            },
+            {
+              "id": "Nocturne",
+              "count": 13,
+              "open": 46
+            },
+            {
+              "id": "Karma",
+              "count": 12,
+              "open": 41
+            },
+            {
+              "id": "Varus",
+              "count": 12,
+              "open": 49
+            },
+            {
+              "id": "JarvanIV",
+              "count": 11,
+              "open": 45
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Varus",
+              "count": 24,
+              "open": 49
+            },
+            {
+              "id": "Akali",
+              "count": 17,
+              "open": 56
+            },
+            {
+              "id": "Pantheon",
+              "count": 16,
+              "open": 56
+            },
+            {
+              "id": "Nocturne",
+              "count": 15,
+              "open": 46
+            },
+            {
+              "id": "Bard",
+              "count": 11,
+              "open": 57
+            },
+            {
+              "id": "Karma",
+              "count": 10,
+              "open": 41
+            },
+            {
+              "id": "XinZhao",
+              "count": 9,
+              "open": 35
+            },
+            {
+              "id": "Orianna",
+              "count": 9,
+              "open": 36
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Yunara",
+              "count": 11,
+              "open": 45
+            },
+            {
+              "id": "Lulu",
+              "count": 11,
+              "open": 47
+            },
+            {
+              "id": "Rumble",
+              "count": 10,
+              "open": 38
+            },
+            {
+              "id": "XinZhao",
+              "count": 9,
+              "open": 35
+            },
+            {
+              "id": "Ryze",
+              "count": 9,
+              "open": 43
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 8,
+              "open": 43
+            },
+            {
+              "id": "Sion",
+              "count": 7,
+              "open": 45
+            },
+            {
+              "id": "Nocturne",
+              "count": 7,
+              "open": 46
+            }
+          ],
+          "firstPick": {
+            "games": 23,
+            "champions": [
+              {
+                "id": "Rumble",
+                "count": 5,
+                "open": 16
+              },
+              {
+                "id": "Orianna",
+                "count": 2,
+                "open": 12
+              },
+              {
+                "id": "Karma",
+                "count": 2,
+                "open": 13
+              },
+              {
+                "id": "Ryze",
+                "count": 2,
+                "open": 16
+              },
+              {
+                "id": "Nocturne",
+                "count": 2,
+                "open": 18
+              },
+              {
+                "id": "Varus",
+                "count": 2,
+                "open": 19
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 20,
+          "series": 20,
+          "bansByTeam": [
+            {
+              "id": "Karma",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "Rumble",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "Ambessa",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "Bard",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "Jhin",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "LeeSin",
+              "count": 4,
+              "open": 20
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Varus",
+              "count": 11,
+              "open": 20
+            },
+            {
+              "id": "Pantheon",
+              "count": 7,
+              "open": 20
+            },
+            {
+              "id": "JarvanIV",
+              "count": 6,
+              "open": 20
+            },
+            {
+              "id": "Nocturne",
+              "count": 6,
+              "open": 20
+            },
+            {
+              "id": "Akali",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "Karma",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "Bard",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "Gnar",
+              "count": 4,
+              "open": 20
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Azir",
+              "count": 6,
+              "open": 20
+            },
+            {
+              "id": "XinZhao",
+              "count": 6,
+              "open": 20
+            },
+            {
+              "id": "Ezreal",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "Karma",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "Nocturne",
+              "count": 5,
+              "open": 20
+            },
+            {
+              "id": "Lucian",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "Milio",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 4,
+              "open": 20
+            }
+          ],
+          "firstPick": {
+            "games": 6,
+            "champions": [
+              {
+                "id": "Karma",
+                "count": 2,
+                "open": 6
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 20,
+          "series": 20,
+          "bansByTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Nocturne",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Seraphine",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Vi",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Ambessa",
+              "count": 4,
+              "open": 18
+            },
+            {
+              "id": "Pantheon",
+              "count": 4,
+              "open": 18
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Varus",
+              "count": 9,
+              "open": 17
+            },
+            {
+              "id": "Nocturne",
+              "count": 6,
+              "open": 13
+            },
+            {
+              "id": "XinZhao",
+              "count": 5,
+              "open": 9
+            },
+            {
+              "id": "Akali",
+              "count": 5,
+              "open": 17
+            },
+            {
+              "id": "Pantheon",
+              "count": 5,
+              "open": 18
+            },
+            {
+              "id": "Bard",
+              "count": 4,
+              "open": 19
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "Karma",
+              "count": 3,
+              "open": 13
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Rumble",
+              "count": 6,
+              "open": 13
+            },
+            {
+              "id": "Lulu",
+              "count": 5,
+              "open": 16
+            },
+            {
+              "id": "Nautilus",
+              "count": 5,
+              "open": 16
+            },
+            {
+              "id": "Ryze",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Yunara",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Vi",
+              "count": 4,
+              "open": 17
+            },
+            {
+              "id": "Yone",
+              "count": 4,
+              "open": 18
+            },
+            {
+              "id": "Ahri",
+              "count": 4,
+              "open": 20
+            }
+          ],
+          "firstPick": {
+            "games": 9,
+            "champions": [
+              {
+                "id": "Rumble",
+                "count": 4,
+                "open": 8
+              },
+              {
+                "id": "Ryze",
+                "count": 2,
+                "open": 8
+              }
+            ]
+          }
+        },
+        "games3to5": {
+          "games": 21,
+          "series": 14,
+          "bansByTeam": [
+            {
+              "id": "Seraphine",
+              "count": 8,
+              "open": 13
+            },
+            {
+              "id": "Pantheon",
+              "count": 8,
+              "open": 18
+            },
+            {
+              "id": "Vi",
+              "count": 7,
+              "open": 12
+            },
+            {
+              "id": "Ambessa",
+              "count": 6,
+              "open": 12
+            },
+            {
+              "id": "Varus",
+              "count": 6,
+              "open": 12
+            },
+            {
+              "id": "Nocturne",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Ziggs",
+              "count": 5,
+              "open": 18
+            },
+            {
+              "id": "Nautilus",
+              "count": 4,
+              "open": 10
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Akali",
+              "count": 7,
+              "open": 19
+            },
+            {
+              "id": "Lulu",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Caitlyn",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Trundle",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Pantheon",
+              "count": 4,
+              "open": 18
+            },
+            {
+              "id": "Olaf",
+              "count": 4,
+              "open": 20
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 7
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Sylas",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "XinZhao",
+              "count": 3,
+              "open": 6
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Yunara",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Lulu",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Sion",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Jayce",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "Seraphine",
+              "count": 3,
+              "open": 13
+            }
+          ],
+          "firstPick": {
+            "games": 8,
+            "champions": [
+              {
+                "id": "Nocturne",
+                "count": 2,
+                "open": 6
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Maryville University",
+      "stages": {
+        "all": {
+          "games": 14,
+          "series": 4,
+          "bansByTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 6,
+              "open": 12
+            },
+            {
+              "id": "JarvanIV",
+              "count": 6,
+              "open": 12
+            },
+            {
+              "id": "Vi",
+              "count": 6,
+              "open": 13
+            },
+            {
+              "id": "Jax",
+              "count": 5,
+              "open": 14
+            },
+            {
+              "id": "Olaf",
+              "count": 5,
+              "open": 14
+            },
+            {
+              "id": "Jayce",
+              "count": 4,
+              "open": 8
+            },
+            {
+              "id": "Pantheon",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 10
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Nocturne",
+              "count": 7,
+              "open": 12
+            },
+            {
+              "id": "Kalista",
+              "count": 6,
+              "open": 14
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 5,
+              "open": 12
+            },
+            {
+              "id": "Vi",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "LeeSin",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Locke",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Qiyana",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Caitlyn",
+              "count": 3,
+              "open": 9
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ezreal",
+              "count": 4,
+              "open": 4
+            },
+            {
+              "id": "Ryze",
+              "count": 3,
+              "open": 5
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 3,
+              "open": 6
+            },
+            {
+              "id": "Karma",
+              "count": 3,
+              "open": 7
+            },
+            {
+              "id": "Gnar",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "Ambessa",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Caitlyn",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "LeeSin",
+              "count": 3,
+              "open": 10
+            }
+          ],
+          "firstPick": {
+            "games": 8,
+            "champions": [
+              {
+                "id": "Vi",
+                "count": 2,
+                "open": 7
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 4,
+          "series": 4,
+          "bansByTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Nocturne",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Vi",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Jayce",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "LeeSin",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Caitlyn",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "JarvanIV",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Qiyana",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ezreal",
+              "count": 4,
+              "open": 4
+            },
+            {
+              "id": "Ryze",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Karma",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "firstPick": {
+            "games": 1,
+            "champions": []
+          }
+        },
+        "game2": {
+          "games": 4,
+          "series": 4,
+          "bansByTeam": [
+            {
+              "id": "Nautilus",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Orianna",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Vi",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Kalista",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Nocturne",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Lulu",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "MonkeyKing",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Caitlyn",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Ambessa",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Viktor",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "firstPick": {
+            "games": 2,
+            "champions": []
+          }
+        },
+        "games3to5": {
+          "games": 6,
+          "series": 4,
+          "bansByTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 5
+            },
+            {
+              "id": "Jax",
+              "count": 4,
+              "open": 6
+            },
+            {
+              "id": "Olaf",
+              "count": 4,
+              "open": 6
+            },
+            {
+              "id": "Akali",
+              "count": 2,
+              "open": 5
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Locke",
+              "count": 3,
+              "open": 3
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Nocturne",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Vi",
+              "count": 3,
+              "open": 5
+            },
+            {
+              "id": "Kalista",
+              "count": 3,
+              "open": 6
+            },
+            {
+              "id": "Annie",
+              "count": 2,
+              "open": 5
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "LeeSin",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Orianna",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Ashe",
+              "count": 2,
+              "open": 5
+            },
+            {
+              "id": "Seraphine",
+              "count": 2,
+              "open": 5
+            },
+            {
+              "id": "Kalista",
+              "count": 2,
+              "open": 6
+            },
+            {
+              "id": "Renata",
+              "count": 2,
+              "open": 6
+            }
+          ],
+          "firstPick": {
+            "games": 5,
+            "champions": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Sentinels",
+      "stages": {
+        "all": {
+          "games": 43,
+          "series": 15,
+          "bansByTeam": [
+            {
+              "id": "Nocturne",
+              "count": 28,
+              "open": 37
+            },
+            {
+              "id": "Akali",
+              "count": 15,
+              "open": 39
+            },
+            {
+              "id": "Nautilus",
+              "count": 12,
+              "open": 37
+            },
+            {
+              "id": "Varus",
+              "count": 11,
+              "open": 36
+            },
+            {
+              "id": "Azir",
+              "count": 9,
+              "open": 36
+            },
+            {
+              "id": "Aurora",
+              "count": 9,
+              "open": 38
+            },
+            {
+              "id": "Jayce",
+              "count": 9,
+              "open": 40
+            },
+            {
+              "id": "Orianna",
+              "count": 8,
+              "open": 29
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Rumble",
+              "count": 21,
+              "open": 34
+            },
+            {
+              "id": "Varus",
+              "count": 14,
+              "open": 36
+            },
+            {
+              "id": "JarvanIV",
+              "count": 13,
+              "open": 30
+            },
+            {
+              "id": "Orianna",
+              "count": 12,
+              "open": 29
+            },
+            {
+              "id": "Anivia",
+              "count": 12,
+              "open": 37
+            },
+            {
+              "id": "Bard",
+              "count": 8,
+              "open": 32
+            },
+            {
+              "id": "Azir",
+              "count": 7,
+              "open": 36
+            },
+            {
+              "id": "XinZhao",
+              "count": 6,
+              "open": 37
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Renekton",
+              "count": 8,
+              "open": 29
+            },
+            {
+              "id": "JarvanIV",
+              "count": 8,
+              "open": 30
+            },
+            {
+              "id": "Vi",
+              "count": 8,
+              "open": 38
+            },
+            {
+              "id": "Bard",
+              "count": 7,
+              "open": 32
+            },
+            {
+              "id": "Sion",
+              "count": 7,
+              "open": 36
+            },
+            {
+              "id": "Ryze",
+              "count": 6,
+              "open": 23
+            },
+            {
+              "id": "Orianna",
+              "count": 6,
+              "open": 29
+            },
+            {
+              "id": "Ashe",
+              "count": 6,
+              "open": 32
+            }
+          ],
+          "firstPick": {
+            "games": 24,
+            "champions": [
+              {
+                "id": "Orianna",
+                "count": 5,
+                "open": 17
+              },
+              {
+                "id": "JarvanIV",
+                "count": 3,
+                "open": 16
+              },
+              {
+                "id": "Varus",
+                "count": 3,
+                "open": 20
+              },
+              {
+                "id": "Anivia",
+                "count": 2,
+                "open": 21
+              },
+              {
+                "id": "Azir",
+                "count": 2,
+                "open": 22
+              },
+              {
+                "id": "Vi",
+                "count": 2,
+                "open": 22
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 15,
+          "series": 15,
+          "bansByTeam": [
+            {
+              "id": "Nocturne",
+              "count": 11,
+              "open": 15
+            },
+            {
+              "id": "Akali",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Nautilus",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Orianna",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Ezreal",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Azir",
+              "count": 3,
+              "open": 15
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Rumble",
+              "count": 9,
+              "open": 15
+            },
+            {
+              "id": "Varus",
+              "count": 8,
+              "open": 15
+            },
+            {
+              "id": "JarvanIV",
+              "count": 7,
+              "open": 15
+            },
+            {
+              "id": "Bard",
+              "count": 6,
+              "open": 15
+            },
+            {
+              "id": "Anivia",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Nautilus",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Karma",
+              "count": 3,
+              "open": 15
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Bard",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Caitlyn",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Ryze",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Corki",
+              "count": 3,
+              "open": 15
+            },
+            {
+              "id": "Jhin",
+              "count": 3,
+              "open": 15
+            },
+            {
+              "id": "KSante",
+              "count": 3,
+              "open": 15
+            }
+          ],
+          "firstPick": {
+            "games": 7,
+            "champions": [
+              {
+                "id": "Orianna",
+                "count": 3,
+                "open": 7
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 15,
+          "series": 15,
+          "bansByTeam": [
+            {
+              "id": "Nocturne",
+              "count": 9,
+              "open": 13
+            },
+            {
+              "id": "Akali",
+              "count": 6,
+              "open": 14
+            },
+            {
+              "id": "Nautilus",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Varus",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Jayce",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Azir",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Aurora",
+              "count": 3,
+              "open": 14
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Rumble",
+              "count": 6,
+              "open": 10
+            },
+            {
+              "id": "JarvanIV",
+              "count": 5,
+              "open": 10
+            },
+            {
+              "id": "Anivia",
+              "count": 5,
+              "open": 14
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "XinZhao",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Viktor",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "Yunara",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "LeeSin",
+              "count": 3,
+              "open": 14
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ashe",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Seraphine",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Renekton",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Sion",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "Vi",
+              "count": 3,
+              "open": 14
+            },
+            {
+              "id": "Ryze",
+              "count": 2,
+              "open": 6
+            },
+            {
+              "id": "Bard",
+              "count": 2,
+              "open": 10
+            },
+            {
+              "id": "Orianna",
+              "count": 2,
+              "open": 10
+            }
+          ],
+          "firstPick": {
+            "games": 9,
+            "champions": [
+              {
+                "id": "Orianna",
+                "count": 2,
+                "open": 7
+              },
+              {
+                "id": "Varus",
+                "count": 2,
+                "open": 7
+              }
+            ]
+          }
+        },
+        "games3to5": {
+          "games": 13,
+          "series": 10,
+          "bansByTeam": [
+            {
+              "id": "Nocturne",
+              "count": 8,
+              "open": 9
+            },
+            {
+              "id": "Aurora",
+              "count": 5,
+              "open": 9
+            },
+            {
+              "id": "Sylas",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Akali",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Azir",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Jayce",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Trundle",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Vayne",
+              "count": 3,
+              "open": 13
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Rumble",
+              "count": 6,
+              "open": 9
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 4
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 8
+            },
+            {
+              "id": "Azir",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Lulu",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Syndra",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Poppy",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "Anivia",
+              "count": 2,
+              "open": 8
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Vi",
+              "count": 5,
+              "open": 9
+            },
+            {
+              "id": "Rell",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Viktor",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Rakan",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Galio",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "JarvanIV",
+              "count": 3,
+              "open": 5
+            },
+            {
+              "id": "Kaisa",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "Renekton",
+              "count": 2,
+              "open": 3
+            }
+          ],
+          "firstPick": {
+            "games": 8,
+            "champions": [
+              {
+                "id": "JarvanIV",
+                "count": 2,
+                "open": 4
+              },
+              {
+                "id": "Vi",
+                "count": 2,
+                "open": 7
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Shopify Rebellion",
+      "stages": {
+        "all": {
+          "games": 28,
+          "series": 12,
+          "bansByTeam": [
+            {
+              "id": "Rumble",
+              "count": 9,
+              "open": 22
+            },
+            {
+              "id": "Karma",
+              "count": 9,
+              "open": 27
+            },
+            {
+              "id": "Orianna",
+              "count": 7,
+              "open": 22
+            },
+            {
+              "id": "JarvanIV",
+              "count": 7,
+              "open": 24
+            },
+            {
+              "id": "Ryze",
+              "count": 7,
+              "open": 24
+            },
+            {
+              "id": "Nautilus",
+              "count": 7,
+              "open": 25
+            },
+            {
+              "id": "Varus",
+              "count": 7,
+              "open": 25
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 7,
+              "open": 26
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Orianna",
+              "count": 10,
+              "open": 22
+            },
+            {
+              "id": "JarvanIV",
+              "count": 9,
+              "open": 24
+            },
+            {
+              "id": "Varus",
+              "count": 9,
+              "open": 25
+            },
+            {
+              "id": "Karma",
+              "count": 8,
+              "open": 27
+            },
+            {
+              "id": "Pantheon",
+              "count": 7,
+              "open": 23
+            },
+            {
+              "id": "Nocturne",
+              "count": 6,
+              "open": 22
+            },
+            {
+              "id": "Nautilus",
+              "count": 6,
+              "open": 25
+            },
+            {
+              "id": "Rumble",
+              "count": 5,
+              "open": 22
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Neeko",
+              "count": 7,
+              "open": 24
+            },
+            {
+              "id": "Ezreal",
+              "count": 6,
+              "open": 21
+            },
+            {
+              "id": "Corki",
+              "count": 6,
+              "open": 24
+            },
+            {
+              "id": "Nami",
+              "count": 6,
+              "open": 24
+            },
+            {
+              "id": "Ryze",
+              "count": 6,
+              "open": 24
+            },
+            {
+              "id": "Rumble",
+              "count": 5,
+              "open": 22
+            },
+            {
+              "id": "Annie",
+              "count": 4,
+              "open": 21
+            },
+            {
+              "id": "KSante",
+              "count": 4,
+              "open": 21
+            }
+          ],
+          "firstPick": {
+            "games": 15,
+            "champions": [
+              {
+                "id": "Pantheon",
+                "count": 3,
+                "open": 12
+              },
+              {
+                "id": "Rumble",
+                "count": 2,
+                "open": 11
+              },
+              {
+                "id": "Ryze",
+                "count": 2,
+                "open": 12
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 12,
+          "series": 12,
+          "bansByTeam": [
+            {
+              "id": "Karma",
+              "count": 5,
+              "open": 12
+            },
+            {
+              "id": "Ryze",
+              "count": 5,
+              "open": 12
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Nautilus",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Nocturne",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Varus",
+              "count": 3,
+              "open": 12
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Orianna",
+              "count": 5,
+              "open": 12
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Nautilus",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Pantheon",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Annie",
+              "count": 2,
+              "open": 12
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Annie",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Corki",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Ezreal",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Nami",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Pantheon",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Rumble",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Vi",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Ambessa",
+              "count": 2,
+              "open": 12
+            }
+          ],
+          "firstPick": {
+            "games": 6,
+            "champions": [
+              {
+                "id": "Pantheon",
+                "count": 2,
+                "open": 6
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 12,
+          "series": 12,
+          "bansByTeam": [
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 8
+            },
+            {
+              "id": "XinZhao",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Bard",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Varus",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Ambessa",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Anivia",
+              "count": 3,
+              "open": 10
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Orianna",
+              "count": 5,
+              "open": 9
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Nocturne",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Nautilus",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Sylas",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Pantheon",
+              "count": 2,
+              "open": 8
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Neeko",
+              "count": 5,
+              "open": 10
+            },
+            {
+              "id": "KSante",
+              "count": 4,
+              "open": 8
+            },
+            {
+              "id": "Ryze",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Ezreal",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "Corki",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Nami",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Caitlyn",
+              "count": 3,
+              "open": 11
+            },
+            {
+              "id": "Rumble",
+              "count": 2,
+              "open": 8
+            }
+          ],
+          "firstPick": {
+            "games": 7,
+            "champions": []
+          }
+        },
+        "games3to5": {
+          "games": 4,
+          "series": 4,
+          "bansByTeam": [
+            {
+              "id": "Cassiopeia",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "LeeSin",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Yone",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Lucian",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Olaf",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Pantheon",
+              "count": 2,
+              "open": 3
+            },
+            {
+              "id": "Locke",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Sion",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "XinZhao",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "firstPick": {
+            "games": 2,
+            "champions": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Team Liquid Alienware",
+      "stages": {
+        "all": {
+          "games": 55,
+          "series": 19,
+          "bansByTeam": [
+            {
+              "id": "Varus",
+              "count": 21,
+              "open": 44
+            },
+            {
+              "id": "Orianna",
+              "count": 16,
+              "open": 39
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 16,
+              "open": 50
+            },
+            {
+              "id": "JarvanIV",
+              "count": 11,
+              "open": 41
+            },
+            {
+              "id": "Bard",
+              "count": 11,
+              "open": 48
+            },
+            {
+              "id": "Jayce",
+              "count": 11,
+              "open": 48
+            },
+            {
+              "id": "Nautilus",
+              "count": 10,
+              "open": 41
+            },
+            {
+              "id": "Nocturne",
+              "count": 8,
+              "open": 44
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Nocturne",
+              "count": 17,
+              "open": 44
+            },
+            {
+              "id": "Karma",
+              "count": 16,
+              "open": 45
+            },
+            {
+              "id": "LeeSin",
+              "count": 14,
+              "open": 47
+            },
+            {
+              "id": "Orianna",
+              "count": 12,
+              "open": 39
+            },
+            {
+              "id": "Varus",
+              "count": 10,
+              "open": 44
+            },
+            {
+              "id": "Ryze",
+              "count": 9,
+              "open": 35
+            },
+            {
+              "id": "JarvanIV",
+              "count": 9,
+              "open": 41
+            },
+            {
+              "id": "Seraphine",
+              "count": 9,
+              "open": 44
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Rakan",
+              "count": 10,
+              "open": 41
+            },
+            {
+              "id": "Ryze",
+              "count": 9,
+              "open": 35
+            },
+            {
+              "id": "Rumble",
+              "count": 8,
+              "open": 32
+            },
+            {
+              "id": "JarvanIV",
+              "count": 8,
+              "open": 41
+            },
+            {
+              "id": "Pantheon",
+              "count": 8,
+              "open": 42
+            },
+            {
+              "id": "Xayah",
+              "count": 8,
+              "open": 45
+            },
+            {
+              "id": "Renekton",
+              "count": 8,
+              "open": 46
+            },
+            {
+              "id": "Orianna",
+              "count": 7,
+              "open": 39
+            }
+          ],
+          "firstPick": {
+            "games": 32,
+            "champions": [
+              {
+                "id": "Rumble",
+                "count": 5,
+                "open": 18
+              },
+              {
+                "id": "Orianna",
+                "count": 3,
+                "open": 22
+              },
+              {
+                "id": "Varus",
+                "count": 3,
+                "open": 24
+              },
+              {
+                "id": "Seraphine",
+                "count": 3,
+                "open": 27
+              },
+              {
+                "id": "Pantheon",
+                "count": 2,
+                "open": 23
+              },
+              {
+                "id": "JarvanIV",
+                "count": 2,
+                "open": 25
+              },
+              {
+                "id": "Annie",
+                "count": 2,
+                "open": 28
+              }
+            ]
+          }
+        },
+        "game1": {
+          "games": 19,
+          "series": 19,
+          "bansByTeam": [
+            {
+              "id": "Varus",
+              "count": 9,
+              "open": 19
+            },
+            {
+              "id": "Orianna",
+              "count": 8,
+              "open": 19
+            },
+            {
+              "id": "Nautilus",
+              "count": 6,
+              "open": 19
+            },
+            {
+              "id": "Bard",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "JarvanIV",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Annie",
+              "count": 4,
+              "open": 19
+            },
+            {
+              "id": "Jayce",
+              "count": 4,
+              "open": 19
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Karma",
+              "count": 7,
+              "open": 19
+            },
+            {
+              "id": "Nocturne",
+              "count": 7,
+              "open": 19
+            },
+            {
+              "id": "LeeSin",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Nautilus",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Orianna",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Ryze",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 19
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 19
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Ashe",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Orianna",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Seraphine",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Sion",
+              "count": 5,
+              "open": 19
+            },
+            {
+              "id": "Neeko",
+              "count": 4,
+              "open": 19
+            },
+            {
+              "id": "Pantheon",
+              "count": 4,
+              "open": 19
+            },
+            {
+              "id": "Rakan",
+              "count": 4,
+              "open": 19
+            },
+            {
+              "id": "Ryze",
+              "count": 4,
+              "open": 19
+            }
+          ],
+          "firstPick": {
+            "games": 11,
+            "champions": [
+              {
+                "id": "Orianna",
+                "count": 3,
+                "open": 11
+              },
+              {
+                "id": "Seraphine",
+                "count": 3,
+                "open": 11
+              },
+              {
+                "id": "Rumble",
+                "count": 2,
+                "open": 11
+              }
+            ]
+          }
+        },
+        "game2": {
+          "games": 18,
+          "series": 18,
+          "bansByTeam": [
+            {
+              "id": "Varus",
+              "count": 7,
+              "open": 14
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 7,
+              "open": 17
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Rumble",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Ambessa",
+              "count": 3,
+              "open": 14
+            },
+            {
+              "id": "JarvanIV",
+              "count": 3,
+              "open": 14
+            },
+            {
+              "id": "Nocturne",
+              "count": 3,
+              "open": 14
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Orianna",
+              "count": 6,
+              "open": 13
+            },
+            {
+              "id": "Akali",
+              "count": 6,
+              "open": 16
+            },
+            {
+              "id": "Nocturne",
+              "count": 5,
+              "open": 14
+            },
+            {
+              "id": "Jayce",
+              "count": 5,
+              "open": 16
+            },
+            {
+              "id": "Karma",
+              "count": 5,
+              "open": 16
+            },
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 14
+            },
+            {
+              "id": "LeeSin",
+              "count": 4,
+              "open": 16
+            },
+            {
+              "id": "Bard",
+              "count": 4,
+              "open": 17
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Ryze",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Caitlyn",
+              "count": 4,
+              "open": 18
+            },
+            {
+              "id": "Vi",
+              "count": 4,
+              "open": 18
+            },
+            {
+              "id": "Corki",
+              "count": 3,
+              "open": 14
+            },
+            {
+              "id": "JarvanIV",
+              "count": 3,
+              "open": 14
+            },
+            {
+              "id": "XinZhao",
+              "count": 3,
+              "open": 14
+            },
+            {
+              "id": "Yone",
+              "count": 3,
+              "open": 15
+            }
+          ],
+          "firstPick": {
+            "games": 10,
+            "champions": [
+              {
+                "id": "Rumble",
+                "count": 2,
+                "open": 5
+              }
+            ]
+          }
+        },
+        "games3to5": {
+          "games": 18,
+          "series": 13,
+          "bansByTeam": [
+            {
+              "id": "Varus",
+              "count": 5,
+              "open": 11
+            },
+            {
+              "id": "Jayce",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Akali",
+              "count": 5,
+              "open": 15
+            },
+            {
+              "id": "Nautilus",
+              "count": 4,
+              "open": 7
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 7
+            },
+            {
+              "id": "Lulu",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Cassiopeia",
+              "count": 4,
+              "open": 14
+            },
+            {
+              "id": "Poppy",
+              "count": 4,
+              "open": 18
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "Nocturne",
+              "count": 5,
+              "open": 11
+            },
+            {
+              "id": "LeeSin",
+              "count": 5,
+              "open": 12
+            },
+            {
+              "id": "Seraphine",
+              "count": 5,
+              "open": 13
+            },
+            {
+              "id": "Karma",
+              "count": 4,
+              "open": 10
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 11
+            },
+            {
+              "id": "Sylas",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Ambessa",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Pantheon",
+              "count": 3,
+              "open": 12
+            }
+          ],
+          "picksByTeam": [
+            {
+              "id": "Viktor",
+              "count": 5,
+              "open": 16
+            },
+            {
+              "id": "Rakan",
+              "count": 4,
+              "open": 9
+            },
+            {
+              "id": "Pantheon",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Renekton",
+              "count": 4,
+              "open": 12
+            },
+            {
+              "id": "Naafiri",
+              "count": 4,
+              "open": 15
+            },
+            {
+              "id": "JarvanIV",
+              "count": 3,
+              "open": 8
+            },
+            {
+              "id": "Lucian",
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Xayah",
+              "count": 3,
+              "open": 12
+            }
+          ],
+          "firstPick": {
+            "games": 11,
+            "champions": [
+              {
+                "id": "JarvanIV",
+                "count": 2,
+                "open": 6
+              },
+              {
+                "id": "Pantheon",
+                "count": 2,
+                "open": 6
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Zeu5 Esports",
+      "stages": {
+        "all": {
+          "games": 4,
+          "series": 1,
+          "bansByTeam": [
+            {
+              "id": "Kalista",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Locke",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Nocturne",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Vi",
+              "count": 2,
+              "open": 4
+            },
+            {
+              "id": "Yunara",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 4,
+              "open": 4
+            },
+            {
+              "id": "Jax",
+              "count": 3,
+              "open": 4
+            },
+            {
+              "id": "Trundle",
+              "count": 2,
+              "open": 4
+            }
+          ],
+          "picksByTeam": [],
+          "firstPick": {
+            "games": 1,
+            "champions": []
+          }
+        },
+        "game1": {
+          "games": 1,
+          "series": 1,
+          "bansByTeam": [],
+          "bansAgainstTeam": [],
+          "picksByTeam": [],
+          "firstPick": {
+            "games": 1,
+            "champions": []
+          }
+        },
+        "game2": {
+          "games": 1,
+          "series": 1,
+          "bansByTeam": [],
+          "bansAgainstTeam": [],
+          "picksByTeam": [],
+          "firstPick": {
+            "games": 0,
+            "champions": []
+          }
+        },
+        "games3to5": {
+          "games": 2,
+          "series": 1,
+          "bansByTeam": [
+            {
+              "id": "Kalista",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Locke",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "bansAgainstTeam": [
+            {
+              "id": "JarvanIV",
+              "count": 2,
+              "open": 2
+            },
+            {
+              "id": "Jax",
+              "count": 2,
+              "open": 2
+            }
+          ],
+          "picksByTeam": [],
+          "firstPick": {
+            "games": 0,
+            "champions": []
+          }
+        }
+      }
+    }
+  ]
+}

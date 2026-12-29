@@ -205,3 +205,18 @@ For each task: what was asked, what Junie did, and what the review found.
   It only appears when the AI can't answer, and it is labelled as saved.
 
 ![The AI helper's suggestions for game 3 of the example series](docs/screenshots/08-ai-helper.png)
+
+### 16. Opponent tendencies: the numbers
+
+- **Asked for:** what each LCS team bans and picks, by game of the series, counted from the
+  hackathon's official match data (task 16 in `docs/junie-tasks.md`).
+- **Junie built:** a Python script that reads 75 matches in about 6 seconds, 5 Python tests
+  and 2 checks on the result. Only totals are saved here, because the match files are
+  licensed.
+- **A fairer number:** in Hard Fearless, a champion picked earlier can't come back. So each
+  count is compared with the games in which that champion was still open, not with all games.
+- **Review by counting everything a second time, separately, found:** every number for all
+  12 teams was the same, except for one match. Its file holds two recordings, and the script
+  used the second, broken one and skipped the match. Task 17 fixes it.
+- **A nice surprise:** all 212 real drafts follow the same 20-step order as this app, and no
+  champion was picked twice in a series.

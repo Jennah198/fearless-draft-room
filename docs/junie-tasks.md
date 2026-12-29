@@ -637,3 +637,49 @@ the page as if you were on stage with 30 seconds left.
 >
 > Add `npm run scout` for the script. Run it, the Python tests, `npm test` and the build
 > when you finish.
+
+## 17. Scout an opponent: the screen
+
+> Read AGENTS.md. Show the numbers from task 16, and connect them to our own pools and
+> plans. Don't add a dependency. Skip the plan.
+>
+> **1. First, one fix in `scripts/scout.py`.** A file can hold two recordings: match 2885343
+> has a real one and then a broken fragment. A new recording starts with a
+> `grid-started-feed` event. Keep the last full state of each recording, and use the last
+> one that is `valid` and has a finished game. Add a test, and run `npm run scout` again. It
+> must count 75 series and 212 games.
+>
+> **2. The dialog**, in `src/features/scouting`. Add "Scout opponent" to the top bar, before
+> "Ask the AI". Load the numbers only when the dialog opens, with a dynamic `import()`.
+> - A team select ("Choose a team" first) and four buttons: All games, Game 1, Game 2, Games
+>   3 to 5. Remember the team while the page is open.
+> - Always show how much data there is: "Sentinels: 43 games in 15 series, LCS 2026". Below
+>   10 games in the chosen stage, add "Small sample: treat this as a hint."
+> - Four lists, 5 rows each: "They ban", "They pick", "Their first pick", "Banned against
+>   them". A row has the portrait, the name, a thin bar, and "28 of 40 open games (70%)".
+>   Explain once: "Open games: nobody had picked the champion earlier in the series."
+>
+> **3. "What this means for us"**, at the top of the dialog, for the current game (from
+> `currentPlanGameIndex`), using the opponent's numbers for that stage of the series:
+> - Look at each player's free comfort champions. If this opponent bans one in at least 20%
+>   of its open games, with a count of at least 3, show it: "They ban Orianna in 5 of 20 open
+>   games (25%). Orianna is Lulit's last comfort champion."
+> - Say whether there is a plan for it: "Your plan: Syndra, or else Viktor", without answers
+>   that are gone, or "No plan yet for this ban."
+> - Put last comfort champions first, then the highest share. Show at most 4.
+> - If there is nothing, say "They rarely ban your free comfort champions." If no pools are
+>   set, say so instead.
+>
+> **4. "How they change"**: the 5 champions they ban most in games 3 to 5, each with its
+> share in game 1, such as "Game 1: 13%, games 3 to 5: 46%". If a champion isn't in the
+> saved game 1 list, write "Game 1: not in their top 8". Do the same for picks. Show this
+> only when both stages have at least 5 games, and otherwise say why not.
+>
+> **Rules.**
+> - Pure functions with tests for the rows, "What this means for us" and "How they change".
+> - It never changes the draft, the pools or the plans, and nothing goes to the AI helper.
+> - Always show "Match data provided by GRID" and the dates. No team logos.
+> - Escape closes it, and focus goes back to the button. The dialog scrolls inside, never
+>   sideways. The main screen must keep its layout at 1366 x 768, 1366 x 650 and 1110 x 700.
+>
+> Run the Python tests, `npm test` and the build when you finish.

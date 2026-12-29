@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "champions": "node scripts/update-champions.mjs"
+    "champions": "node scripts/update-champions.mjs",
+    "scout": "python3 scripts/scout.py"
   },
   "dependencies": {
     "react": "^19.3.1",
