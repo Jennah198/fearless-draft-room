@@ -16,6 +16,7 @@ import { useSeriesStore } from '../../store/seriesStore'
 import { DraftPlans } from '../draft-plans/DraftPlans'
 import { problemText } from '../problemText'
 import { PoolHealth } from '../pool-health/PoolHealth'
+import { PrepSheetDialog } from '../prep-sheet/PrepSheetDialog'
 import { resetDraftsIfConfirmed } from './seriesWorkflow'
 
 interface ActiveTurn {
@@ -192,6 +193,8 @@ export function SeriesBoard() {
   const clearTurnAt = useSeriesStore((state) => state.clearTurnAt)
   const [active, setActive] = useState<ActiveTurn | null>(null)
   const [confirmation, setConfirmation] = useState<ConfirmationRequest | null>(null)
+  const [prepSheetOpen, setPrepSheetOpen] = useState(false)
+  const prepSheetButton = useRef<HTMLButtonElement>(null)
   const turnButtons = useRef(new Map<string, HTMLButtonElement>())
   const conflicts = useMemo(() => findConflicts(series), [series])
   const conflictByTurn = useMemo(
@@ -324,6 +327,14 @@ export function SeriesBoard() {
           >
             New series
           </button>
+          <button
+            className="prep-sheet-open-button"
+            onClick={() => setPrepSheetOpen(true)}
+            ref={prepSheetButton}
+            type="button"
+          >
+            Prep sheet
+          </button>
         </div>
       </header>
 
@@ -396,6 +407,14 @@ export function SeriesBoard() {
 
       {active && <ChampionPicker active={active} onClose={closePicker} onPlace={placeChampion} series={series} />}
       <ConfirmationDialog onClose={() => setConfirmation(null)} request={confirmation} />
+      {prepSheetOpen && (
+        <PrepSheetDialog
+          onClose={() => {
+            setPrepSheetOpen(false)
+            requestAnimationFrame(() => prepSheetButton.current?.focus())
+          }}
+        />
+      )}
     </div>
   )
 }

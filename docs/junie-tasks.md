@@ -420,3 +420,52 @@ teal outline should be on "Remove Yone".
 
 **Check by hand:** load the example, press "Prep sheet", choose "Save as PDF", and read
 the page as if you were on stage with 30 seconds left.
+
+## 13. AI helper: the server part
+
+> Read AGENTS.md. Build the part of the AI helper that runs on the server. No screen yet.
+> Don't add a dependency. Skip the plan.
+>
+> The helper suggests which champions to spend now and which to save for later games. It
+> never decides. The rules decide what is legal, and the AI only chooses from that list.
+>
+> **1. The facts**, in `src/features/ai-helper/draftFacts.ts`, a pure function with tests:
+> - The game number, best of, Fearless mode, which side we are, and who picks first.
+> - Bans and picks so far in this game, for us and for them.
+> - For each role: comfort and playable champions still free, from `poolHealth`, without
+>   our own picks in this game.
+> - Use champion ids. Never send player names.
+>
+> **2. The endpoint**, in `api/suggest.ts`, a Vercel function: `export async function
+> POST(request: Request)`.
+> - Keep it in one file with no imports from `src`, because Node on Vercel may not find
+>   them. Type `process.env` with a small `declare`. Add `api` to `include` in
+>   `tsconfig.json`.
+> - Read the key from `process.env.GROQ_API_KEY`. Never log or return the key, the request,
+>   or Groq's own error text.
+> - Refuse a request from another website (compare the `Origin` host with the request
+>   host), a body over 10 KB, and anything that isn't exactly the facts above: known roles
+>   and modes, ids of 1 to 20 letters or digits, and at most 30 champions per list.
+> - Call `https://api.groq.com/openai/v1/chat/completions` with `openai/gpt-oss-120b`,
+>   `response_format` as a `json_schema` with `strict: true`, `reasoning_effort: "low"`,
+>   `include_reasoning: false` and `max_completion_tokens: 2000`. In a strict schema, every
+>   field is required and every object has `additionalProperties: false`.
+> - If Groq answers 429 or 5xx, try `openai/gpt-oss-20b` once. Stop after 20 seconds in
+>   total.
+> - The answer is `{ suggestions: [{ role, champion, advice: "pick now" | "save for later",
+>   reason }] }`, with 1 to 3 suggestions and one short, simple sentence as the reason.
+> - Tell the AI: use only the facts given, say nothing about win rates or patches, never
+>   suggest a champion that isn't on that role's list, and in the last game never say
+>   "save for later".
+> - Check the answer again in code. Drop every suggestion whose champion isn't free for that
+>   role, repeats, reasons over 240 characters, and "save for later" in the last game. If
+>   nothing is left, return an error.
+> - Errors are `{ error: code }` with a fitting status: `bad-request`, `not-allowed`,
+>   `busy` (the limit is reached), `not-set-up` (no key) and `unavailable`.
+>
+> **3. Tests** go in `src/features/ai-helper/`, never in `api/`, because Vercel turns every
+> file there into an endpoint. Use a fake `fetch`, never the real Groq. Test every error
+> code, the second model, the time limit, and an AI answer with an illegal champion.
+>
+> Run the tests and the build when you finish. Never ask for the key, and never write one in
+> a file.

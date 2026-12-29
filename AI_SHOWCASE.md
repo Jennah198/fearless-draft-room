@@ -151,3 +151,18 @@ For each task: what was asked, what Junie did, and what the review found.
   choice and the search messages in small functions that can be tested without a screen.
 - **Review in a real browser found:** nothing to fix. The bug was tried with the champion
   as the first, second and third answer, and the pool editor still worked.
+
+### 12. One-page prep sheet
+
+- **Asked for:** one printed page a coach can take on stage, made with the browser's own
+  print window (task 12 in `docs/junie-tasks.md`).
+- **Junie built:** the preview, the page and a tested function that decides its content. If
+  plans don't fit, the page says how many are missing.
+- **Review with real PDFs found:** the preview looked right, but the PDF had 2 or 3 pages,
+  because the hidden board still took up space. Junie couldn't have seen this: it was told
+  not to open the print window, since that blocks its browser. In a full Ironman series,
+  the long list of locked champions also pushed out the plans and the notes.
+- **Second round:** Junie fixed both. The locks are now grouped by game. Six more PDFs, in
+  A4 and US Letter with 15 plans in Hard, Soft and Ironman mode, were one page each.
+
+![The prep sheet for game 3 of the example series](docs/screenshots/07-prep-sheet.png)
