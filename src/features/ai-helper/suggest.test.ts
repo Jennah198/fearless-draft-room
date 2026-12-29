@@ -156,8 +156,20 @@ describe('AI suggestion endpoint', () => {
       items: { additionalProperties?: boolean }
     }>).suggestions
     expect(suggestionSchema?.items.additionalProperties).toBe(false)
-    expect(messages[0]?.content).toContain('win rates or patches')
-    expect(messages[1]?.content).toBe(JSON.stringify(makeFacts()))
+    expect(messages[0]?.content).toContain('win rate or patch')
+    expect(messages[0]?.content).toContain('the role has another free')
+    expect(messages[0]?.content).toContain('Never say "save for later" in the last game or when the mode is off.')
+    expect(JSON.parse(messages[1]!.content)).toMatchObject({
+      gamesLeftAfterThis: 3,
+      roleCounts: {
+        top: { comfort: 1, playable: 1 },
+        jungle: { comfort: 1, playable: 1 },
+        mid: { comfort: 1, playable: 1 },
+        bot: { comfort: 1, playable: 1 },
+        support: { comfort: 1, playable: 1 },
+      },
+    })
+    expect(messages[1]?.content).not.toContain('playerName')
     expect(init?.headers).toMatchObject({ authorization: 'Bearer fake-test-key' })
   })
 
@@ -218,6 +230,24 @@ describe('AI suggestion endpoint', () => {
 
     expect(response.status).toBe(200)
     expect(await json(response)).toEqual({ suggestions: [suggestion('mid', 'Ahri')] })
+  })
+
+  it('drops save advice when the mode is off or the role has no other free champion', async () => {
+    const facts = makeFacts()
+    facts.mode = 'off'
+    facts.roles.top.comfort = ['Gnar']
+    facts.roles.top.playable = []
+    const fetchMock = vi.fn<typeof fetch>(async () => groqResponse([
+      suggestion('mid', 'Ahri', 'save for later'),
+      suggestion('top', 'Gnar', 'save for later'),
+      suggestion('bot', 'Jinx', 'pick now'),
+    ]))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const response = await POST(makeRequest(JSON.stringify(facts)))
+
+    expect(response.status).toBe(200)
+    expect(await json(response)).toEqual({ suggestions: [suggestion('bot', 'Jinx', 'pick now')] })
   })
 
   it('drops long reasons and malformed suggestions', async () => {

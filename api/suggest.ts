@@ -155,6 +155,17 @@ function schema() {
   }
 }
 
+function adviceFacts(facts: Facts) {
+  return {
+    ...facts,
+    gamesLeftAfterThis: facts.bestOf - facts.gameNumber,
+    roleCounts: Object.fromEntries(ROLES.map((role) => [role, {
+      comfort: facts.roles[role].comfort.length,
+      playable: facts.roles[role].playable.length,
+    }])),
+  }
+}
+
 function requestBody(facts: Facts, model: string) {
   return {
     model,
@@ -168,9 +179,28 @@ function requestBody(facts: Facts, model: string) {
     messages: [
       {
         role: 'system',
-        content: 'Use only the facts given. Do not state or infer win rates or patches. Never suggest a champion that is not on that role\'s comfort or playable list. In the last game, never say "save for later". Return one to three useful suggestions, each with one short, simple sentence as its reason.',
+        content: `You help a League of Legends coach spend champions across a Fearless Draft series.
+What a pick costs depends on the mode:
+- hard: a champion picked by either team is gone for both teams in later games.
+- soft: a champion is gone in later games only for the team that picked it.
+- ironman: like hard, and banned champions are gone in later games too.
+- off: nothing is lost between games.
+Give one to three suggestions, most important first. Start with the role that has the
+fewest comfort champions left for the games that remain.
+- "save for later": this champion is worth keeping, and the role has another free
+  champion to play now.
+- "pick now": the role can afford it, or there is no later game to save it for.
+Choose only champions from that role's comfort or playable list.
+Each reason is one short sentence in simple English. It must use the numbers given: how
+many comfort or playable champions the role has left, and how many games remain. Name
+the champion to play instead when you say "save for later".
+Never describe a champion's strength, style, abilities, win rate or patch.
+Never say "save for later" in the last game or when the mode is off.
+Good reason: "Orianna is the only comfort mid left with 2 games to go, so play Syndra
+now."
+Bad reason: "Strong lane bully with good sustain."`,
       },
-      { role: 'user', content: JSON.stringify(facts) },
+      { role: 'user', content: JSON.stringify(adviceFacts(facts)) },
     ],
   }
 }
@@ -189,10 +219,12 @@ function checkedSuggestions(value: unknown, facts: Facts): Suggestion[] {
     if (typeof advice !== 'string' || !ADVICE.includes(advice as Advice)) continue
     if (typeof reason !== 'string' || reason.trim().length === 0 || reason.length > 240) continue
     if (/[\r\n\u0000-\u001f]/.test(reason)) continue
-    if (facts.gameNumber === facts.bestOf && advice === 'save for later') continue
+    if (advice === 'save for later' && (facts.gameNumber === facts.bestOf || facts.mode === 'off')) continue
 
     const rolePool = facts.roles[role as Role]
     if (![...rolePool.comfort, ...rolePool.playable].includes(champion)) continue
+    if (advice === 'save for later'
+      && ![...rolePool.comfort, ...rolePool.playable].some((available) => available !== champion)) continue
     seenChampions.add(champion)
     suggestions.push({ role: role as Role, champion, advice: advice as Advice, reason: reason.trim() })
   }

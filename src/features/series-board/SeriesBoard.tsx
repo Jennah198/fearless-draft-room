@@ -18,6 +18,8 @@ import { problemText } from '../problemText'
 import { PoolHealth } from '../pool-health/PoolHealth'
 import { PrepSheetDialog } from '../prep-sheet/PrepSheetDialog'
 import { resetDraftsIfConfirmed } from './seriesWorkflow'
+import { currentPlanGameIndex } from '../draft-plans/draftPlanPresentation'
+import { AiHelperDialog } from '../ai-helper/AiHelperDialog'
 
 interface ActiveTurn {
   gameIndex: number
@@ -194,6 +196,8 @@ export function SeriesBoard() {
   const [active, setActive] = useState<ActiveTurn | null>(null)
   const [confirmation, setConfirmation] = useState<ConfirmationRequest | null>(null)
   const [prepSheetOpen, setPrepSheetOpen] = useState(false)
+  const [aiHelperOpen, setAiHelperOpen] = useState(false)
+  const aiHelperButton = useRef<HTMLButtonElement>(null)
   const prepSheetButton = useRef<HTMLButtonElement>(null)
   const turnButtons = useRef(new Map<string, HTMLButtonElement>())
   const conflicts = useMemo(() => findConflicts(series), [series])
@@ -328,6 +332,14 @@ export function SeriesBoard() {
             New series
           </button>
           <button
+            className="ai-helper-open-button"
+            onClick={() => setAiHelperOpen(true)}
+            ref={aiHelperButton}
+            type="button"
+          >
+            Ask the AI
+          </button>
+          <button
             className="prep-sheet-open-button"
             onClick={() => setPrepSheetOpen(true)}
             ref={prepSheetButton}
@@ -407,6 +419,15 @@ export function SeriesBoard() {
 
       {active && <ChampionPicker active={active} onClose={closePicker} onPlace={placeChampion} series={series} />}
       <ConfirmationDialog onClose={() => setConfirmation(null)} request={confirmation} />
+      {aiHelperOpen && (
+        <AiHelperDialog
+          initialGameIndex={currentPlanGameIndex(series)}
+          onClose={() => {
+            setAiHelperOpen(false)
+            requestAnimationFrame(() => aiHelperButton.current?.focus())
+          }}
+        />
+      )}
       {prepSheetOpen && (
         <PrepSheetDialog
           onClose={() => {
