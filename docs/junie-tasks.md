@@ -341,6 +341,10 @@ then enter Yone as their pick and watch the plan jump to the top.
 > - Give each Edit button a name that tells plans apart, such as "Edit plan: if they ban
 >   Orianna".
 >
+> - With 15 plans the page grows to 1222px at 1366 x 768. The page must never scroll
+>   because of plans: past the free space on the screen, only the list scrolls. Try it with
+>   5 plans and with 15.
+>
 > The pool editor must keep working exactly as it does now. Run the tests and the build,
 > then check each focus rule in the browser with the keyboard only.
 

@@ -6,7 +6,10 @@ champion picked in one game of a series can't be picked again later in it.
 Coaches track this in spreadsheets today. By game four, half of a player's
 comfort champions can be gone, and a spreadsheet won't warn you in time.
 
-**Status:** in development. The Fearless rules come first, then the screens.
+**Try it:** https://fearless-draft-room-theta.vercel.app. Press "Load an example" to
+see a series two games in.
+
+**Status:** in development. The series board, pool health and draft plans work.
 
 ## Run it
 
