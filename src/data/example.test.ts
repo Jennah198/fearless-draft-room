@@ -4,6 +4,7 @@ import { createExample } from './example'
 import { mostUrgentPoolProblem, poolHealthHeadline } from '../features/pool-health/urgency'
 import {
   DRAFT_ORDER,
+  checkPlan,
   PLAYER_ROLES,
   findConflicts,
   poolHealth,
@@ -77,7 +78,7 @@ describe('example data', () => {
   })
 
   it('builds the fixed conflict-free drafts and warns that Orianna remains in game 3', () => {
-    const { series, pools } = createExample()
+    const { series, pools, plans } = createExample()
     const championsFor = (gameIndex: number, team: 'us' | 'them', kind: 'ban' | 'pick') =>
       DRAFT_ORDER.flatMap((turn, turnIndex) =>
         turn.kind === kind && teamOnTurn(series.games[gameIndex]!, turnIndex) === team
@@ -113,5 +114,12 @@ describe('example data', () => {
       remainingComfortChampion: 'Orianna',
     })
     expect(poolHealthHeadline(cells, series, true)).toBe('Lulit is down to one comfort champion in game 3: Orianna.')
+    expect(plans.map((plan) => checkPlan(series, 2, plan))).toMatchObject([
+      { state: 'ready', bestAnswer: 'Syndra' },
+      { state: 'ready', bestAnswer: 'Aatrox' },
+      { state: 'ready', bestAnswer: 'Ezreal' },
+      { state: 'impossible', bestAnswer: null },
+      { state: 'not-needed', bestAnswer: 'XinZhao' },
+    ])
   })
 })

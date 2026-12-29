@@ -281,3 +281,38 @@ talking.
 
 **Check by hand:** load the example, then enter Orianna as their first ban in game 3. The
 first plan should jump out and say to pick Syndra.
+
+## 9. Add and edit draft plans
+
+> Read AGENTS.md. Let a coach write their own draft plans. Skip the plan.
+>
+> First fix three things in `src/features/draft-plans`:
+> - A done plan crosses out the champion we picked, as if it had failed. For a done plan,
+>   cross out nothing, show no reasons, and say what happened: "Picked Syndra".
+> - When the only reason is that our five picks are in, say it once for the plan and cross
+>   out nothing.
+> - The list scrolls while the panel is shorter than pool health. Let the panel be as tall
+>   as pool health before the list scrolls.
+>
+> Then the editor, a dialog like the pool editor:
+> - An "Add a plan" button in the panel heading, also shown when there are no plans, and a
+>   small "Edit" button on each row.
+> - The form reads like the sentence: they (ban or pick), a champion, then the player, then
+>   one to three answers, best first.
+> - For the answers, show the chosen player's pool champions first as buttons, comfort
+>   before playable, then the champion search for anyone else. Answers can be removed and
+>   moved up or down.
+> - Move the champion search out of `PoolEditor` into `src/components/ChampionSearch.tsx`
+>   and use it in both dialogs. The pool editor must keep working exactly as it does now.
+> - Show the finished sentence as it is being written.
+> - "Save plan" is always there. If the plan isn't valid, say what is missing in words
+>   next to the field. Use the store's own rules and don't save until it is valid.
+> - "Delete plan" when editing, and "Cancel". Escape and clicking outside cancel.
+> - Everything works from the keyboard. After saving or cancelling, focus returns to the
+>   button that opened the editor. After deleting, it goes to "Add a plan".
+>
+> Test the changed wording and the check that says what is missing. The page must still fit
+> 1366 x 768 with no text under 12px. Run the tests and the build when you finish.
+
+**Check by hand:** using only the keyboard, add "If they pick Yone, Lulit picks Syndra",
+then enter Yone as their pick and watch the plan jump to the top.

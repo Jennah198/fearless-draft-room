@@ -1,5 +1,5 @@
 import { DRAFT_ORDER, createSeries, placeChampion, teamOnTurn } from '../rules'
-import type { ChampionId, PlayerPool, PlayerRole, Series, Team } from '../rules'
+import type { ChampionId, DraftPlan, PlayerPool, PlayerRole, Series, Team } from '../rules'
 
 const exampleBans: Record<Team, readonly ChampionId[]> = {
   us: ['Yone', 'Skarner', 'Aurora', 'Draven', 'Thresh'],
@@ -14,6 +14,39 @@ const examplePicks: readonly Record<Team, readonly ChampionId[]>[] = [
   {
     us: ['Azir', 'Maokai', 'Gnar', 'Ashe', 'Leona'],
     them: ['Lucian', 'Nami', 'Nocturne', 'Galio', 'Rumble'],
+  },
+]
+
+const examplePlans: readonly DraftPlan[] = [
+  {
+    id: 'example-mid-orianna',
+    trigger: { kind: 'ban', champion: 'Orianna' },
+    role: 'mid',
+    answers: ['Syndra', 'Viktor'],
+  },
+  {
+    id: 'example-top-ornn',
+    trigger: { kind: 'pick', champion: 'Ornn' },
+    role: 'top',
+    answers: ['Gnar', 'Aatrox'],
+  },
+  {
+    id: 'example-bot-kaisa',
+    trigger: { kind: 'ban', champion: 'Kaisa' },
+    role: 'bot',
+    answers: ['Ezreal', 'Xayah'],
+  },
+  {
+    id: 'example-support-nautilus',
+    trigger: { kind: 'ban', champion: 'Nautilus' },
+    role: 'support',
+    answers: ['Rell', 'Leona'],
+  },
+  {
+    id: 'example-jungle-nocturne',
+    trigger: { kind: 'pick', champion: 'Nocturne' },
+    role: 'jungle',
+    answers: ['XinZhao', 'Sejuani'],
   },
 ]
 
@@ -34,6 +67,7 @@ const playerPool = (
 export function createExample(): {
   series: Series
   pools: Record<PlayerRole, PlayerPool>
+  plans: readonly DraftPlan[]
 } {
   const pools: Record<PlayerRole, PlayerPool> = {
     top: playerPool('top', 'Abel', ['Gnar', 'Aatrox', 'Ornn'], ['Renekton', 'KSante']),
@@ -68,5 +102,5 @@ export function createExample(): {
     }
   }
 
-  return { series, pools }
+  return { series, pools, plans: examplePlans }
 }

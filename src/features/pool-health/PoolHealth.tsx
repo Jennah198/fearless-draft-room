@@ -8,6 +8,7 @@ import {
   type PlayerRole,
 } from '../../rules'
 import { usePoolStore } from '../../store/poolStore'
+import { usePlanStore } from '../../store/planStore'
 import { useSeriesStore } from '../../store/seriesStore'
 import { PoolEditor } from './PoolEditor'
 import { loadExampleIfConfirmed } from './exampleWorkflow'
@@ -56,6 +57,8 @@ export function PoolHealth({
   const replaceSeries = useSeriesStore((state) => state.replaceSeries)
   const pools = usePoolStore((state) => state.pools)
   const replacePools = usePoolStore((state) => state.replacePools)
+  const plans = usePlanStore((state) => state.plans)
+  const replacePlans = usePlanStore((state) => state.replacePlans)
   const [selected, setSelected] = useState<PoolHealthCell | null>(null)
   const [editing, setEditing] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -97,6 +100,7 @@ export function PoolHealth({
   function loadExample(opener: HTMLButtonElement) {
     const loaded = loadExampleIfConfirmed(
       series,
+      plans,
       (message) => {
         onRequestConfirmation({
           title: 'Load an example?',
@@ -104,12 +108,13 @@ export function PoolHealth({
           confirmLabel: 'Load the example',
           opener,
           focusFallback: () => editButtonRef.current,
-          onConfirm: () => loadExampleIfConfirmed(series, () => true, replaceSeries, replacePools),
+          onConfirm: () => loadExampleIfConfirmed(series, plans, () => true, replaceSeries, replacePools, replacePlans),
         })
         return false
       },
       replaceSeries,
       replacePools,
+      replacePlans,
     )
     if (loaded) requestAnimationFrame(() => editButtonRef.current?.focus())
   }

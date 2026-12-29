@@ -11,6 +11,14 @@ describe('resetDraftsIfConfirmed', () => {
     expect(resetDrafts).not.toHaveBeenCalled()
   })
 
+  it('says pools, plans, and settings are kept', () => {
+    const confirm = vi.fn(() => false)
+
+    resetDraftsIfConfirmed(confirm, vi.fn())
+
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('Pools, plans and series settings'))
+  })
+
   it('resets drafts after confirmation', () => {
     const resetDrafts = vi.fn()
     const confirm = vi.fn(() => true)

@@ -100,3 +100,16 @@ For each task: what was asked, what Junie did, and what the review found.
 - **Review found:** nothing to fix. Five example plans were tried against the example
   series, and each one gave the expected state, including plans that come back when an
   earlier game is corrected.
+
+### 8. Draft plans: the screen
+
+- **Asked for:** the plans next to pool health, checked against the current game, and five
+  example plans (task 8 in `docs/junie-tasks.md`).
+- **Junie built:** all of it, with 4 new tests. It opened the app in WebStorm's own
+  browser, saw that the page was too tall, and tightened the layout until everything fit.
+- **Review in a real browser found:** when they ban Orianna, the panel says "Pick Syndra
+  now" at once. But after Syndra was picked, the finished plan crossed her out as if it had
+  failed. Once all five picks were in, every answer repeated the same reason. The list also
+  scrolled although there was room for it. These start task 9.
+
+![They banned Orianna, so the plan says to pick Syndra now](docs/screenshots/05-draft-plans.png)

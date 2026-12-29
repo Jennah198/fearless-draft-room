@@ -5,16 +5,16 @@ import {
   findConflicts,
   findProblem,
   teamOnTurn,
-  turnAt,
   type BestOf,
   type FearlessMode,
-  type Problem,
   type Series,
   type Team,
 } from '../../rules'
 import { championById, championImage, searchChampions, type Champion } from '../../data/champions'
 import { ConfirmationDialog, type ConfirmationRequest } from '../../components/ConfirmationDialog'
 import { useSeriesStore } from '../../store/seriesStore'
+import { DraftPlans } from '../draft-plans/DraftPlans'
+import { problemText } from '../problemText'
 import { PoolHealth } from '../pool-health/PoolHealth'
 import { resetDraftsIfConfirmed } from './seriesWorkflow'
 
@@ -24,18 +24,6 @@ interface ActiveTurn {
 }
 
 const teamName = (team: Team) => (team === 'us' ? 'Us' : 'Them')
-
-function problemText(problem: Problem, series: Series, gameIndex: number): string {
-  if (problem.type === 'locked') {
-    const action = problem.lock.kind === 'pick' ? 'Picked' : 'Banned'
-    return `${action} by ${teamName(problem.lock.team)} in game ${problem.lock.gameIndex + 1}`
-  }
-
-  const game = series.games[gameIndex]!
-  const turn = turnAt(problem.turnIndex)
-  const action = turn.kind === 'pick' ? 'picked' : 'banned'
-  return `Already ${action} by ${teamName(teamOnTurn(game, problem.turnIndex))} in this game`
-}
 
 function TeamSelect({
   label,
@@ -327,7 +315,7 @@ export function SeriesBoard() {
             className="new-series-button"
             onClick={(event) => setConfirmation({
               title: 'Start a new series?',
-              message: 'This clears all draft entries, including hidden games. Pools and series settings will be kept.',
+              message: 'This clears all draft entries, including hidden games. Pools, plans and series settings will be kept.',
               confirmLabel: 'Start a new series',
               opener: event.currentTarget,
               onConfirm: () => resetDraftsIfConfirmed(() => true, resetDrafts),
@@ -396,7 +384,10 @@ export function SeriesBoard() {
         ))}
       </section>
 
-      <PoolHealth onRequestConfirmation={(request) => setConfirmation(request)} />
+      <div className="planning-panels">
+        <PoolHealth onRequestConfirmation={(request) => setConfirmation(request)} />
+        <DraftPlans />
+      </div>
 
       <footer className="page-footer">
         <p><span className="legend-dot">!</span> Conflicts stay on the board. Focus a filled turn and press Backspace to clear it.</p>
