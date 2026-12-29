@@ -246,3 +246,5 @@ For each task: what was asked, what Junie did, and what the review found.
   phone, the page fits, but most buttons were still 28 to 34px high: Junie's 40px rule lost
   against older, more specific rules.
 - **Fixed by hand in review:** one CSS line, so the 40px rule wins on phones.
+  The saved backup answer was also replaced by a new real one, because the old one still
+  said "3 games remaining".

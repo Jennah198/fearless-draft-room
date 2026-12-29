@@ -7,7 +7,7 @@ export interface SavedExample {
   date: string
 }
 
-/** A real answer from the live site for game 3 of the example series, copied unchanged. */
+/** A real answer for game 3 of the example series, exactly as the live site showed it. */
 export const savedExample: SavedExample | null = {
   date: '29 December 2026',
   facts: {
@@ -54,19 +54,19 @@ export const savedExample: SavedExample | null = {
       role: 'mid',
       play: 'Syndra',
       save: 'Orianna',
-      reason: 'Mid has only 1 comfort champion left and 3 games remaining.',
+      reason: 'Mid has only 1 comfort champion left and 2 more games after this one.',
     },
     {
       role: 'top',
-      play: 'KSante',
-      save: 'Aatrox',
-      reason: 'Top has 2 comfort champions left and 3 games remaining.',
+      play: 'Aatrox',
+      save: null,
+      reason: 'Top has 2 comfort champions left and 2 more games after this one.',
     },
     {
       role: 'jungle',
-      play: 'MonkeyKing',
-      save: 'Sejuani',
-      reason: 'Jungle has 2 comfort champions left and 3 games remaining.',
+      play: 'Sejuani',
+      save: null,
+      reason: 'Jungle has 2 comfort champions left and 2 more games after this one.',
     },
   ],
 }
