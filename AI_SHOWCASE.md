@@ -113,3 +113,18 @@ For each task: what was asked, what Junie did, and what the review found.
   scrolled although there was room for it. These start task 9.
 
 ![They banned Orianna, so the plan says to pick Syndra now](docs/screenshots/05-draft-plans.png)
+
+### 9. Add and edit draft plans
+
+- **Asked for:** three fixes to the plans panel, and an editor for a coach's own plans
+  (task 9 in `docs/junie-tasks.md`).
+- **Junie built:** all three fixes and the editor. It moved the champion search into one
+  shared component that both dialogs use. It said openly that it could not test Cancel or
+  where the focus goes, because its browser was refused permission.
+- **Review in a real browser found:** a plan written with the keyboard was saved and jumped
+  to the top as soon as they picked Yone. Cancel worked. But the focus got lost after
+  moving or removing an answer, after adding the third one, and after deleting a plan,
+  which is exactly the part Junie couldn't test. A chosen champion also looked like an
+  empty field, and the form showed errors before anyone had typed. These became task 10.
+
+![The coach's own plan: they picked Yone, so Lulit picks Syndra](docs/screenshots/06-own-plan.png)

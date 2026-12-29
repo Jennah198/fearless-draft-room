@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { PersistStorage } from 'zustand/middleware'
 import { createSeriesStore } from './seriesStore'
-import { createPlanStore } from './planStore'
+import { createPlanStore, validateDraftPlan } from './planStore'
 import type { DraftPlan } from '../rules'
 
 type StoredPlans = { plans: readonly DraftPlan[] }
@@ -25,6 +25,19 @@ const plan = (overrides: Partial<DraftPlan> = {}): DraftPlan => ({
 })
 
 describe('plan store', () => {
+  it('explains which draft plan fields are missing', () => {
+    expect(validateDraftPlan({
+      id: 'incomplete',
+      trigger: { kind: 'ban', champion: null },
+      role: null,
+      answers: [],
+    })).toEqual([
+      { field: 'trigger', message: 'Choose a champion for the trigger.' },
+      { field: 'role', message: 'Choose a player.' },
+      { field: 'answers', message: 'Add at least one answer.' },
+    ])
+  })
+
   it('adds, updates, removes and restores saved plans', () => {
     const memory = memoryStorage()
     const store = createPlanStore(memory.storage)
@@ -48,6 +61,7 @@ describe('plan store', () => {
       plan({ id: 'no-answers', answers: [] }),
       plan({ id: 'repeated-answer', answers: ['Syndra', 'Syndra'] }),
       plan({ id: 'trigger-as-answer', answers: ['Orianna'] }),
+      plan({ id: 'too-many-answers', answers: ['Syndra', 'Viktor', 'Ahri', 'Azir'] }),
     ]
 
     for (const invalid of invalidPlans) {

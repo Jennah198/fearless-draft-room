@@ -1,8 +1,44 @@
-import { checkPlan, DRAFT_ORDER, teamOnTurn, type DraftPlan, type DraftPlanCheck, type Series } from '../../rules'
+import { championById } from '../../data/champions'
+import { checkPlan, DRAFT_ORDER, teamOnTurn, type ChampionId, type DraftPlan, type DraftPlanAnswerIssue, type DraftPlanCheck, type Series } from '../../rules'
 
 export interface CheckedDraftPlan {
   plan: DraftPlan
   check: DraftPlanCheck
+}
+
+export const noPicksLeftMessage = 'Our five picks are in'
+
+export interface DraftPlanAnswerPresentation {
+  unavailableAnswers: ReadonlySet<ChampionId>
+  reasons: readonly DraftPlanAnswerIssue[]
+  completedMessage: string | null
+  noPicksLeft: boolean
+}
+
+export function draftPlanAnswerPresentation(
+  series: Series,
+  gameIndex: number,
+  plan: DraftPlan,
+  check: DraftPlanCheck,
+): DraftPlanAnswerPresentation {
+  const game = series.games[gameIndex]
+  const pickedAnswer = check.state === 'done' && game
+    ? plan.answers.find((answer) => DRAFT_ORDER.some((turn, turnIndex) =>
+      turn.kind === 'pick' && teamOnTurn(game, turnIndex) === 'us' && game.draft[turnIndex] === answer,
+    )) ?? null
+    : null
+  const noPicksLeft = check.state !== 'done' && check.answerReasons.length > 0 &&
+    check.answerReasons.every(({ reason }) => reason.type === 'no-picks-left')
+  const hideAnswerReasons = check.state === 'done' || noPicksLeft
+
+  return {
+    unavailableAnswers: new Set(hideAnswerReasons ? [] : check.answerReasons.map(({ champion }) => champion)),
+    reasons: hideAnswerReasons ? [] : check.answerReasons,
+    completedMessage: pickedAnswer
+      ? `Picked ${championById(pickedAnswer)?.name ?? pickedAnswer}`
+      : null,
+    noPicksLeft,
+  }
 }
 
 const stateOrder: Record<DraftPlanCheck['state'], number> = {

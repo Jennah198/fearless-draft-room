@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { createExample } from '../../data/example'
 import { DRAFT_ORDER, createSeries, type DraftPlan, type DraftPlanCheck, teamOnTurn } from '../../rules'
-import { currentPlanGameIndex, orderPlanChecks } from './draftPlanPresentation'
+import {
+  currentPlanGameIndex,
+  draftPlanAnswerPresentation,
+  noPicksLeftMessage,
+  orderPlanChecks,
+} from './draftPlanPresentation'
 
 const row = (id: string, state: DraftPlanCheck['state']) => ({
   plan: {
@@ -57,5 +62,45 @@ describe('draft plan presentation', () => {
       'done-second',
       'not-needed',
     ])
+  })
+
+  it('says which answer was picked without crossing it out or listing reasons', () => {
+    const series = createSeries(3)
+    const game = series.games[0]!
+    const pickedTurnIndex = DRAFT_ORDER.findIndex((turn, turnIndex) =>
+      turn.kind === 'pick' && teamOnTurn(game, turnIndex) === 'us',
+    )
+    const completedSeries = {
+      ...series,
+      games: series.games.map((currentGame, gameIndex) => gameIndex === 0
+        ? { ...currentGame, draft: currentGame.draft.map((champion, turnIndex) => turnIndex === pickedTurnIndex ? 'Syndra' : champion) }
+        : currentGame),
+    }
+    const presentation = draftPlanAnswerPresentation(
+      completedSeries,
+      0,
+      row('done', 'done').plan,
+      { state: 'done', bestAnswer: null, answerReasons: [{ champion: 'Viktor', reason: { type: 'no-picks-left' } }] },
+    )
+
+    expect(presentation.completedMessage).toBe('Picked Syndra')
+    expect([...presentation.unavailableAnswers]).toEqual([])
+    expect(presentation.reasons).toEqual([])
+    expect(presentation.noPicksLeft).toBe(false)
+  })
+
+  it('says our picks are in once without crossing out each answer', () => {
+    const series = createSeries(3)
+    const plan = row('impossible', 'impossible').plan
+    const presentation = draftPlanAnswerPresentation(series, 0, plan, {
+      state: 'impossible',
+      bestAnswer: null,
+      answerReasons: plan.answers.map((champion) => ({ champion, reason: { type: 'no-picks-left' } })),
+    })
+
+    expect(presentation.noPicksLeft).toBe(true)
+    expect(noPicksLeftMessage).toBe('Our five picks are in')
+    expect([...presentation.unavailableAnswers]).toEqual([])
+    expect(presentation.reasons).toEqual([])
   })
 })

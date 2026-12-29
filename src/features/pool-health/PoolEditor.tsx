@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
-import { championById, championImage, searchChampions, type Champion } from '../../data/champions'
+import { useEffect, useRef, useState } from 'react'
+import { championById, championImage } from '../../data/champions'
+import { ChampionSearch } from '../../components/ChampionSearch'
 import { PLAYER_ROLES, type PlayerRole, type PoolLevel } from '../../rules'
 import { usePoolStore } from '../../store/poolStore'
 
@@ -25,20 +25,15 @@ function ChampionImage({ championId, name }: { championId: string; name: string 
 
 export function PoolEditor({ onClose }: { onClose: () => void }) {
   const [role, setRole] = useState<PlayerRole>('top')
-  const [query, setQuery] = useState('')
-  const [highlighted, setHighlighted] = useState(0)
   const [level, setLevel] = useState<PoolLevel>('comfort')
   const pools = usePoolStore((state) => state.pools)
   const renamePlayer = usePoolStore((state) => state.renamePlayer)
   const setChampion = usePoolStore((state) => state.setChampion)
   const removeChampion = usePoolStore((state) => state.removeChampion)
   const player = pools[role]
-  const results = useMemo(() => searchChampions(query), [query])
   const dialogRef = useRef<HTMLDialogElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
-  const resultsRef = useRef<HTMLDivElement>(null)
   const removeButtonsRef = useRef(new Map<string, HTMLButtonElement>())
-  const resultsId = 'pool-editor-results'
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -46,33 +41,9 @@ export function PoolEditor({ onClose }: { onClose: () => void }) {
     searchRef.current?.focus()
   }, [])
 
-  useEffect(() => {
-    setHighlighted(0)
-  }, [query, role])
-
-  useEffect(() => {
-    resultsRef.current?.children[highlighted]?.scrollIntoView({ block: 'nearest' })
-  }, [highlighted, results])
-
-  function addChampion(champion: Champion) {
+  function addChampion(champion: { id: string }) {
     setChampion(role, champion.id, level)
-    setQuery('')
-    setHighlighted(0)
     searchRef.current?.focus()
-  }
-
-  function handleSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === 'ArrowDown') {
-      event.preventDefault()
-      setHighlighted((index) => (results.length ? (index + 1) % results.length : 0))
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault()
-      setHighlighted((index) => (results.length ? (index - 1 + results.length) % results.length : 0))
-    } else if (event.key === 'Enter') {
-      event.preventDefault()
-      const champion = results[highlighted]
-      if (champion) addChampion(champion)
-    }
   }
 
   function closeDialog() {
@@ -196,47 +167,18 @@ export function PoolEditor({ onClose }: { onClose: () => void }) {
               <option value="playable">Playable</option>
             </select>
           </label>
-          <label className="search-label" htmlFor="pool-champion-search">Champion search</label>
-          <input
-            aria-activedescendant={results[highlighted] ? `pool-champion-option-${results[highlighted].id}` : undefined}
-            aria-controls={resultsId}
-            aria-expanded="true"
-            aria-haspopup="listbox"
-            autoComplete="off"
+          <ChampionSearch
+            hint="↑ ↓ to browse · Enter to add or update · Esc to close"
             id="pool-champion-search"
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={handleSearchKeyDown}
-            placeholder="Type a champion name…"
-            ref={searchRef}
-            role="combobox"
-            value={query}
-          />
-          <div className="result-hint">↑ ↓ to browse · Enter to add or update · Esc to close</div>
-          <div aria-label="Champions" className="champion-results pool-editor-results" id={resultsId} ref={resultsRef} role="listbox">
-            {results.map((champion, index) => {
+            inputRef={searchRef}
+            label="Champion search"
+            onSelect={addChampion}
+            resultsClassName="pool-editor-results"
+            resultMeta={(champion) => {
               const inPool = player.champions.some((entry) => entry.champion === champion.id)
-              return (
-                <button
-                  aria-selected={highlighted === index}
-                  className={`champion-result${highlighted === index ? ' is-highlighted' : ''}`}
-                  id={`pool-champion-option-${champion.id}`}
-                  key={champion.id}
-                  onClick={() => addChampion(champion)}
-                  onMouseMove={() => setHighlighted(index)}
-                  role="option"
-                  tabIndex={-1}
-                  type="button"
-                >
-                  <span className="champion-result-main">
-                    <ChampionImage championId={champion.id} name={champion.name} />
-                    <span>{champion.name}</span>
-                  </span>
-                  <span className="pool-search-level">{inPool ? `In pool · update to ${level}` : level}</span>
-                </button>
-              )
-            })}
-            {results.length === 0 && <p className="no-results">No champions match that search.</p>}
-          </div>
+              return <span className="pool-search-level">{inPool ? `In pool · update to ${level}` : level}</span>
+            }}
+          />
         </section>
       </div>
     </dialog>

@@ -316,3 +316,33 @@ first plan should jump out and say to pick Syndra.
 
 **Check by hand:** using only the keyboard, add "If they pick Yone, Lulit picks Syndra",
 then enter Yone as their pick and watch the plan jump to the top.
+
+## 10. Never lose the keyboard in the plan editor
+
+> Read AGENTS.md. A small task in `src/features/draft-plans` and
+> `src/components/ChampionSearch.tsx`. Change only what is listed, and skip the plan.
+>
+> - Focus gets lost (`document.activeElement` becomes the page body) in four places. Fix
+>   each one:
+>   - After moving an answer: stay on the same arrow of the moved answer, or on its other
+>     arrow when that one is now disabled.
+>   - After removing an answer: go to the next answer's Remove button, or to the answer
+>     search if none is left.
+>   - After adding the third answer from the search: go to "Save plan", because the search
+>     is now disabled.
+>   - After "Delete plan": go to "Add a plan". The editor disappears before its close event
+>     runs, because the plan it shows is already gone. Close the dialog first.
+> - The chosen trigger champion looks like an empty field, because it is only the
+>   placeholder. Show it like an answer: portrait, name and a "Change" button. "Change"
+>   brings the search back and focuses it.
+> - After choosing the trigger champion, move focus to the player select.
+> - Don't show errors when the form opens. Show them after the first try to save, then keep
+>   them up to date. When saving fails, focus the first field that has a problem.
+> - Give each Edit button a name that tells plans apart, such as "Edit plan: if they ban
+>   Orianna".
+>
+> The pool editor must keep working exactly as it does now. Run the tests and the build,
+> then check each focus rule in the browser with the keyboard only.
+
+**Check by hand:** add, reorder, remove and delete using only the keyboard. The teal
+outline should always be visible.

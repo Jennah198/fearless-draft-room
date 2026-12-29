@@ -1,6 +1,39 @@
 import { create } from 'zustand'
 import { persist, type PersistStorage } from 'zustand/middleware'
-import type { DraftPlan } from '../rules'
+import type { ChampionId, DraftPlan, PlayerRole } from '../rules'
+
+export const MAX_PLAN_ANSWERS = 3
+
+export interface DraftPlanDraft {
+  id: string
+  trigger: { kind: 'ban' | 'pick'; champion: ChampionId | null } | null
+  role: PlayerRole | null
+  answers: readonly ChampionId[]
+}
+
+export interface DraftPlanValidationError {
+  field: 'trigger' | 'role' | 'answers'
+  message: string
+}
+
+export function validateDraftPlan(plan: DraftPlanDraft): DraftPlanValidationError[] {
+  const errors: DraftPlanValidationError[] = []
+  if (!plan.trigger?.champion) {
+    errors.push({ field: 'trigger', message: 'Choose a champion for the trigger.' })
+  }
+  if (!plan.role) errors.push({ field: 'role', message: 'Choose a player.' })
+  if (plan.answers.length === 0) errors.push({ field: 'answers', message: 'Add at least one answer.' })
+  if (plan.answers.length > MAX_PLAN_ANSWERS) {
+    errors.push({ field: 'answers', message: `Use no more than ${MAX_PLAN_ANSWERS} answers.` })
+  }
+  if (new Set(plan.answers).size !== plan.answers.length) {
+    errors.push({ field: 'answers', message: 'Choose each answer only once.' })
+  }
+  if (plan.trigger?.champion && plan.answers.includes(plan.trigger.champion)) {
+    errors.push({ field: 'answers', message: 'The trigger champion cannot be an answer.' })
+  }
+  return errors
+}
 
 export interface PlanStore {
   plans: readonly DraftPlan[]
@@ -13,9 +46,7 @@ export interface PlanStore {
 type PersistedPlans = Pick<PlanStore, 'plans'>
 
 function isValidPlan(plan: DraftPlan): boolean {
-  return plan.answers.length > 0 &&
-    new Set(plan.answers).size === plan.answers.length &&
-    !plan.answers.includes(plan.trigger.champion)
+  return validateDraftPlan(plan).length === 0
 }
 
 function areValidPlans(plans: readonly DraftPlan[]): boolean {
