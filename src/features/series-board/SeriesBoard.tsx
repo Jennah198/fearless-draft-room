@@ -20,6 +20,7 @@ import { PrepSheetDialog } from '../prep-sheet/PrepSheetDialog'
 import { resetDraftsIfConfirmed } from './seriesWorkflow'
 import { currentPlanGameIndex } from '../draft-plans/draftPlanPresentation'
 import { AiHelperDialog } from '../ai-helper/AiHelperDialog'
+import { ScoutOpponentDialog } from '../scouting/ScoutOpponentDialog'
 
 interface ActiveTurn {
   gameIndex: number
@@ -197,7 +198,9 @@ export function SeriesBoard() {
   const [confirmation, setConfirmation] = useState<ConfirmationRequest | null>(null)
   const [prepSheetOpen, setPrepSheetOpen] = useState(false)
   const [aiHelperOpen, setAiHelperOpen] = useState(false)
+  const [scoutOpen, setScoutOpen] = useState(false)
   const aiHelperButton = useRef<HTMLButtonElement>(null)
+  const scoutButton = useRef<HTMLButtonElement>(null)
   const prepSheetButton = useRef<HTMLButtonElement>(null)
   const turnButtons = useRef(new Map<string, HTMLButtonElement>())
   const conflicts = useMemo(() => findConflicts(series), [series])
@@ -332,6 +335,14 @@ export function SeriesBoard() {
             New series
           </button>
           <button
+            className="scout-open-button"
+            onClick={() => setScoutOpen(true)}
+            ref={scoutButton}
+            type="button"
+          >
+            Scout opponent
+          </button>
+          <button
             className="ai-helper-open-button"
             onClick={() => setAiHelperOpen(true)}
             ref={aiHelperButton}
@@ -419,6 +430,13 @@ export function SeriesBoard() {
 
       {active && <ChampionPicker active={active} onClose={closePicker} onPlace={placeChampion} series={series} />}
       <ConfirmationDialog onClose={() => setConfirmation(null)} request={confirmation} />
+      <ScoutOpponentDialog
+        onClose={() => {
+          setScoutOpen(false)
+          requestAnimationFrame(() => scoutButton.current?.focus())
+        }}
+        open={scoutOpen}
+      />
       {aiHelperOpen && (
         <AiHelperDialog
           initialGameIndex={currentPlanGameIndex(series)}

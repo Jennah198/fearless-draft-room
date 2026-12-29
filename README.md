@@ -10,7 +10,7 @@ comfort champions can be gone, and a spreadsheet won't warn you in time.
 see a series two games in.
 
 **Status:** in development. The series board, pool health, draft plans,
-the one-page prep sheet and the AI helper work.
+the one-page prep sheet, the AI helper and opponent scouting work.
 
 ## Run it
 
@@ -21,6 +21,12 @@ npm test        # the rules
 npm run build   # type check and production build
 npm run champions   # refresh the champion list after a new patch
 ```
+
+Opponent scouting shows totals from 75 official LCS matches, provided by GRID for the
+Cloud9 x JetBrains hackathon. The match files are licensed, so they aren't in this
+repository. `npm run scout` counts them again if the
+[data repository](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter) is
+next to this one (Python 3.14).
 
 The AI helper runs only on the deployed site and needs a `GROQ_API_KEY` there. Without
 it, everything else still works. It sends champions and roles to Groq, never player names.

@@ -1,6 +1,15 @@
 import unittest
 
-from scripts.scout import ChampionCount, DraftAction, DraftGame, DraftSeries, Team, aggregate_tendencies, ranked_champions
+from scripts.scout import (
+    ChampionCount,
+    DraftAction,
+    DraftGame,
+    DraftSeries,
+    Team,
+    aggregate_tendencies,
+    last_valid_finished_state,
+    ranked_champions,
+)
 
 
 TEAM_US = Team("us", "Us")
@@ -42,6 +51,56 @@ def series(*games: DraftGame, valid: bool = True, match_date: str = "2026-01-24"
 
 
 class ScoutAggregationTests(unittest.TestCase):
+    def test_uses_the_last_valid_finished_recording_when_a_later_recording_is_broken(self):
+        usable = {"valid": True, "games": [{"finished": True}]}
+        broken = {"valid": False, "games": [{"finished": True}]}
+
+        selected = last_valid_finished_state([
+            {"type": "grid-started-feed"},
+            {"includesFullState": True, "seriesState": usable},
+            {"type": "grid-started-feed"},
+            {"includesFullState": True, "seriesState": broken},
+        ])
+
+        self.assertIs(selected, usable)
+
+    def test_does_not_fall_back_to_an_older_state_in_the_same_recording(self):
+        earlier = {"valid": True, "games": [{"finished": True}]}
+        latest = {"valid": False, "games": [{"finished": True}]}
+
+        selected = last_valid_finished_state([
+            {"type": "grid-started-feed"},
+            {"includesFullState": True, "seriesState": earlier},
+            {"includesFullState": True, "seriesState": latest},
+        ])
+
+        self.assertIsNone(selected)
+
+    def test_last_full_state_without_games_invalidates_earlier_state_in_recording(self):
+        earlier = {"valid": True, "games": [{"finished": True}]}
+        latest = {"valid": True, "games": []}
+
+        selected = last_valid_finished_state([
+            {"type": "grid-started-feed"},
+            {"includesFullState": True, "seriesState": earlier},
+            {"includesFullState": True, "seriesState": latest},
+        ])
+
+        self.assertIsNone(selected)
+
+    def test_skips_recordings_without_a_valid_finished_game(self):
+        unfinished = {"valid": True, "games": [{"finished": False}]}
+        usable = {"valid": True, "games": [{"finished": True}]}
+
+        selected = last_valid_finished_state([
+            {"type": "grid-started-feed"},
+            {"includesFullState": True, "seriesState": unfinished},
+            {"type": "grid-started-feed"},
+            {"includesFullState": True, "seriesState": usable},
+        ])
+
+        self.assertIs(selected, usable)
+
     def test_sides_do_not_determine_first_pick_and_drafters_get_their_actions(self):
         series_one = series(
             game(first_pick="them", picks=("Ahri",), us_side="blue", them_side="red", variation="a1"),

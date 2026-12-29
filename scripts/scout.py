@@ -99,26 +99,49 @@ def _series_season(event: str, match_date: str) -> str:
     return years[-1] if years else match_date[:4]
 
 
+def last_valid_finished_state(events: Iterable[dict]) -> dict | None:
+    recording_states: list[dict | None] = []
+    last_state: dict | None = None
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        if event.get("type") == "grid-started-feed":
+            recording_states.append(last_state)
+            last_state = None
+        state = event.get("seriesState")
+        if event.get("includesFullState") is True and isinstance(state, dict):
+            last_state = state
+    recording_states.append(last_state)
+    return next(
+        (
+            state
+            for state in reversed(recording_states)
+            if state is not None
+            and state.get("valid") is True
+            and isinstance(state.get("games"), list)
+            and any(
+                isinstance(game, dict) and game.get("finished") is True
+                for game in state["games"]
+            )
+        ),
+        None,
+    )
+
+
 def read_series_feed(job: tuple[str, str, str, str]) -> DraftSeries | None:
     filename, scheduled_start, event_name, series_id = job
     path = Path(filename)
-    last_state: dict | None = None
     try:
-        with zstd.open(path, "rt", encoding="utf-8") as feed:
-            for line_number, line in enumerate(feed, start=1):
-                try:
-                    envelope = json.loads(line)
-                except json.JSONDecodeError as error:
-                    raise ValueError(f"Invalid JSON in series {series_id}, line {line_number}") from error
-                for event in envelope.get("events", []):
-                    state = event.get("seriesState")
-                    if (
-                        event.get("includesFullState") is True
-                        and isinstance(state, dict)
-                        and isinstance(state.get("games"), list)
-                        and state["games"]
-                    ):
-                        last_state = state
+        def feed_events() -> Iterable[dict]:
+            with zstd.open(path, "rt", encoding="utf-8") as feed:
+                for line_number, line in enumerate(feed, start=1):
+                    try:
+                        envelope = json.loads(line)
+                    except json.JSONDecodeError as error:
+                        raise ValueError(f"Invalid JSON in series {series_id}, line {line_number}") from error
+                    yield from envelope.get("events", [])
+
+        last_state = last_valid_finished_state(feed_events())
     except FileNotFoundError as error:
         raise FileNotFoundError(f"Missing GRID feed for series {series_id}: {path}") from error
 

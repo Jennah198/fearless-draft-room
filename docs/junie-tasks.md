@@ -683,3 +683,38 @@ the page as if you were on stage with 30 seconds left.
 >   sideways. The main screen must keep its layout at 1366 x 768, 1366 x 650 and 1110 x 700.
 >
 > Run the Python tests, `npm test` and the build when you finish.
+
+## 18. Polish before the video
+
+> Read AGENTS.md. Small repairs only, no new features. Don't add a dependency. Skip the
+> plan.
+>
+> **Scouting**
+> - When a plan for the ban exists but all its answers are gone, say "Your plan has no
+>   answers left." Keep "No plan yet for this ban." for when there is no plan. Test both.
+> - Say which numbers "What this means for us" uses: "Before game 3, using their games 3 to
+>   5."
+> - The focus outline of the opponent select is cut off on the left. Show all of it.
+>
+> **AI helper**
+> - The AI says "3 games remaining" and our line says "2 games after this one". Both count
+>   correctly, but it looks like a mistake. In the system message, add: "Always count games
+>   as 'games after this one', using gamesLeftAfterThis." Change our line only if needed.
+> - When the AI gives an error and there is already a real answer for the same facts in
+>   memory, keep showing that one instead of the saved example. Test it.
+>
+> **Phones** (390 x 844)
+> - The page is 429px wide, because the top bar doesn't wrap. The series length and mode
+>   selects are crushed, and "Prep sheet" is cut off. Let the bar wrap: the selects in one
+>   row, the buttons below in two columns. The page must never scroll sideways, except inside
+>   the pool health table.
+> - Buttons, selects and draft turns are at least 40px high on phones.
+> - The prep sheet preview must keep its real width of 7.6in and scroll inside its box. Now
+>   it gets narrow, so the wrong number of plans is printed.
+>
+> **The page itself**, in `index.html`: a clear title and description, `theme-color`, and
+> an own simple SVG icon in `public/` (not a Riot, League or Cloud9 logo). Add `og:title`
+> and `og:description` for shared links.
+>
+> The desktop layout must stay exactly the same at 1366 x 768, 1366 x 650, 1110 x 700 and
+> 1920 x 1080. Run the tests and the build when you finish.

@@ -220,3 +220,17 @@ For each task: what was asked, what Junie did, and what the review found.
   used the second, broken one and skipped the match. Task 17 fixes it.
 - **A nice surprise:** all 212 real drafts follow the same 20-step order as this app, and no
   champion was picked twice in a series.
+
+### 17. Scout an opponent: the screen
+
+- **Asked for:** a dialog that shows a team's bans and picks, how they change late in a
+  series, and what that means for our own players (task 17 in `docs/junie-tasks.md`).
+- **Junie built:** the dialog, the fix for the match with two recordings, and 9 new tests.
+  The numbers load only when the dialog opens.
+- **Review found:** all totals now match a second, separate count of the 212 games. The
+  advice joins real data with the coach's own: Team Liquid banned Orianna in 4 of 7 open
+  games late in a series, she is Lulit's last comfort champion, and a plan is ready.
+- **One mistake:** when a plan exists but all its answers are gone, the dialog said "No plan
+  yet". That and the phone layout are in task 18.
+
+![Scouting Team Liquid before game 3 of the example series](docs/screenshots/09-scout-opponent.png)

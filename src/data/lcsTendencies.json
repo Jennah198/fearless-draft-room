@@ -2,8 +2,8 @@
   "season": "2026",
   "firstMatchDate": "2026-01-24",
   "lastMatchDate": "2026-10-12",
-  "series": 74,
-  "games": 210,
+  "series": 75,
+  "games": 212,
   "source": "Match data provided by GRID",
   "teams": [
     {
@@ -4346,132 +4346,132 @@
       "name": "Shopify Rebellion",
       "stages": {
         "all": {
-          "games": 28,
-          "series": 12,
+          "games": 30,
+          "series": 13,
           "bansByTeam": [
+            {
+              "id": "Karma",
+              "count": 10,
+              "open": 29
+            },
             {
               "id": "Rumble",
               "count": 9,
-              "open": 22
+              "open": 23
             },
             {
-              "id": "Karma",
+              "id": "Varus",
               "count": 9,
               "open": 27
             },
             {
               "id": "Orianna",
-              "count": 7,
-              "open": 22
+              "count": 8,
+              "open": 24
             },
             {
               "id": "JarvanIV",
               "count": 7,
-              "open": 24
+              "open": 25
             },
             {
               "id": "Ryze",
               "count": 7,
-              "open": 24
+              "open": 25
             },
             {
               "id": "Nautilus",
               "count": 7,
-              "open": 25
-            },
-            {
-              "id": "Varus",
-              "count": 7,
-              "open": 25
+              "open": 27
             },
             {
               "id": "Cassiopeia",
               "count": 7,
-              "open": 26
+              "open": 28
             }
           ],
           "bansAgainstTeam": [
             {
               "id": "Orianna",
               "count": 10,
-              "open": 22
+              "open": 24
             },
             {
               "id": "JarvanIV",
               "count": 9,
-              "open": 24
+              "open": 25
             },
             {
               "id": "Varus",
               "count": 9,
-              "open": 25
-            },
-            {
-              "id": "Karma",
-              "count": 8,
               "open": 27
             },
             {
               "id": "Pantheon",
-              "count": 7,
-              "open": 23
+              "count": 8,
+              "open": 25
+            },
+            {
+              "id": "Nautilus",
+              "count": 8,
+              "open": 27
+            },
+            {
+              "id": "Karma",
+              "count": 8,
+              "open": 29
             },
             {
               "id": "Nocturne",
               "count": 6,
-              "open": 22
-            },
-            {
-              "id": "Nautilus",
-              "count": 6,
-              "open": 25
+              "open": 24
             },
             {
               "id": "Rumble",
               "count": 5,
-              "open": 22
+              "open": 23
             }
           ],
           "picksByTeam": [
             {
               "id": "Neeko",
               "count": 7,
-              "open": 24
+              "open": 26
             },
             {
               "id": "Ezreal",
               "count": 6,
-              "open": 21
+              "open": 23
+            },
+            {
+              "id": "Rumble",
+              "count": 6,
+              "open": 23
             },
             {
               "id": "Corki",
               "count": 6,
-              "open": 24
+              "open": 25
             },
             {
               "id": "Nami",
               "count": 6,
-              "open": 24
+              "open": 25
             },
             {
               "id": "Ryze",
               "count": 6,
-              "open": 24
+              "open": 25
             },
             {
-              "id": "Rumble",
+              "id": "Vi",
               "count": 5,
               "open": 22
             },
             {
               "id": "Annie",
               "count": 4,
-              "open": 21
-            },
-            {
-              "id": "KSante",
-              "count": 4,
-              "open": 21
+              "open": 23
             }
           ],
           "firstPick": {
@@ -4496,132 +4496,132 @@
           }
         },
         "game1": {
-          "games": 12,
-          "series": 12,
+          "games": 13,
+          "series": 13,
           "bansByTeam": [
             {
               "id": "Karma",
-              "count": 5,
-              "open": 12
+              "count": 6,
+              "open": 13
             },
             {
               "id": "Ryze",
               "count": 5,
-              "open": 12
+              "open": 13
             },
             {
               "id": "JarvanIV",
               "count": 4,
-              "open": 12
+              "open": 13
             },
             {
               "id": "Nautilus",
               "count": 4,
-              "open": 12
+              "open": 13
+            },
+            {
+              "id": "Orianna",
+              "count": 4,
+              "open": 13
             },
             {
               "id": "Rumble",
               "count": 4,
-              "open": 12
+              "open": 13
+            },
+            {
+              "id": "Varus",
+              "count": 4,
+              "open": 13
             },
             {
               "id": "Nocturne",
               "count": 3,
-              "open": 12
-            },
-            {
-              "id": "Orianna",
-              "count": 3,
-              "open": 12
-            },
-            {
-              "id": "Varus",
-              "count": 3,
-              "open": 12
+              "open": 13
             }
           ],
           "bansAgainstTeam": [
             {
               "id": "Orianna",
               "count": 5,
-              "open": 12
+              "open": 13
             },
             {
               "id": "JarvanIV",
               "count": 4,
-              "open": 12
+              "open": 13
             },
             {
               "id": "Karma",
               "count": 4,
-              "open": 12
+              "open": 13
+            },
+            {
+              "id": "Nautilus",
+              "count": 4,
+              "open": 13
             },
             {
               "id": "Rumble",
               "count": 4,
-              "open": 12
+              "open": 13
             },
             {
               "id": "Varus",
               "count": 4,
-              "open": 12
+              "open": 13
             },
             {
-              "id": "Nautilus",
+              "id": "Aurora",
               "count": 3,
-              "open": 12
+              "open": 13
             },
             {
-              "id": "Pantheon",
+              "id": "Azir",
               "count": 3,
-              "open": 12
-            },
-            {
-              "id": "Annie",
-              "count": 2,
-              "open": 12
+              "open": 13
             }
           ],
           "picksByTeam": [
             {
               "id": "Annie",
               "count": 4,
-              "open": 12
+              "open": 13
+            },
+            {
+              "id": "Rumble",
+              "count": 4,
+              "open": 13
+            },
+            {
+              "id": "Vi",
+              "count": 4,
+              "open": 13
             },
             {
               "id": "Corki",
               "count": 3,
-              "open": 12
+              "open": 13
             },
             {
               "id": "Ezreal",
               "count": 3,
-              "open": 12
+              "open": 13
+            },
+            {
+              "id": "Lucian",
+              "count": 3,
+              "open": 13
+            },
+            {
+              "id": "Milio",
+              "count": 3,
+              "open": 13
             },
             {
               "id": "Nami",
               "count": 3,
-              "open": 12
-            },
-            {
-              "id": "Pantheon",
-              "count": 3,
-              "open": 12
-            },
-            {
-              "id": "Rumble",
-              "count": 3,
-              "open": 12
-            },
-            {
-              "id": "Vi",
-              "count": 3,
-              "open": 12
-            },
-            {
-              "id": "Ambessa",
-              "count": 2,
-              "open": 12
+              "open": 13
             }
           ],
           "firstPick": {
@@ -4636,8 +4636,8 @@
           }
         },
         "game2": {
-          "games": 12,
-          "series": 12,
+          "games": 13,
+          "series": 13,
           "bansByTeam": [
             {
               "id": "Rumble",
@@ -4645,29 +4645,14 @@
               "open": 8
             },
             {
-              "id": "XinZhao",
+              "id": "Varus",
               "count": 4,
               "open": 10
             },
             {
-              "id": "Bard",
-              "count": 3,
-              "open": 9
-            },
-            {
-              "id": "MonkeyKing",
-              "count": 3,
-              "open": 9
-            },
-            {
-              "id": "Orianna",
-              "count": 3,
-              "open": 9
-            },
-            {
-              "id": "Varus",
-              "count": 3,
-              "open": 9
+              "id": "XinZhao",
+              "count": 4,
+              "open": 11
             },
             {
               "id": "Ambessa",
@@ -4678,13 +4663,28 @@
               "id": "Anivia",
               "count": 3,
               "open": 10
+            },
+            {
+              "id": "Bard",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "MonkeyKing",
+              "count": 3,
+              "open": 10
+            },
+            {
+              "id": "Orianna",
+              "count": 3,
+              "open": 10
             }
           ],
           "bansAgainstTeam": [
             {
               "id": "Orianna",
               "count": 5,
-              "open": 9
+              "open": 10
             },
             {
               "id": "JarvanIV",
@@ -4694,44 +4694,44 @@
             {
               "id": "Varus",
               "count": 4,
-              "open": 9
-            },
-            {
-              "id": "Nocturne",
-              "count": 4,
               "open": 10
             },
             {
-              "id": "Karma",
+              "id": "Nautilus",
               "count": 4,
               "open": 11
             },
             {
-              "id": "Nautilus",
-              "count": 3,
-              "open": 10
+              "id": "Nocturne",
+              "count": 4,
+              "open": 11
             },
             {
-              "id": "Sylas",
-              "count": 3,
+              "id": "Karma",
+              "count": 4,
               "open": 12
             },
             {
               "id": "Pantheon",
-              "count": 2,
-              "open": 8
+              "count": 3,
+              "open": 9
+            },
+            {
+              "id": "Sylas",
+              "count": 3,
+              "open": 13
             }
           ],
           "picksByTeam": [
             {
               "id": "Neeko",
               "count": 5,
-              "open": 10
+              "open": 11
             },
             {
               "id": "KSante",
               "count": 4,
-              "open": 8
+              "open": 9
             },
             {
               "id": "Ryze",
@@ -4739,12 +4739,12 @@
               "open": 10
             },
             {
-              "id": "Ezreal",
+              "id": "Corki",
               "count": 3,
-              "open": 8
+              "open": 9
             },
             {
-              "id": "Corki",
+              "id": "Ezreal",
               "count": 3,
               "open": 9
             },
@@ -4756,7 +4756,7 @@
             {
               "id": "Caitlyn",
               "count": 3,
-              "open": 11
+              "open": 12
             },
             {
               "id": "Rumble",
@@ -4834,348 +4834,353 @@
       "name": "Team Liquid Alienware",
       "stages": {
         "all": {
-          "games": 55,
-          "series": 19,
+          "games": 57,
+          "series": 20,
           "bansByTeam": [
             {
               "id": "Varus",
               "count": 21,
-              "open": 44
+              "open": 46
             },
             {
               "id": "Orianna",
               "count": 16,
-              "open": 39
+              "open": 41
             },
             {
               "id": "Cassiopeia",
               "count": 16,
-              "open": 50
+              "open": 52
+            },
+            {
+              "id": "Nautilus",
+              "count": 12,
+              "open": 43
             },
             {
               "id": "JarvanIV",
               "count": 11,
-              "open": 41
+              "open": 42
             },
             {
               "id": "Bard",
               "count": 11,
-              "open": 48
+              "open": 50
             },
             {
               "id": "Jayce",
               "count": 11,
-              "open": 48
+              "open": 50
             },
             {
-              "id": "Nautilus",
-              "count": 10,
-              "open": 41
-            },
-            {
-              "id": "Nocturne",
+              "id": "Ambessa",
               "count": 8,
-              "open": 44
+              "open": 46
             }
           ],
           "bansAgainstTeam": [
             {
               "id": "Nocturne",
               "count": 17,
-              "open": 44
+              "open": 46
             },
             {
               "id": "Karma",
-              "count": 16,
-              "open": 45
+              "count": 17,
+              "open": 47
             },
             {
               "id": "LeeSin",
               "count": 14,
-              "open": 47
+              "open": 49
             },
             {
               "id": "Orianna",
-              "count": 12,
-              "open": 39
+              "count": 13,
+              "open": 41
             },
             {
               "id": "Varus",
-              "count": 10,
-              "open": 44
+              "count": 12,
+              "open": 46
+            },
+            {
+              "id": "Jayce",
+              "count": 11,
+              "open": 50
             },
             {
               "id": "Ryze",
               "count": 9,
-              "open": 35
+              "open": 36
             },
             {
               "id": "JarvanIV",
               "count": 9,
-              "open": 41
-            },
-            {
-              "id": "Seraphine",
-              "count": 9,
-              "open": 44
+              "open": 42
             }
           ],
           "picksByTeam": [
             {
-              "id": "Rakan",
+              "id": "Ryze",
               "count": 10,
-              "open": 41
+              "open": 36
             },
             {
-              "id": "Ryze",
+              "id": "Rakan",
+              "count": 10,
+              "open": 43
+            },
+            {
+              "id": "JarvanIV",
               "count": 9,
-              "open": 35
+              "open": 42
+            },
+            {
+              "id": "Renekton",
+              "count": 9,
+              "open": 48
             },
             {
               "id": "Rumble",
               "count": 8,
-              "open": 32
+              "open": 33
             },
             {
-              "id": "JarvanIV",
+              "id": "Orianna",
               "count": 8,
               "open": 41
             },
             {
               "id": "Pantheon",
               "count": 8,
-              "open": 42
+              "open": 44
             },
             {
               "id": "Xayah",
               "count": 8,
-              "open": 45
-            },
-            {
-              "id": "Renekton",
-              "count": 8,
-              "open": 46
-            },
-            {
-              "id": "Orianna",
-              "count": 7,
-              "open": 39
+              "open": 47
             }
           ],
           "firstPick": {
-            "games": 32,
+            "games": 34,
             "champions": [
               {
                 "id": "Rumble",
                 "count": 5,
-                "open": 18
+                "open": 19
               },
               {
                 "id": "Orianna",
-                "count": 3,
-                "open": 22
+                "count": 4,
+                "open": 24
               },
               {
                 "id": "Varus",
                 "count": 3,
-                "open": 24
+                "open": 26
               },
               {
                 "id": "Seraphine",
                 "count": 3,
-                "open": 27
+                "open": 29
+              },
+              {
+                "id": "Ryze",
+                "count": 2,
+                "open": 22
               },
               {
                 "id": "Pantheon",
                 "count": 2,
-                "open": 23
+                "open": 25
               },
               {
                 "id": "JarvanIV",
                 "count": 2,
-                "open": 25
+                "open": 26
               },
               {
                 "id": "Annie",
                 "count": 2,
-                "open": 28
+                "open": 30
               }
             ]
           }
         },
         "game1": {
-          "games": 19,
-          "series": 19,
+          "games": 20,
+          "series": 20,
           "bansByTeam": [
             {
               "id": "Varus",
               "count": 9,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Orianna",
               "count": 8,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Nautilus",
-              "count": 6,
-              "open": 19
+              "count": 7,
+              "open": 20
             },
             {
               "id": "Bard",
               "count": 5,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Cassiopeia",
               "count": 5,
-              "open": 19
+              "open": 20
             },
             {
               "id": "JarvanIV",
               "count": 5,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Annie",
               "count": 4,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Jayce",
               "count": 4,
-              "open": 19
+              "open": 20
             }
           ],
           "bansAgainstTeam": [
             {
               "id": "Karma",
-              "count": 7,
-              "open": 19
+              "count": 8,
+              "open": 20
             },
             {
               "id": "Nocturne",
               "count": 7,
-              "open": 19
+              "open": 20
+            },
+            {
+              "id": "Orianna",
+              "count": 6,
+              "open": 20
             },
             {
               "id": "LeeSin",
               "count": 5,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Nautilus",
               "count": 5,
-              "open": 19
-            },
-            {
-              "id": "Orianna",
-              "count": 5,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Ryze",
               "count": 5,
-              "open": 19
+              "open": 20
+            },
+            {
+              "id": "Varus",
+              "count": 5,
+              "open": 20
             },
             {
               "id": "JarvanIV",
               "count": 4,
-              "open": 19
-            },
-            {
-              "id": "Rumble",
-              "count": 4,
-              "open": 19
+              "open": 20
             }
           ],
           "picksByTeam": [
             {
               "id": "Ashe",
               "count": 5,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Orianna",
               "count": 5,
-              "open": 19
+              "open": 20
+            },
+            {
+              "id": "Ryze",
+              "count": 5,
+              "open": 20
             },
             {
               "id": "Seraphine",
               "count": 5,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Sion",
               "count": 5,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Neeko",
               "count": 4,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Pantheon",
               "count": 4,
-              "open": 19
+              "open": 20
             },
             {
               "id": "Rakan",
               "count": 4,
-              "open": 19
-            },
-            {
-              "id": "Ryze",
-              "count": 4,
-              "open": 19
+              "open": 20
             }
           ],
           "firstPick": {
-            "games": 11,
+            "games": 12,
             "champions": [
               {
                 "id": "Orianna",
                 "count": 3,
-                "open": 11
+                "open": 12
               },
               {
                 "id": "Seraphine",
                 "count": 3,
-                "open": 11
+                "open": 12
               },
               {
                 "id": "Rumble",
                 "count": 2,
-                "open": 11
+                "open": 12
               }
             ]
           }
         },
         "game2": {
-          "games": 18,
-          "series": 18,
+          "games": 19,
+          "series": 19,
           "bansByTeam": [
             {
               "id": "Varus",
               "count": 7,
-              "open": 14
+              "open": 15
             },
             {
               "id": "Cassiopeia",
               "count": 7,
-              "open": 17
+              "open": 18
             },
             {
               "id": "Orianna",
               "count": 4,
-              "open": 13
+              "open": 14
             },
             {
               "id": "Karma",
               "count": 4,
-              "open": 16
+              "open": 17
             },
             {
               "id": "Rumble",
@@ -5183,17 +5188,17 @@
               "open": 10
             },
             {
+              "id": "Ezreal",
+              "count": 3,
+              "open": 12
+            },
+            {
+              "id": "Pantheon",
+              "count": 3,
+              "open": 12
+            },
+            {
               "id": "Ambessa",
-              "count": 3,
-              "open": 14
-            },
-            {
-              "id": "JarvanIV",
-              "count": 3,
-              "open": 14
-            },
-            {
-              "id": "Nocturne",
               "count": 3,
               "open": 14
             }
@@ -5202,27 +5207,27 @@
             {
               "id": "Orianna",
               "count": 6,
-              "open": 13
+              "open": 14
             },
             {
               "id": "Akali",
               "count": 6,
-              "open": 16
+              "open": 17
+            },
+            {
+              "id": "Jayce",
+              "count": 6,
+              "open": 17
             },
             {
               "id": "Nocturne",
               "count": 5,
-              "open": 14
-            },
-            {
-              "id": "Jayce",
-              "count": 5,
-              "open": 16
+              "open": 15
             },
             {
               "id": "Karma",
               "count": 5,
-              "open": 16
+              "open": 17
             },
             {
               "id": "JarvanIV",
@@ -5232,12 +5237,12 @@
             {
               "id": "LeeSin",
               "count": 4,
-              "open": 16
+              "open": 17
             },
             {
               "id": "Bard",
               "count": 4,
-              "open": 17
+              "open": 18
             }
           ],
           "picksByTeam": [
@@ -5252,14 +5257,14 @@
               "open": 12
             },
             {
-              "id": "Caitlyn",
+              "id": "Vi",
               "count": 4,
               "open": 18
             },
             {
-              "id": "Vi",
+              "id": "Caitlyn",
               "count": 4,
-              "open": 18
+              "open": 19
             },
             {
               "id": "Corki",
@@ -5274,16 +5279,16 @@
             {
               "id": "XinZhao",
               "count": 3,
-              "open": 14
+              "open": 15
             },
             {
-              "id": "Yone",
+              "id": "Renekton",
               "count": 3,
-              "open": 15
+              "open": 16
             }
           ],
           "firstPick": {
-            "games": 10,
+            "games": 11,
             "champions": [
               {
                 "id": "Rumble",
