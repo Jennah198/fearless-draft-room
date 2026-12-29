@@ -179,3 +179,16 @@ For each task: what was asked, what Junie did, and what the review found.
   and it said to pick a player's last comfort champion without mentioning that it was the
   last one. The legal check was good, but the instructions to the AI were not. They are
   rewritten in task 14.
+
+### 14. AI helper: better advice, and the screen
+
+- **Asked for:** reasons that use the numbers of this series, and a dialog that shows them
+  (task 14 in `docs/junie-tasks.md`).
+- **Junie built:** both, with 9 new tests. Under each suggestion, the app's own rules count
+  what the player has left, so a coach can check the AI at a glance.
+- **Review in a real browser found:** errors, illegal answers and a game changed while
+  waiting were all handled. But the keyboard lost its place after asking.
+- **Review with the real AI found:** the empty praise was gone, but the advice could
+  contradict itself: "Save for later: Syndra", with the reason "save Orianna and play
+  Syndra now". No fake AI in a test would have shown this. In task 15, each suggestion says
+  who to play and who to save in separate fields, so the two can't be mixed up.

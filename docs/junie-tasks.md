@@ -538,3 +538,58 @@ the page as if you were on stage with 30 seconds left.
 > the dialog should show the `unavailable` text.
 >
 > Run the tests and the build when you finish. Never ask for the key.
+
+## 15. AI helper: advice that can't contradict itself
+
+> Read AGENTS.md. Change only `api/suggest.ts`, `src/features/ai-helper` and, for the
+> dialog, `src/index.css`. Don't add a dependency. Skip the plan.
+>
+> With the real AI, a card could say "Save for later: Syndra" with the reason "save Orianna
+> and play Syndra now". Change the shape of the answer so this can't happen.
+>
+> **1. The new answer**, in the endpoint, its schema, the browser and the tests:
+> `{ suggestions: [{ role, play, save, reason }] }`. `play` is a champion id. `save` is a
+> champion id or `null` (`"type": ["string", "null"]`). `advice` and `champion` are gone.
+> - In code, in both places: `play` must be free for that role, and each role appears once.
+>   `save` must be one of that role's free comfort champions and not the same as `play`.
+>   If `save` breaks a rule, or it's the last game, or the mode is off, set it to `null` and
+>   keep the suggestion.
+> - If the reason names a champion id from the facts, set the reason to an empty string and
+>   keep the suggestion. The screen then shows only the "Checked" line.
+> - In the system message, keep the part about the modes. Replace everything after it with:
+>
+>   ```
+>   Give one to three suggestions, each for a different role, most important first. Start
+>   with the role that has the fewest comfort champions left for the games that remain.
+>   - "play": the champion to play in this game, from that role's comfort or playable list.
+>   - "save": a comfort champion of that role to keep for a later game, or null.
+>   If a role has fewer comfort champions than games left including this one, play a playable
+>   champion and save a comfort one. If a role has enough comfort champions, play a comfort
+>   one and set "save" to null.
+>   In the last game, or when the mode is off, play a comfort champion if there is one, and
+>   "save" is always null.
+>   "reason" is one short sentence in simple English. It must use the numbers given: how
+>   many comfort or playable champions the role has left, and how many games remain.
+>   Never name a champion in the reason, because the screen already shows them.
+>   Never describe a champion's strength, style, abilities, win rate or patch.
+>   Good reason: "Mid has only 1 comfort champion left and 2 more games after this one."
+>   ```
+>
+> **2. The card:** "Play Syndra now" with the portrait, then "Save Orianna for later" with a
+> smaller portrait when there is one, then the reason and the "Checked" line. Always use
+> champion names from our own data, never ids.
+>
+> **3. The keyboard:** after pressing "Get suggestions", focus is lost, because the button
+> is disabled while waiting. Use `aria-disabled` and ignore the press instead, so focus stays
+> on the button.
+>
+> **4. A saved answer for the example.** Add `savedExample.ts` with
+> `export const savedExample: SavedExample | null = null`. It holds the facts, the
+> suggestions and the date they were made. A real answer will be added later, so don't
+> invent one. When the AI gives an error and the current facts are exactly the saved ones,
+> show the error first, and then the saved suggestions under the title "Saved answer from
+> <date>, not a new one". They go through the same checks as a new answer. Test it with a
+> made-up saved answer in the test file only.
+>
+> Use a fake `fetch`, and never call the real Groq. Run the tests and the build when you
+> finish. Never ask for the key.
