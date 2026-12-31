@@ -718,3 +718,79 @@ the page as if you were on stage with 30 seconds left.
 >
 > The desktop layout must stay exactly the same at 1366 x 768, 1366 x 650, 1110 x 700 and
 > 1920 x 1080. Run the tests and the build when you finish.
+
+## 19. Cloud9's own numbers, and who won
+
+> Read AGENTS.md. Count two more things from the match data: who won, and what Cloud9's
+> current lineup plays. No screen yet. Don't add a dependency. Skip the plan.
+>
+> The data rules from task 16 still count: never copy a data file or part of one into this
+> project, never print whole events, and save only totals.
+>
+> **1. Wins**, in `scripts/scout.py`. Each finished game has two `teams`, and exactly one has
+> `won: true`. If that isn't so, stop with an error that names the series.
+> - Each stage of each team gets `wins`: how many of its games the team won.
+> - Each champion in `picksByTeam` gets `wins`: how many of the games in which this team
+>   picked it were won. Leave the other lists as they are, because a ban doesn't win a game.
+>
+> **2. Cloud9's champions**, in a new file `src/data/cloud9Pools.json`.
+> - The team is called "Cloud9 Kia". Its current lineup is the five players of its last
+>   counted game. A player's champion is in `teams[].players[].character` of each game.
+> - The data has no roles, so put this map in the script: Thanatos top, Blaber jungle, Loki
+>   mid, Tactical bot, Vulcan support. Trim the names, because some end with a space. If a
+>   player of the current lineup isn't in the map, stop with an error.
+> - Per role: the games this player played for Cloud9, and each champion with `count` and
+>   `wins`, for champions picked at least twice. Sort by count, then by id.
+> - Give each champion a level. Picked in at least 4 games: `comfort`, 4 at most. The next
+>   ones: `playable`, 4 at most. Leave out the rest.
+> - Save the role only, never a player name. Add the first and last match date of this
+>   lineup's games and "Match data provided by GRID".
+>
+> **3. Types and tests.**
+> - Python tests with small made-up games: wins per stage, wins per pick, a game without
+>   exactly one winner, a player who left before the last game, and two champions with the
+>   same count.
+> - Update `lcsTendencies.ts`, and add a typed `cloud9Pools.ts`. Vitest checks: every
+>   champion id exists, `wins` is never above `count` or `games`, all five roles are there,
+>   and the wins of all teams together equal the number of games.
+>
+> Run `npm run scout`. It must still count 75 series and 212 games, and no existing number
+> may change. Then run the Python tests, `npm test` and the build.
+
+## 20. Cloud9 in the draft room
+
+> Read AGENTS.md. Show the numbers from task 19, so a Cloud9 coach sees their own team here.
+> Don't add a dependency. Skip the plan.
+>
+> **1. "Load Cloud9's champions"**, a button inside the pool editor and beside "Load an
+> example" when no pools are set.
+> - It fills the five pools from `cloud9Pools`, with the names "C9 Top", "C9 Jungle", "C9
+>   Mid", "C9 Bot" and "C9 Support". It changes only the pools, never the draft or the plans.
+> - If any pool has champions, ask first with our own confirmation dialog.
+> - Below the button: "From their LCS 2026 picks. Comfort: picked in 4 or more games. Match
+>   data provided by GRID." A coach can edit everything afterwards.
+> - Load the numbers with a dynamic `import()`.
+>
+> **2. Results in "Scout opponent".**
+> - Next to the sample size: "Won 15 of 24 games in this stage."
+> - In "They pick", add the result to each row: "won 7 of 11". Below 5 picks, write "too few
+>   games to judge" instead.
+> - Explain once: "Results show what happened, not why. A win has many causes."
+>
+> **3. When the chosen team is Cloud9 Kia**, "What this means for us" makes no sense. Show
+> "What opponents know about us" there instead, for the same stage as before:
+> - Cloud9's comfort champions, from `cloud9Pools`, that opponents ban in at least 20% of the
+>   open games, with a count of at least 3: "Opponents banned Nocturne in 9 of 16 open games
+>   (56%). Nocturne is a comfort champion of our jungler." Highest share first, 4 at most.
+> - Then Cloud9's most common first pick in that stage, with its count and open games.
+> - If there is nothing, say "No clear habit in this stage."
+> - Change the list titles for this team: "We ban", "We pick", "Our first pick", "Banned
+>   against us". Call the last part "How we change".
+>
+> **Rules.**
+> - Pure functions with tests for the pools, the results and "What opponents know about us".
+> - No predicted win chance anywhere, and no logos. Nothing new goes to the AI helper.
+> - Keyboard, focus and Escape work as before. The main screen keeps its layout at 1366 x
+>   768, 1366 x 650 and 1110 x 700, and nothing scrolls sideways at 390 x 844.
+>
+> Run the Python tests, `npm test` and the build when you finish.
