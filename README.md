@@ -9,8 +9,8 @@ comfort champions can be gone, and a spreadsheet won't warn you in time.
 **Try it:** https://fearless-draft-room-theta.vercel.app. Press "Load an example" to
 see a series two games in.
 
-**Status:** in development. The series board, pool health, draft plans,
-the one-page prep sheet, the AI helper and opponent scouting work.
+**Status:** finished and online. It has the series board, pool health, draft plans,
+opponent scouting, an AI helper and a one-page prep sheet.
 
 ## Run it
 
