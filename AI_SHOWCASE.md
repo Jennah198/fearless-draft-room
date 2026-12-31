@@ -262,3 +262,20 @@ For each task: what was asked, what Junie did, and what the review found.
   script rightly leaves out.
 - **Fixed by hand in review:** two older AI helper tests, not Junie's, failed on a newer
   version of Node because they counted on exact timing. They now wait for the request.
+
+### 20. Cloud9 in the draft room
+
+- **Asked for:** Cloud9's real champions in the pools, results next to the picks, and what
+  opponents can know about Cloud9 (task 20 in `docs/junie-tasks.md`).
+- **Junie built:** all of it, with 4 new tests. It also noticed that the shared question
+  said "Keep my series" where only the pools were at stake, and let it say "Keep my pools".
+- **Review in a real browser found:** loading Cloud9 changes only the pools, Escape closes
+  one window at a time, and all 804 elements of the main screen are where they were at
+  three desktop sizes. But the new button could be scrolled out of view when the editor opened.
+  And "our most common first pick" was based on 2 games, which is not a habit.
+- **Fixed by hand in review:** the editor now opens at the top, and a first pick needs at
+  least 3 games to be mentioned. Both were gaps in the task, not in Junie's work.
+
+![Cloud9's champions on the example series: one comfort champion left for the top laner](docs/screenshots/10-cloud9-pools.png)
+
+![What opponents know about Cloud9 in games 3 to 5](docs/screenshots/11-cloud9-habits.png)

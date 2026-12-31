@@ -7,7 +7,8 @@ Coaches track this in spreadsheets today. By game four, half of a player's
 comfort champions can be gone, and a spreadsheet won't warn you in time.
 
 **Try it:** https://fearless-draft-room-theta.vercel.app. Press "Load an example" to
-see a series two games in.
+see a series two games in, or
+"Load Cloud9's champions" to plan with their real LCS picks.
 
 **Status:** finished and online. It has the series board, pool health, draft plans,
 opponent scouting, an AI helper and a one-page prep sheet.
