@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { championById, championImage } from '../../data/champions'
 import { ChampionSearch } from '../../components/ChampionSearch'
+import type { ConfirmationRequest } from '../../components/ConfirmationDialog'
+import { Cloud9LoadButton } from './Cloud9LoadButton'
 import { PLAYER_ROLES, type PlayerRole, type PoolLevel } from '../../rules'
 import { usePoolStore } from '../../store/poolStore'
 
@@ -23,7 +25,10 @@ function ChampionImage({ championId, name }: { championId: string; name: string 
   )
 }
 
-export function PoolEditor({ onClose }: { onClose: () => void }) {
+export function PoolEditor({ onClose, onRequestConfirmation }: {
+  onClose: () => void
+  onRequestConfirmation: (request: ConfirmationRequest) => void
+}) {
   const [role, setRole] = useState<PlayerRole>('top')
   const [level, setLevel] = useState<PoolLevel>('comfort')
   const pools = usePoolStore((state) => state.pools)
@@ -38,7 +43,7 @@ export function PoolEditor({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const dialog = dialogRef.current
     if (dialog && !dialog.open) dialog.showModal()
-    searchRef.current?.focus()
+    searchRef.current?.focus({ preventScroll: true })
   }, [])
 
   function addChampion(champion: { id: string }) {
@@ -110,6 +115,7 @@ export function PoolEditor({ onClose }: { onClose: () => void }) {
       </nav>
 
       <div className="pool-editor-content">
+        <Cloud9LoadButton onRequestConfirmation={onRequestConfirmation} />
         <label className="pool-editor-name" htmlFor="pool-player-name">
           <span>{roleLabels[role]} player name</span>
           <input

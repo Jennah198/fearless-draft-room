@@ -4,6 +4,7 @@ export interface ConfirmationRequest {
   title: string
   message: string
   confirmLabel: string
+  keepLabel?: string
   opener: HTMLElement
   focusFallback?: () => HTMLElement | null
   onConfirm: () => void
@@ -52,6 +53,17 @@ export function ConfirmationDialog({
       aria-describedby="confirmation-message"
       aria-labelledby="confirmation-title"
       className="confirmation-dialog"
+      onCancel={(event) => {
+        event.preventDefault()
+        closeDialog()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          event.stopPropagation()
+          closeDialog()
+        }
+      }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return
         const bounds = event.currentTarget.getBoundingClientRect()
@@ -71,7 +83,7 @@ export function ConfirmationDialog({
           <p id="confirmation-message">{request.message}</p>
           <div className="confirmation-actions">
             <button className="confirmation-keep" onClick={closeDialog} ref={keepButtonRef} type="button">
-              Keep my series
+              {request.keepLabel ?? 'Keep my series'}
             </button>
             <button
               className="confirmation-proceed"

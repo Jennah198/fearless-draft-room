@@ -1,4 +1,5 @@
 import { championById } from '../../data/champions'
+import type { Cloud9Pools } from '../../data/cloud9Pools'
 import {
   PLAYER_ROLES,
   checkPlan,
@@ -11,6 +12,7 @@ import {
 } from '../../rules'
 import type {
   ChampionTendency,
+  ChampionPickTendency,
   LcsStage,
   LcsStageTendencies,
   LcsTeamTendencies,
@@ -19,6 +21,7 @@ import type {
 export interface ScoutingRow extends ChampionTendency {
   name: string
   percentage: number
+  result?: string
 }
 
 export interface ScoutingList {
@@ -27,12 +30,20 @@ export interface ScoutingList {
   champions: readonly ScoutingRow[]
 }
 
-export function scoutingLists(stage: LcsStageTendencies): ScoutingList[] {
+export function pickResult(pick: ChampionPickTendency): string {
+  return pick.count < 5 ? 'too few games to judge' : `won ${pick.wins} of ${pick.count}`
+}
+
+export function stageResult(stage: LcsStageTendencies, stageName: LcsStage): string {
+  return `Won ${stage.wins} of ${stage.games} games${stageName === 'all' ? '' : ' in this stage'}.`
+}
+
+export function scoutingLists(stage: LcsStageTendencies, isCloud9 = false): ScoutingList[] {
   return [
-    { key: 'bansByTeam', title: 'They ban', champions: rows(stage.bansByTeam) },
-    { key: 'picksByTeam', title: 'They pick', champions: rows(stage.picksByTeam) },
-    { key: 'firstPick', title: 'Their first pick', champions: rows(stage.firstPick.champions) },
-    { key: 'bansAgainstTeam', title: 'Banned against them', champions: rows(stage.bansAgainstTeam) },
+    { key: 'bansByTeam', title: isCloud9 ? 'We ban' : 'They ban', champions: rows(stage.bansByTeam) },
+    { key: 'picksByTeam', title: isCloud9 ? 'We pick' : 'They pick', champions: rows(stage.picksByTeam).map((row, index) => ({ ...row, result: pickResult(stage.picksByTeam[index]!) })) },
+    { key: 'firstPick', title: isCloud9 ? 'Our first pick' : 'Their first pick', champions: rows(stage.firstPick.champions) },
+    { key: 'bansAgainstTeam', title: isCloud9 ? 'Banned against us' : 'Banned against them', champions: rows(stage.bansAgainstTeam) },
   ]
 }
 
@@ -123,6 +134,54 @@ export function whatThisMeansForUs(
   return risks.length
     ? { kind: 'risks', risks: risks.slice(0, 4).map(({ roleOrder: _roleOrder, ...risk }) => risk) }
     : { kind: 'none' }
+}
+
+const roleDescriptions: Record<PlayerRole, string> = {
+  top: 'top laner',
+  jungle: 'jungler',
+  mid: 'mid laner',
+  bot: 'bot laner',
+  support: 'support',
+}
+
+export interface Cloud9Ban {
+  champion: ChampionId
+  name: string
+  role: PlayerRole
+  roleDescription: string
+  count: number
+  open: number
+  percentage: number
+}
+
+export function whatOpponentsKnow(stage: LcsStageTendencies, pools: Cloud9Pools): {
+  bans: Cloud9Ban[]
+  firstPick: ScoutingRow | null
+} {
+  const bans = PLAYER_ROLES.flatMap((role) => pools.roles[role].champions
+    .filter((entry) => entry.level === 'comfort')
+    .flatMap((entry) => {
+      const ban = stage.bansAgainstTeam.find(({ id }) => id === entry.id)
+      if (!ban || ban.count < 3 || ban.open <= 0 || ban.count / ban.open < 0.2) return []
+      return [{
+        champion: entry.id,
+        name: championById(entry.id)?.name ?? entry.id,
+        role,
+        roleDescription: roleDescriptions[role],
+        count: ban.count,
+        open: ban.open,
+        percentage: percentage(ban),
+      }]
+    }))
+  bans.sort((left, right) =>
+    right.count / right.open - left.count / left.open ||
+    right.count - left.count || left.champion.localeCompare(right.champion) ||
+    PLAYER_ROLES.indexOf(left.role) - PLAYER_ROLES.indexOf(right.role),
+  )
+  const first = stage.firstPick.champions.filter(({ count }) => count >= 3).sort((left, right) =>
+    right.count - left.count || left.id.localeCompare(right.id),
+  )[0]
+  return { bans: bans.slice(0, 4), firstPick: first ? rows([first])[0]! : null }
 }
 
 export interface StageChangeRow {

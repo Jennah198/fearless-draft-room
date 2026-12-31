@@ -11,6 +11,7 @@ import { usePoolStore } from '../../store/poolStore'
 import { usePlanStore } from '../../store/planStore'
 import { useSeriesStore } from '../../store/seriesStore'
 import { PoolEditor } from './PoolEditor'
+import { Cloud9LoadButton } from './Cloud9LoadButton'
 import { loadExampleIfConfirmed } from './exampleWorkflow'
 import { mostUrgentPoolProblem, poolHealthHeadline, type PoolHealthCell } from './urgency'
 
@@ -220,6 +221,7 @@ export function PoolHealth({
             <button className="load-example-button" onClick={(event) => loadExample(event.currentTarget)} type="button">
               Load an example
             </button>
+            <Cloud9LoadButton focusFallback={() => editButtonRef.current} onRequestConfirmation={onRequestConfirmation} />
           </div>
         </div>
       )}
@@ -286,7 +288,7 @@ export function PoolHealth({
           </>
         )}
       </dialog>
-      {editing && <PoolEditor onClose={closeEditor} />}
+      {editing && <PoolEditor onClose={closeEditor} onRequestConfirmation={onRequestConfirmation} />}
     </section>
   )
 }
