@@ -258,7 +258,7 @@ For each task: what was asked, what Junie did, and what the review found.
   saved with the totals, never a name.
 - **Review by counting everything a second time, from a different file, found:** all 283
   pick rows and every number for Cloud9 were the same, and none of the older numbers had
-  changed. The other file also lists one game that was never finished, which the script
-  rightly leaves out.
+  changed. The other file also lists the broken second recording from task 17, which the
+  script rightly leaves out.
 - **Fixed by hand in review:** two older AI helper tests, not Junie's, failed on a newer
   version of Node because they counted on exact timing. They now wait for the request.
