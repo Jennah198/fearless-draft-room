@@ -248,3 +248,17 @@ For each task: what was asked, what Junie did, and what the review found.
 - **Fixed by hand in review:** one CSS line, so the 40px rule wins on phones.
   The saved backup answer was also replaced by a new real one, because the old one still
   said "3 games remaining".
+
+### 19. Cloud9's own numbers, and who won
+
+- **Asked for:** who won each game, and what Cloud9's current lineup plays, counted from the
+  same match data (task 19 in `docs/junie-tasks.md`).
+- **Junie built:** both, with 7 new Python tests and 2 new checks on the result. The match
+  data has no roles, so the script knows which player has which role. Only the roles are
+  saved with the totals, never a name.
+- **Review by counting everything a second time, from a different file, found:** all 283
+  pick rows and every number for Cloud9 were the same, and none of the older numbers had
+  changed. The other file also lists one game that was never finished, which the script
+  rightly leaves out.
+- **Fixed by hand in review:** two older AI helper tests, not Junie's, failed on a newer
+  version of Node because they counted on exact timing. They now wait for the request.
