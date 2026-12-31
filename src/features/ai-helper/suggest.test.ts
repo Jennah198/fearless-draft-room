@@ -331,9 +331,7 @@ describe('AI suggestion endpoint', () => {
     const fetchMock = vi.fn<typeof fetch>(() => new Promise<Response>(() => undefined))
     vi.stubGlobal('fetch', fetchMock)
     const responsePromise = POST(makeRequest(JSON.stringify(makeFacts())))
-    await Promise.resolve()
-    await Promise.resolve()
-    await Promise.resolve()
+    await vi.advanceTimersByTimeAsync(0)
 
     expect(fetchMock).toHaveBeenCalledOnce()
     await vi.advanceTimersByTimeAsync(20_000)
@@ -349,11 +347,7 @@ describe('AI suggestion endpoint', () => {
     const fetchMock = vi.fn<typeof fetch>(() => new Promise<Response>((resolve) => resolvers.push(resolve)))
     vi.stubGlobal('fetch', fetchMock)
     const pending = Array.from({ length: 5 }, () => POST(makeRequest(JSON.stringify(makeFacts()))))
-    for (let attempt = 0; attempt < 10 && fetchMock.mock.calls.length < 4; attempt += 1) {
-      await Promise.resolve()
-    }
-
-    expect(fetchMock).toHaveBeenCalledTimes(4)
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4))
     resolvers.forEach((resolve) => resolve(groqResponse([suggestion()])))
     const responses = await Promise.all(pending)
     const bodies = await Promise.all(responses.map(json))
