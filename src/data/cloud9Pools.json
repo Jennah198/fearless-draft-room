@@ -1,0 +1,254 @@
+{
+  "firstMatchDate": "2026-01-24",
+  "lastMatchDate": "2026-10-03",
+  "source": "Match data provided by GRID",
+  "roles": {
+    "top": {
+      "games": 78,
+      "champions": [
+        {
+          "id": "KSante",
+          "count": 11,
+          "wins": 7,
+          "level": "comfort"
+        },
+        {
+          "id": "Renekton",
+          "count": 11,
+          "wins": 6,
+          "level": "comfort"
+        },
+        {
+          "id": "Gnar",
+          "count": 10,
+          "wins": 9,
+          "level": "comfort"
+        },
+        {
+          "id": "Rumble",
+          "count": 8,
+          "wins": 3,
+          "level": "comfort"
+        },
+        {
+          "id": "Ambessa",
+          "count": 5,
+          "wins": 3,
+          "level": "playable"
+        },
+        {
+          "id": "Aurora",
+          "count": 5,
+          "wins": 4,
+          "level": "playable"
+        },
+        {
+          "id": "Sion",
+          "count": 5,
+          "wins": 3,
+          "level": "playable"
+        },
+        {
+          "id": "Camille",
+          "count": 2,
+          "wins": 2,
+          "level": "playable"
+        }
+      ]
+    },
+    "jungle": {
+      "games": 78,
+      "champions": [
+        {
+          "id": "JarvanIV",
+          "count": 10,
+          "wins": 7,
+          "level": "comfort"
+        },
+        {
+          "id": "Nocturne",
+          "count": 9,
+          "wins": 4,
+          "level": "comfort"
+        },
+        {
+          "id": "MonkeyKing",
+          "count": 8,
+          "wins": 5,
+          "level": "comfort"
+        },
+        {
+          "id": "Vi",
+          "count": 8,
+          "wins": 4,
+          "level": "comfort"
+        },
+        {
+          "id": "Sejuani",
+          "count": 7,
+          "wins": 5,
+          "level": "playable"
+        },
+        {
+          "id": "XinZhao",
+          "count": 6,
+          "wins": 3,
+          "level": "playable"
+        },
+        {
+          "id": "Ambessa",
+          "count": 4,
+          "wins": 3,
+          "level": "playable"
+        },
+        {
+          "id": "LeeSin",
+          "count": 4,
+          "wins": 2,
+          "level": "playable"
+        }
+      ]
+    },
+    "mid": {
+      "games": 32,
+      "champions": [
+        {
+          "id": "Orianna",
+          "count": 6,
+          "wins": 4,
+          "level": "comfort"
+        },
+        {
+          "id": "Ryze",
+          "count": 4,
+          "wins": 1,
+          "level": "comfort"
+        },
+        {
+          "id": "Sylas",
+          "count": 4,
+          "wins": 4,
+          "level": "comfort"
+        },
+        {
+          "id": "Syndra",
+          "count": 4,
+          "wins": 3,
+          "level": "comfort"
+        },
+        {
+          "id": "Akali",
+          "count": 3,
+          "wins": 2,
+          "level": "playable"
+        },
+        {
+          "id": "Yone",
+          "count": 3,
+          "wins": 1,
+          "level": "playable"
+        },
+        {
+          "id": "Aurora",
+          "count": 2,
+          "wins": 0,
+          "level": "playable"
+        }
+      ]
+    },
+    "bot": {
+      "games": 32,
+      "champions": [
+        {
+          "id": "Ezreal",
+          "count": 9,
+          "wins": 6,
+          "level": "comfort"
+        },
+        {
+          "id": "Kalista",
+          "count": 4,
+          "wins": 4,
+          "level": "comfort"
+        },
+        {
+          "id": "Caitlyn",
+          "count": 3,
+          "wins": 1,
+          "level": "playable"
+        },
+        {
+          "id": "Yunara",
+          "count": 3,
+          "wins": 1,
+          "level": "playable"
+        },
+        {
+          "id": "Ziggs",
+          "count": 3,
+          "wins": 2,
+          "level": "playable"
+        },
+        {
+          "id": "Cassiopeia",
+          "count": 2,
+          "wins": 1,
+          "level": "playable"
+        }
+      ]
+    },
+    "support": {
+      "games": 78,
+      "champions": [
+        {
+          "id": "Nautilus",
+          "count": 10,
+          "wins": 5,
+          "level": "comfort"
+        },
+        {
+          "id": "Bard",
+          "count": 9,
+          "wins": 4,
+          "level": "comfort"
+        },
+        {
+          "id": "Seraphine",
+          "count": 9,
+          "wins": 7,
+          "level": "comfort"
+        },
+        {
+          "id": "Nami",
+          "count": 8,
+          "wins": 6,
+          "level": "comfort"
+        },
+        {
+          "id": "Karma",
+          "count": 7,
+          "wins": 4,
+          "level": "playable"
+        },
+        {
+          "id": "Lulu",
+          "count": 7,
+          "wins": 2,
+          "level": "playable"
+        },
+        {
+          "id": "Rakan",
+          "count": 7,
+          "wins": 5,
+          "level": "playable"
+        },
+        {
+          "id": "Neeko",
+          "count": 5,
+          "wins": 4,
+          "level": "playable"
+        }
+      ]
+    }
+  }
+}

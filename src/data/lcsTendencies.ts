@@ -9,12 +9,17 @@ export interface ChampionTendency {
   open: number
 }
 
+export interface ChampionPickTendency extends ChampionTendency {
+  wins: number
+}
+
 export interface LcsStageTendencies {
   games: number
+  wins: number
   series: number
   bansByTeam: readonly ChampionTendency[]
   bansAgainstTeam: readonly ChampionTendency[]
-  picksByTeam: readonly ChampionTendency[]
+  picksByTeam: readonly ChampionPickTendency[]
   firstPick: {
     games: number
     champions: readonly ChampionTendency[]

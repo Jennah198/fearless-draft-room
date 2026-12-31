@@ -11,6 +11,7 @@
       "stages": {
         "all": {
           "games": 78,
+          "wins": 48,
           "series": 27,
           "bansByTeam": [
             {
@@ -100,42 +101,50 @@
             {
               "id": "Ezreal",
               "count": 13,
-              "open": 51
+              "open": 51,
+              "wins": 8
             },
             {
               "id": "Corki",
               "count": 12,
-              "open": 59
+              "open": 59,
+              "wins": 10
             },
             {
               "id": "KSante",
               "count": 11,
-              "open": 55
+              "open": 55,
+              "wins": 7
             },
             {
               "id": "Renekton",
               "count": 11,
-              "open": 60
+              "open": 60,
+              "wins": 6
             },
             {
               "id": "Yunara",
               "count": 11,
-              "open": 62
+              "open": 62,
+              "wins": 4
             },
             {
               "id": "Nautilus",
               "count": 10,
-              "open": 54
+              "open": 54,
+              "wins": 5
             },
             {
               "id": "Gnar",
               "count": 10,
-              "open": 57
+              "open": 57,
+              "wins": 9
             },
             {
               "id": "JarvanIV",
               "count": 10,
-              "open": 57
+              "open": 57,
+              "wins": 7
             }
           ],
           "firstPick": {
@@ -186,6 +195,7 @@
         },
         "game1": {
           "games": 27,
+          "wins": 19,
           "series": 27,
           "bansByTeam": [
             {
@@ -275,42 +285,50 @@
             {
               "id": "Ezreal",
               "count": 9,
-              "open": 27
+              "open": 27,
+              "wins": 6
             },
             {
               "id": "Corki",
               "count": 6,
-              "open": 27
+              "open": 27,
+              "wins": 5
             },
             {
               "id": "KSante",
               "count": 6,
-              "open": 27
+              "open": 27,
+              "wins": 4
             },
             {
               "id": "Gnar",
               "count": 5,
-              "open": 27
+              "open": 27,
+              "wins": 5
             },
             {
               "id": "JarvanIV",
               "count": 5,
-              "open": 27
+              "open": 27,
+              "wins": 5
             },
             {
               "id": "Nautilus",
               "count": 5,
-              "open": 27
+              "open": 27,
+              "wins": 3
             },
             {
               "id": "Orianna",
               "count": 5,
-              "open": 27
+              "open": 27,
+              "wins": 5
             },
             {
               "id": "Karma",
               "count": 4,
-              "open": 27
+              "open": 27,
+              "wins": 3
             }
           ],
           "firstPick": {
@@ -341,6 +359,7 @@
         },
         "game2": {
           "games": 27,
+          "wins": 14,
           "series": 27,
           "bansByTeam": [
             {
@@ -430,42 +449,50 @@
             {
               "id": "Renekton",
               "count": 6,
-              "open": 21
+              "open": 21,
+              "wins": 4
             },
             {
               "id": "Seraphine",
               "count": 6,
-              "open": 23
+              "open": 23,
+              "wins": 5
             },
             {
               "id": "KSante",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 3
             },
             {
               "id": "Annie",
               "count": 5,
-              "open": 23
+              "open": 23,
+              "wins": 3
             },
             {
               "id": "Ambessa",
               "count": 5,
-              "open": 24
+              "open": 24,
+              "wins": 4
             },
             {
               "id": "Yunara",
               "count": 5,
-              "open": 24
+              "open": 24,
+              "wins": 1
             },
             {
               "id": "JarvanIV",
               "count": 4,
-              "open": 19
+              "open": 19,
+              "wins": 1
             },
             {
               "id": "Nautilus",
               "count": 4,
-              "open": 19
+              "open": 19,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -481,6 +508,7 @@
         },
         "games3to5": {
           "games": 24,
+          "wins": 15,
           "series": 18,
           "bansByTeam": [
             {
@@ -570,42 +598,50 @@
             {
               "id": "Sejuani",
               "count": 5,
-              "open": 22
+              "open": 22,
+              "wins": 4
             },
             {
               "id": "Yunara",
               "count": 4,
-              "open": 11
+              "open": 11,
+              "wins": 2
             },
             {
               "id": "Gnar",
               "count": 4,
-              "open": 14
+              "open": 14,
+              "wins": 4
             },
             {
               "id": "Bard",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 2
             },
             {
               "id": "MonkeyKing",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 2
             },
             {
               "id": "Cassiopeia",
               "count": 4,
-              "open": 17
+              "open": 17,
+              "wins": 2
             },
             {
               "id": "Ezreal",
               "count": 3,
-              "open": 10
+              "open": 10,
+              "wins": 2
             },
             {
               "id": "Orianna",
               "count": 3,
-              "open": 12
+              "open": 12,
+              "wins": 3
             }
           ],
           "firstPick": {
@@ -626,6 +662,7 @@
       "stages": {
         "all": {
           "games": 9,
+          "wins": 3,
           "series": 3,
           "bansByTeam": [
             {
@@ -715,42 +752,50 @@
             {
               "id": "Jhin",
               "count": 3,
-              "open": 6
+              "open": 6,
+              "wins": 1
             },
             {
               "id": "Orianna",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 1
             },
             {
               "id": "LeeSin",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 1
             },
             {
               "id": "Rumble",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 1
             },
             {
               "id": "Ryze",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 1
             },
             {
               "id": "Lucian",
               "count": 2,
-              "open": 5
+              "open": 5,
+              "wins": 1
             },
             {
               "id": "Milio",
               "count": 2,
-              "open": 5
+              "open": 5,
+              "wins": 1
             },
             {
               "id": "Syndra",
               "count": 2,
-              "open": 5
+              "open": 5,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -760,6 +805,7 @@
         },
         "game1": {
           "games": 3,
+          "wins": 1,
           "series": 3,
           "bansByTeam": [
             {
@@ -803,6 +849,7 @@
         },
         "game2": {
           "games": 3,
+          "wins": 1,
           "series": 3,
           "bansByTeam": [
             {
@@ -846,6 +893,7 @@
         },
         "games3to5": {
           "games": 3,
+          "wins": 1,
           "series": 3,
           "bansByTeam": [
             {
@@ -880,12 +928,14 @@
             {
               "id": "Orianna",
               "count": 3,
-              "open": 3
+              "open": 3,
+              "wins": 1
             },
             {
               "id": "Camille",
               "count": 2,
-              "open": 3
+              "open": 3,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -900,6 +950,7 @@
       "stages": {
         "all": {
           "games": 27,
+          "wins": 6,
           "series": 12,
           "bansByTeam": [
             {
@@ -989,42 +1040,50 @@
             {
               "id": "XinZhao",
               "count": 7,
-              "open": 19
+              "open": 19,
+              "wins": 4
             },
             {
               "id": "Ashe",
               "count": 5,
-              "open": 22
+              "open": 22,
+              "wins": 0
             },
             {
               "id": "Taliyah",
               "count": 5,
-              "open": 25
+              "open": 25,
+              "wins": 2
             },
             {
               "id": "Rumble",
               "count": 4,
-              "open": 18
+              "open": 18,
+              "wins": 1
             },
             {
               "id": "JarvanIV",
               "count": 4,
-              "open": 19
+              "open": 19,
+              "wins": 2
             },
             {
               "id": "Lulu",
               "count": 4,
-              "open": 22
+              "open": 22,
+              "wins": 1
             },
             {
               "id": "Orianna",
               "count": 4,
-              "open": 22
+              "open": 22,
+              "wins": 2
             },
             {
               "id": "Alistar",
               "count": 4,
-              "open": 24
+              "open": 24,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -1040,6 +1099,7 @@
         },
         "game1": {
           "games": 12,
+          "wins": 3,
           "series": 12,
           "bansByTeam": [
             {
@@ -1129,42 +1189,50 @@
             {
               "id": "Ashe",
               "count": 4,
-              "open": 12
+              "open": 12,
+              "wins": 0
             },
             {
               "id": "JarvanIV",
               "count": 4,
-              "open": 12
+              "open": 12,
+              "wins": 2
             },
             {
               "id": "Rumble",
               "count": 4,
-              "open": 12
+              "open": 12,
+              "wins": 1
             },
             {
               "id": "Alistar",
               "count": 2,
-              "open": 12
+              "open": 12,
+              "wins": 0
             },
             {
               "id": "Azir",
               "count": 2,
-              "open": 12
+              "open": 12,
+              "wins": 1
             },
             {
               "id": "Corki",
               "count": 2,
-              "open": 12
+              "open": 12,
+              "wins": 1
             },
             {
               "id": "Lucian",
               "count": 2,
-              "open": 12
+              "open": 12,
+              "wins": 1
             },
             {
               "id": "Lulu",
               "count": 2,
-              "open": 12
+              "open": 12,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -1180,6 +1248,7 @@
         },
         "game2": {
           "games": 11,
+          "wins": 3,
           "series": 11,
           "bansByTeam": [
             {
@@ -1269,42 +1338,50 @@
             {
               "id": "XinZhao",
               "count": 5,
-              "open": 7
+              "open": 7,
+              "wins": 3
             },
             {
               "id": "Taliyah",
               "count": 3,
-              "open": 10
+              "open": 10,
+              "wins": 2
             },
             {
               "id": "Poppy",
               "count": 3,
-              "open": 11
+              "open": 11,
+              "wins": 1
             },
             {
               "id": "Ezreal",
               "count": 2,
-              "open": 8
+              "open": 8,
+              "wins": 0
             },
             {
               "id": "Lulu",
               "count": 2,
-              "open": 8
+              "open": 8,
+              "wins": 1
             },
             {
               "id": "Orianna",
               "count": 2,
-              "open": 8
+              "open": 8,
+              "wins": 1
             },
             {
               "id": "Yunara",
               "count": 2,
-              "open": 8
+              "open": 8,
+              "wins": 1
             },
             {
               "id": "Alistar",
               "count": 2,
-              "open": 9
+              "open": 9,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -1314,6 +1391,7 @@
         },
         "games3to5": {
           "games": 4,
+          "wins": 0,
           "series": 4,
           "bansByTeam": [
             {
@@ -1343,12 +1421,14 @@
             {
               "id": "Viktor",
               "count": 2,
-              "open": 3
+              "open": 3,
+              "wins": 0
             },
             {
               "id": "Jhin",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -1363,6 +1443,7 @@
       "stages": {
         "all": {
           "games": 48,
+          "wins": 22,
           "series": 17,
           "bansByTeam": [
             {
@@ -1452,42 +1533,50 @@
             {
               "id": "Pantheon",
               "count": 9,
-              "open": 32
+              "open": 32,
+              "wins": 3
             },
             {
               "id": "Jayce",
               "count": 9,
-              "open": 43
+              "open": 43,
+              "wins": 4
             },
             {
               "id": "Ryze",
               "count": 8,
-              "open": 31
+              "open": 31,
+              "wins": 2
             },
             {
               "id": "Rumble",
               "count": 8,
-              "open": 32
+              "open": 32,
+              "wins": 4
             },
             {
               "id": "Nami",
               "count": 8,
-              "open": 36
+              "open": 36,
+              "wins": 2
             },
             {
               "id": "Bard",
               "count": 8,
-              "open": 42
+              "open": 42,
+              "wins": 3
             },
             {
               "id": "MonkeyKing",
               "count": 7,
-              "open": 35
+              "open": 35,
+              "wins": 3
             },
             {
               "id": "Kaisa",
               "count": 7,
-              "open": 37
+              "open": 37,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -1513,6 +1602,7 @@
         },
         "game1": {
           "games": 17,
+          "wins": 6,
           "series": 17,
           "bansByTeam": [
             {
@@ -1602,42 +1692,50 @@
             {
               "id": "Nami",
               "count": 6,
-              "open": 17
+              "open": 17,
+              "wins": 1
             },
             {
               "id": "Pantheon",
               "count": 6,
-              "open": 17
+              "open": 17,
+              "wins": 2
             },
             {
               "id": "Rumble",
               "count": 6,
-              "open": 17
+              "open": 17,
+              "wins": 3
             },
             {
               "id": "Akali",
               "count": 4,
-              "open": 17
+              "open": 17,
+              "wins": 3
             },
             {
               "id": "Azir",
               "count": 4,
-              "open": 17
+              "open": 17,
+              "wins": 1
             },
             {
               "id": "Corki",
               "count": 4,
-              "open": 17
+              "open": 17,
+              "wins": 0
             },
             {
               "id": "Ryze",
               "count": 4,
-              "open": 17
+              "open": 17,
+              "wins": 1
             },
             {
               "id": "Lucian",
               "count": 3,
-              "open": 17
+              "open": 17,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -1658,6 +1756,7 @@
         },
         "game2": {
           "games": 17,
+          "wins": 8,
           "series": 17,
           "bansByTeam": [
             {
@@ -1747,42 +1846,50 @@
             {
               "id": "Jayce",
               "count": 5,
-              "open": 15
+              "open": 15,
+              "wins": 2
             },
             {
               "id": "Kaisa",
               "count": 5,
-              "open": 15
+              "open": 15,
+              "wins": 1
             },
             {
               "id": "Bard",
               "count": 5,
-              "open": 16
+              "open": 16,
+              "wins": 2
             },
             {
               "id": "Ryze",
               "count": 4,
-              "open": 12
+              "open": 12,
+              "wins": 1
             },
             {
               "id": "MonkeyKing",
               "count": 4,
-              "open": 14
+              "open": 14,
+              "wins": 2
             },
             {
               "id": "Pantheon",
               "count": 3,
-              "open": 11
+              "open": 11,
+              "wins": 1
             },
             {
               "id": "Taliyah",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 2
             },
             {
               "id": "Ambessa",
               "count": 3,
-              "open": 14
+              "open": 14,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -1798,6 +1905,7 @@
         },
         "games3to5": {
           "games": 14,
+          "wins": 8,
           "series": 11,
           "bansByTeam": [
             {
@@ -1887,42 +1995,50 @@
             {
               "id": "Bard",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 1
             },
             {
               "id": "Nautilus",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 2
             },
             {
               "id": "KSante",
               "count": 3,
-              "open": 11
+              "open": 11,
+              "wins": 2
             },
             {
               "id": "Yone",
               "count": 3,
-              "open": 12
+              "open": 12,
+              "wins": 2
             },
             {
               "id": "Rumble",
               "count": 2,
-              "open": 6
+              "open": 6,
+              "wins": 1
             },
             {
               "id": "Yunara",
               "count": 2,
-              "open": 6
+              "open": 6,
+              "wins": 2
             },
             {
               "id": "Lucian",
               "count": 2,
-              "open": 7
+              "open": 7,
+              "wins": 1
             },
             {
               "id": "Nami",
               "count": 2,
-              "open": 9
+              "open": 9,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -1937,6 +2053,7 @@
       "stages": {
         "all": {
           "games": 47,
+          "wins": 22,
           "series": 16,
           "bansByTeam": [
             {
@@ -2026,42 +2143,50 @@
             {
               "id": "Rumble",
               "count": 9,
-              "open": 27
+              "open": 27,
+              "wins": 3
             },
             {
               "id": "Ezreal",
               "count": 9,
-              "open": 30
+              "open": 30,
+              "wins": 6
             },
             {
               "id": "Sion",
               "count": 9,
-              "open": 30
+              "open": 30,
+              "wins": 2
             },
             {
               "id": "Jayce",
               "count": 7,
-              "open": 35
+              "open": 35,
+              "wins": 5
             },
             {
               "id": "Jhin",
               "count": 7,
-              "open": 35
+              "open": 35,
+              "wins": 2
             },
             {
               "id": "Karma",
               "count": 7,
-              "open": 35
+              "open": 35,
+              "wins": 5
             },
             {
               "id": "Ambessa",
               "count": 7,
-              "open": 36
+              "open": 36,
+              "wins": 5
             },
             {
               "id": "KSante",
               "count": 6,
-              "open": 31
+              "open": 31,
+              "wins": 4
             }
           ],
           "firstPick": {
@@ -2107,6 +2232,7 @@
         },
         "game1": {
           "games": 16,
+          "wins": 8,
           "series": 16,
           "bansByTeam": [
             {
@@ -2196,42 +2322,50 @@
             {
               "id": "Ambessa",
               "count": 4,
-              "open": 16
+              "open": 16,
+              "wins": 3
             },
             {
               "id": "Ezreal",
               "count": 4,
-              "open": 16
+              "open": 16,
+              "wins": 3
             },
             {
               "id": "Karma",
               "count": 4,
-              "open": 16
+              "open": 16,
+              "wins": 3
             },
             {
               "id": "Orianna",
               "count": 4,
-              "open": 16
+              "open": 16,
+              "wins": 3
             },
             {
               "id": "Rumble",
               "count": 4,
-              "open": 16
+              "open": 16,
+              "wins": 2
             },
             {
               "id": "Annie",
               "count": 3,
-              "open": 16
+              "open": 16,
+              "wins": 2
             },
             {
               "id": "Jhin",
               "count": 3,
-              "open": 16
+              "open": 16,
+              "wins": 2
             },
             {
               "id": "KSante",
               "count": 3,
-              "open": 16
+              "open": 16,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -2247,6 +2381,7 @@
         },
         "game2": {
           "games": 16,
+          "wins": 8,
           "series": 16,
           "bansByTeam": [
             {
@@ -2336,42 +2471,50 @@
             {
               "id": "Sion",
               "count": 5,
-              "open": 11
+              "open": 11,
+              "wins": 2
             },
             {
               "id": "Bard",
               "count": 4,
-              "open": 13
+              "open": 13,
+              "wins": 2
             },
             {
               "id": "Jayce",
               "count": 4,
-              "open": 13
+              "open": 13,
+              "wins": 3
             },
             {
               "id": "Ezreal",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 2
             },
             {
               "id": "JarvanIV",
               "count": 3,
-              "open": 14
+              "open": 14,
+              "wins": 0
             },
             {
               "id": "Shen",
               "count": 3,
-              "open": 15
+              "open": 15,
+              "wins": 2
             },
             {
               "id": "Corki",
               "count": 2,
-              "open": 10
+              "open": 10,
+              "wins": 1
             },
             {
               "id": "Ambessa",
               "count": 2,
-              "open": 11
+              "open": 11,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -2392,6 +2535,7 @@
         },
         "games3to5": {
           "games": 15,
+          "wins": 6,
           "series": 12,
           "bansByTeam": [
             {
@@ -2481,42 +2625,50 @@
             {
               "id": "Rumble",
               "count": 4,
-              "open": 4
+              "open": 4,
+              "wins": 1
             },
             {
               "id": "Lulu",
               "count": 4,
-              "open": 9
+              "open": 9,
+              "wins": 3
             },
             {
               "id": "Jhin",
               "count": 3,
-              "open": 8
+              "open": 8,
+              "wins": 0
             },
             {
               "id": "Neeko",
               "count": 3,
-              "open": 8
+              "open": 8,
+              "wins": 1
             },
             {
               "id": "Aurora",
               "count": 3,
-              "open": 10
+              "open": 10,
+              "wins": 2
             },
             {
               "id": "XinZhao",
               "count": 3,
-              "open": 10
+              "open": 10,
+              "wins": 0
             },
             {
               "id": "Sion",
               "count": 2,
-              "open": 3
+              "open": 3,
+              "wins": 0
             },
             {
               "id": "KSante",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -2537,6 +2689,7 @@
       "stages": {
         "all": {
           "games": 6,
+          "wins": 0,
           "series": 2,
           "bansByTeam": [
             {
@@ -2606,22 +2759,26 @@
             {
               "id": "Qiyana",
               "count": 2,
-              "open": 2
+              "open": 2,
+              "wins": 0
             },
             {
               "id": "Ashe",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 0
             },
             {
               "id": "JarvanIV",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 0
             },
             {
               "id": "Seraphine",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -2642,6 +2799,7 @@
         },
         "game1": {
           "games": 2,
+          "wins": 0,
           "series": 2,
           "bansByTeam": [
             {
@@ -2676,7 +2834,8 @@
             {
               "id": "Qiyana",
               "count": 2,
-              "open": 2
+              "open": 2,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -2692,6 +2851,7 @@
         },
         "game2": {
           "games": 2,
+          "wins": 0,
           "series": 2,
           "bansByTeam": [
             {
@@ -2721,17 +2881,20 @@
             {
               "id": "Ashe",
               "count": 2,
-              "open": 2
+              "open": 2,
+              "wins": 0
             },
             {
               "id": "JarvanIV",
               "count": 2,
-              "open": 2
+              "open": 2,
+              "wins": 0
             },
             {
               "id": "Seraphine",
               "count": 2,
-              "open": 2
+              "open": 2,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -2747,6 +2910,7 @@
         },
         "games3to5": {
           "games": 2,
+          "wins": 0,
           "series": 2,
           "bansByTeam": [
             {
@@ -2775,6 +2939,7 @@
       "stages": {
         "all": {
           "games": 61,
+          "wins": 42,
           "series": 20,
           "bansByTeam": [
             {
@@ -2864,42 +3029,50 @@
             {
               "id": "Yunara",
               "count": 11,
-              "open": 45
+              "open": 45,
+              "wins": 7
             },
             {
               "id": "Lulu",
               "count": 11,
-              "open": 47
+              "open": 47,
+              "wins": 7
             },
             {
               "id": "Rumble",
               "count": 10,
-              "open": 38
+              "open": 38,
+              "wins": 8
             },
             {
               "id": "XinZhao",
               "count": 9,
-              "open": 35
+              "open": 35,
+              "wins": 6
             },
             {
               "id": "Ryze",
               "count": 9,
-              "open": 43
+              "open": 43,
+              "wins": 7
             },
             {
               "id": "MonkeyKing",
               "count": 8,
-              "open": 43
+              "open": 43,
+              "wins": 5
             },
             {
               "id": "Sion",
               "count": 7,
-              "open": 45
+              "open": 45,
+              "wins": 4
             },
             {
               "id": "Nocturne",
               "count": 7,
-              "open": 46
+              "open": 46,
+              "wins": 4
             }
           ],
           "firstPick": {
@@ -2940,6 +3113,7 @@
         },
         "game1": {
           "games": 20,
+          "wins": 12,
           "series": 20,
           "bansByTeam": [
             {
@@ -3029,42 +3203,50 @@
             {
               "id": "Azir",
               "count": 6,
-              "open": 20
+              "open": 20,
+              "wins": 4
             },
             {
               "id": "XinZhao",
               "count": 6,
-              "open": 20
+              "open": 20,
+              "wins": 4
             },
             {
               "id": "Ezreal",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 3
             },
             {
               "id": "Karma",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 2
             },
             {
               "id": "Nocturne",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 2
             },
             {
               "id": "Lucian",
               "count": 4,
-              "open": 20
+              "open": 20,
+              "wins": 2
             },
             {
               "id": "Milio",
               "count": 4,
-              "open": 20
+              "open": 20,
+              "wins": 2
             },
             {
               "id": "MonkeyKing",
               "count": 4,
-              "open": 20
+              "open": 20,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -3080,6 +3262,7 @@
         },
         "game2": {
           "games": 20,
+          "wins": 16,
           "series": 20,
           "bansByTeam": [
             {
@@ -3169,42 +3352,50 @@
             {
               "id": "Rumble",
               "count": 6,
-              "open": 13
+              "open": 13,
+              "wins": 5
             },
             {
               "id": "Lulu",
               "count": 5,
-              "open": 16
+              "open": 16,
+              "wins": 4
             },
             {
               "id": "Nautilus",
               "count": 5,
-              "open": 16
+              "open": 16,
+              "wins": 4
             },
             {
               "id": "Ryze",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 3
             },
             {
               "id": "Yunara",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 3
             },
             {
               "id": "Vi",
               "count": 4,
-              "open": 17
+              "open": 17,
+              "wins": 2
             },
             {
               "id": "Yone",
               "count": 4,
-              "open": 18
+              "open": 18,
+              "wins": 4
             },
             {
               "id": "Ahri",
               "count": 4,
-              "open": 20
+              "open": 20,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -3225,6 +3416,7 @@
         },
         "games3to5": {
           "games": 21,
+          "wins": 14,
           "series": 14,
           "bansByTeam": [
             {
@@ -3314,42 +3506,50 @@
             {
               "id": "Sylas",
               "count": 4,
-              "open": 16
+              "open": 16,
+              "wins": 4
             },
             {
               "id": "XinZhao",
               "count": 3,
-              "open": 6
+              "open": 6,
+              "wins": 2
             },
             {
               "id": "MonkeyKing",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 2
             },
             {
               "id": "Yunara",
               "count": 3,
-              "open": 10
+              "open": 10,
+              "wins": 2
             },
             {
               "id": "Lulu",
               "count": 3,
-              "open": 11
+              "open": 11,
+              "wins": 2
             },
             {
               "id": "Sion",
               "count": 3,
-              "open": 12
+              "open": 12,
+              "wins": 2
             },
             {
               "id": "Jayce",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 1
             },
             {
               "id": "Seraphine",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -3370,6 +3570,7 @@
       "stages": {
         "all": {
           "games": 14,
+          "wins": 9,
           "series": 4,
           "bansByTeam": [
             {
@@ -3459,42 +3660,50 @@
             {
               "id": "Ezreal",
               "count": 4,
-              "open": 4
+              "open": 4,
+              "wins": 3
             },
             {
               "id": "Ryze",
               "count": 3,
-              "open": 5
+              "open": 5,
+              "wins": 2
             },
             {
               "id": "MonkeyKing",
               "count": 3,
-              "open": 6
+              "open": 6,
+              "wins": 3
             },
             {
               "id": "Karma",
               "count": 3,
-              "open": 7
+              "open": 7,
+              "wins": 3
             },
             {
               "id": "Gnar",
               "count": 3,
-              "open": 8
+              "open": 8,
+              "wins": 2
             },
             {
               "id": "Ambessa",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 2
             },
             {
               "id": "Caitlyn",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 2
             },
             {
               "id": "LeeSin",
               "count": 3,
-              "open": 10
+              "open": 10,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -3510,6 +3719,7 @@
         },
         "game1": {
           "games": 4,
+          "wins": 3,
           "series": 4,
           "bansByTeam": [
             {
@@ -3559,17 +3769,20 @@
             {
               "id": "Ezreal",
               "count": 4,
-              "open": 4
+              "open": 4,
+              "wins": 3
             },
             {
               "id": "Ryze",
               "count": 3,
-              "open": 4
+              "open": 4,
+              "wins": 2
             },
             {
               "id": "Karma",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -3579,6 +3792,7 @@
         },
         "game2": {
           "games": 4,
+          "wins": 2,
           "series": 4,
           "bansByTeam": [
             {
@@ -3623,22 +3837,26 @@
             {
               "id": "MonkeyKing",
               "count": 2,
-              "open": 2
+              "open": 2,
+              "wins": 2
             },
             {
               "id": "Caitlyn",
               "count": 2,
-              "open": 3
+              "open": 3,
+              "wins": 1
             },
             {
               "id": "Ambessa",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 1
             },
             {
               "id": "Viktor",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -3648,6 +3866,7 @@
         },
         "games3to5": {
           "games": 6,
+          "wins": 4,
           "series": 4,
           "bansByTeam": [
             {
@@ -3707,32 +3926,38 @@
             {
               "id": "LeeSin",
               "count": 2,
-              "open": 2
+              "open": 2,
+              "wins": 0
             },
             {
               "id": "Orianna",
               "count": 2,
-              "open": 3
+              "open": 3,
+              "wins": 0
             },
             {
               "id": "Ashe",
               "count": 2,
-              "open": 5
+              "open": 5,
+              "wins": 1
             },
             {
               "id": "Seraphine",
               "count": 2,
-              "open": 5
+              "open": 5,
+              "wins": 1
             },
             {
               "id": "Kalista",
               "count": 2,
-              "open": 6
+              "open": 6,
+              "wins": 1
             },
             {
               "id": "Renata",
               "count": 2,
-              "open": 6
+              "open": 6,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -3747,6 +3972,7 @@
       "stages": {
         "all": {
           "games": 43,
+          "wins": 18,
           "series": 15,
           "bansByTeam": [
             {
@@ -3836,42 +4062,50 @@
             {
               "id": "Renekton",
               "count": 8,
-              "open": 29
+              "open": 29,
+              "wins": 2
             },
             {
               "id": "JarvanIV",
               "count": 8,
-              "open": 30
+              "open": 30,
+              "wins": 2
             },
             {
               "id": "Vi",
               "count": 8,
-              "open": 38
+              "open": 38,
+              "wins": 3
             },
             {
               "id": "Bard",
               "count": 7,
-              "open": 32
+              "open": 32,
+              "wins": 4
             },
             {
               "id": "Sion",
               "count": 7,
-              "open": 36
+              "open": 36,
+              "wins": 3
             },
             {
               "id": "Ryze",
               "count": 6,
-              "open": 23
+              "open": 23,
+              "wins": 3
             },
             {
               "id": "Orianna",
               "count": 6,
-              "open": 29
+              "open": 29,
+              "wins": 2
             },
             {
               "id": "Ashe",
               "count": 6,
-              "open": 32
+              "open": 32,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -3912,6 +4146,7 @@
         },
         "game1": {
           "games": 15,
+          "wins": 6,
           "series": 15,
           "bansByTeam": [
             {
@@ -4001,42 +4236,50 @@
             {
               "id": "Bard",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 2
             },
             {
               "id": "Caitlyn",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 3
             },
             {
               "id": "JarvanIV",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 1
             },
             {
               "id": "Orianna",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 2
             },
             {
               "id": "Ryze",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 1
             },
             {
               "id": "Corki",
               "count": 3,
-              "open": 15
+              "open": 15,
+              "wins": 1
             },
             {
               "id": "Jhin",
               "count": 3,
-              "open": 15
+              "open": 15,
+              "wins": 0
             },
             {
               "id": "KSante",
               "count": 3,
-              "open": 15
+              "open": 15,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -4052,6 +4295,7 @@
         },
         "game2": {
           "games": 15,
+          "wins": 7,
           "series": 15,
           "bansByTeam": [
             {
@@ -4141,42 +4385,50 @@
             {
               "id": "Ashe",
               "count": 5,
-              "open": 13
+              "open": 13,
+              "wins": 2
             },
             {
               "id": "Seraphine",
               "count": 5,
-              "open": 13
+              "open": 13,
+              "wins": 2
             },
             {
               "id": "Renekton",
               "count": 3,
-              "open": 11
+              "open": 11,
+              "wins": 1
             },
             {
               "id": "Sion",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 2
             },
             {
               "id": "Vi",
               "count": 3,
-              "open": 14
+              "open": 14,
+              "wins": 1
             },
             {
               "id": "Ryze",
               "count": 2,
-              "open": 6
+              "open": 6,
+              "wins": 2
             },
             {
               "id": "Bard",
               "count": 2,
-              "open": 10
+              "open": 10,
+              "wins": 2
             },
             {
               "id": "Orianna",
               "count": 2,
-              "open": 10
+              "open": 10,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -4197,6 +4449,7 @@
         },
         "games3to5": {
           "games": 13,
+          "wins": 5,
           "series": 10,
           "bansByTeam": [
             {
@@ -4286,42 +4539,50 @@
             {
               "id": "Vi",
               "count": 5,
-              "open": 9
+              "open": 9,
+              "wins": 2
             },
             {
               "id": "Rell",
               "count": 4,
-              "open": 10
+              "open": 10,
+              "wins": 1
             },
             {
               "id": "Viktor",
               "count": 4,
-              "open": 10
+              "open": 10,
+              "wins": 0
             },
             {
               "id": "Rakan",
               "count": 4,
-              "open": 11
+              "open": 11,
+              "wins": 2
             },
             {
               "id": "Galio",
               "count": 4,
-              "open": 12
+              "open": 12,
+              "wins": 2
             },
             {
               "id": "JarvanIV",
               "count": 3,
-              "open": 5
+              "open": 5,
+              "wins": 0
             },
             {
               "id": "Kaisa",
               "count": 3,
-              "open": 8
+              "open": 8,
+              "wins": 1
             },
             {
               "id": "Renekton",
               "count": 2,
-              "open": 3
+              "open": 3,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -4347,6 +4608,7 @@
       "stages": {
         "all": {
           "games": 30,
+          "wins": 6,
           "series": 13,
           "bansByTeam": [
             {
@@ -4436,42 +4698,50 @@
             {
               "id": "Neeko",
               "count": 7,
-              "open": 26
+              "open": 26,
+              "wins": 2
             },
             {
               "id": "Ezreal",
               "count": 6,
-              "open": 23
+              "open": 23,
+              "wins": 1
             },
             {
               "id": "Rumble",
               "count": 6,
-              "open": 23
+              "open": 23,
+              "wins": 2
             },
             {
               "id": "Corki",
               "count": 6,
-              "open": 25
+              "open": 25,
+              "wins": 2
             },
             {
               "id": "Nami",
               "count": 6,
-              "open": 25
+              "open": 25,
+              "wins": 2
             },
             {
               "id": "Ryze",
               "count": 6,
-              "open": 25
+              "open": 25,
+              "wins": 1
             },
             {
               "id": "Vi",
               "count": 5,
-              "open": 22
+              "open": 22,
+              "wins": 1
             },
             {
               "id": "Annie",
               "count": 4,
-              "open": 23
+              "open": 23,
+              "wins": 2
             }
           ],
           "firstPick": {
@@ -4497,6 +4767,7 @@
         },
         "game1": {
           "games": 13,
+          "wins": 2,
           "series": 13,
           "bansByTeam": [
             {
@@ -4586,42 +4857,50 @@
             {
               "id": "Annie",
               "count": 4,
-              "open": 13
+              "open": 13,
+              "wins": 2
             },
             {
               "id": "Rumble",
               "count": 4,
-              "open": 13
+              "open": 13,
+              "wins": 1
             },
             {
               "id": "Vi",
               "count": 4,
-              "open": 13
+              "open": 13,
+              "wins": 0
             },
             {
               "id": "Corki",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 1
             },
             {
               "id": "Ezreal",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 0
             },
             {
               "id": "Lucian",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 1
             },
             {
               "id": "Milio",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 1
             },
             {
               "id": "Nami",
               "count": 3,
-              "open": 13
+              "open": 13,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -4637,6 +4916,7 @@
         },
         "game2": {
           "games": 13,
+          "wins": 4,
           "series": 13,
           "bansByTeam": [
             {
@@ -4726,42 +5006,50 @@
             {
               "id": "Neeko",
               "count": 5,
-              "open": 11
+              "open": 11,
+              "wins": 2
             },
             {
               "id": "KSante",
               "count": 4,
-              "open": 9
+              "open": 9,
+              "wins": 1
             },
             {
               "id": "Ryze",
               "count": 4,
-              "open": 10
+              "open": 10,
+              "wins": 1
             },
             {
               "id": "Corki",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 1
             },
             {
               "id": "Ezreal",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 1
             },
             {
               "id": "Nami",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 1
             },
             {
               "id": "Caitlyn",
               "count": 3,
-              "open": 12
+              "open": 12,
+              "wins": 1
             },
             {
               "id": "Rumble",
               "count": 2,
-              "open": 8
+              "open": 8,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -4771,6 +5059,7 @@
         },
         "games3to5": {
           "games": 4,
+          "wins": 0,
           "series": 4,
           "bansByTeam": [
             {
@@ -4815,12 +5104,14 @@
             {
               "id": "Sion",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 0
             },
             {
               "id": "XinZhao",
               "count": 2,
-              "open": 4
+              "open": 4,
+              "wins": 0
             }
           ],
           "firstPick": {
@@ -4835,6 +5126,7 @@
       "stages": {
         "all": {
           "games": 57,
+          "wins": 35,
           "series": 20,
           "bansByTeam": [
             {
@@ -4924,42 +5216,50 @@
             {
               "id": "Ryze",
               "count": 10,
-              "open": 36
+              "open": 36,
+              "wins": 9
             },
             {
               "id": "Rakan",
               "count": 10,
-              "open": 43
+              "open": 43,
+              "wins": 7
             },
             {
               "id": "JarvanIV",
               "count": 9,
-              "open": 42
+              "open": 42,
+              "wins": 5
             },
             {
               "id": "Renekton",
               "count": 9,
-              "open": 48
+              "open": 48,
+              "wins": 5
             },
             {
               "id": "Rumble",
               "count": 8,
-              "open": 33
+              "open": 33,
+              "wins": 5
             },
             {
               "id": "Orianna",
               "count": 8,
-              "open": 41
+              "open": 41,
+              "wins": 4
             },
             {
               "id": "Pantheon",
               "count": 8,
-              "open": 44
+              "open": 44,
+              "wins": 6
             },
             {
               "id": "Xayah",
               "count": 8,
-              "open": 47
+              "open": 47,
+              "wins": 6
             }
           ],
           "firstPick": {
@@ -5010,6 +5310,7 @@
         },
         "game1": {
           "games": 20,
+          "wins": 15,
           "series": 20,
           "bansByTeam": [
             {
@@ -5099,42 +5400,50 @@
             {
               "id": "Ashe",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 4
             },
             {
               "id": "Orianna",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 2
             },
             {
               "id": "Ryze",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 5
             },
             {
               "id": "Seraphine",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 4
             },
             {
               "id": "Sion",
               "count": 5,
-              "open": 20
+              "open": 20,
+              "wins": 3
             },
             {
               "id": "Neeko",
               "count": 4,
-              "open": 20
+              "open": 20,
+              "wins": 2
             },
             {
               "id": "Pantheon",
               "count": 4,
-              "open": 20
+              "open": 20,
+              "wins": 3
             },
             {
               "id": "Rakan",
               "count": 4,
-              "open": 20
+              "open": 20,
+              "wins": 3
             }
           ],
           "firstPick": {
@@ -5160,6 +5469,7 @@
         },
         "game2": {
           "games": 19,
+          "wins": 10,
           "series": 19,
           "bansByTeam": [
             {
@@ -5249,42 +5559,50 @@
             {
               "id": "Rumble",
               "count": 4,
-              "open": 10
+              "open": 10,
+              "wins": 3
             },
             {
               "id": "Ryze",
               "count": 4,
-              "open": 12
+              "open": 12,
+              "wins": 3
             },
             {
               "id": "Vi",
               "count": 4,
-              "open": 18
+              "open": 18,
+              "wins": 1
             },
             {
               "id": "Caitlyn",
               "count": 4,
-              "open": 19
+              "open": 19,
+              "wins": 3
             },
             {
               "id": "Corki",
               "count": 3,
-              "open": 14
+              "open": 14,
+              "wins": 2
             },
             {
               "id": "JarvanIV",
               "count": 3,
-              "open": 14
+              "open": 14,
+              "wins": 1
             },
             {
               "id": "XinZhao",
               "count": 3,
-              "open": 15
+              "open": 15,
+              "wins": 0
             },
             {
               "id": "Renekton",
               "count": 3,
-              "open": 16
+              "open": 16,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -5300,6 +5618,7 @@
         },
         "games3to5": {
           "games": 18,
+          "wins": 10,
           "series": 13,
           "bansByTeam": [
             {
@@ -5389,42 +5708,50 @@
             {
               "id": "Viktor",
               "count": 5,
-              "open": 16
+              "open": 16,
+              "wins": 2
             },
             {
               "id": "Rakan",
               "count": 4,
-              "open": 9
+              "open": 9,
+              "wins": 2
             },
             {
               "id": "Pantheon",
               "count": 4,
-              "open": 12
+              "open": 12,
+              "wins": 3
             },
             {
               "id": "Renekton",
               "count": 4,
-              "open": 12
+              "open": 12,
+              "wins": 3
             },
             {
               "id": "Naafiri",
               "count": 4,
-              "open": 15
+              "open": 15,
+              "wins": 4
             },
             {
               "id": "JarvanIV",
               "count": 3,
-              "open": 8
+              "open": 8,
+              "wins": 1
             },
             {
               "id": "Lucian",
               "count": 3,
-              "open": 9
+              "open": 9,
+              "wins": 2
             },
             {
               "id": "Xayah",
               "count": 3,
-              "open": 12
+              "open": 12,
+              "wins": 1
             }
           ],
           "firstPick": {
@@ -5450,6 +5777,7 @@
       "stages": {
         "all": {
           "games": 4,
+          "wins": 1,
           "series": 1,
           "bansByTeam": [
             {
@@ -5503,6 +5831,7 @@
         },
         "game1": {
           "games": 1,
+          "wins": 0,
           "series": 1,
           "bansByTeam": [],
           "bansAgainstTeam": [],
@@ -5514,6 +5843,7 @@
         },
         "game2": {
           "games": 1,
+          "wins": 1,
           "series": 1,
           "bansByTeam": [],
           "bansAgainstTeam": [],
@@ -5525,6 +5855,7 @@
         },
         "games3to5": {
           "games": 2,
+          "wins": 0,
           "series": 1,
           "bansByTeam": [
             {

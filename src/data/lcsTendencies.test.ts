@@ -23,6 +23,23 @@ describe('LCS tendencies data', () => {
     }
   })
 
+  it('counts wins once per game and never above the corresponding totals', () => {
+    const stageWins = { all: 0, game1: 0, game2: 0, games3to5: 0 }
+    for (const team of lcsTendencies.teams) {
+      for (const stageName of Object.keys(stageWins) as (keyof typeof stageWins)[]) {
+        const stage = team.stages[stageName]
+        expect(stage.wins).toBeLessThanOrEqual(stage.games)
+        stageWins[stageName] += stage.wins
+        for (const champion of stage.picksByTeam) {
+          expect(champion.wins).toBeLessThanOrEqual(champion.count)
+          expect(champion.wins).toBeLessThanOrEqual(stage.wins)
+        }
+      }
+    }
+    expect(stageWins.all).toBe(lcsTendencies.games)
+    expect(stageWins.game1 + stageWins.game2 + stageWins.games3to5).toBe(lcsTendencies.games)
+  })
+
   it('keeps champion counts within their open-game denominators', () => {
     for (const team of lcsTendencies.teams) {
       for (const stage of Object.values(team.stages)) {

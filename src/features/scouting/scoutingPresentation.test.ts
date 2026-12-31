@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createSeries, placeChampion } from '../../rules'
 import type {
-  ChampionTendency,
+  ChampionPickTendency,
   LcsStage,
   LcsStageTendencies,
   LcsTeamTendencies,
@@ -13,11 +13,12 @@ import {
   whatThisMeansForUs,
 } from './scoutingPresentation'
 
-const tendency = (id: string, count: number, open: number): ChampionTendency => ({ id, count, open })
+const tendency = (id: string, count: number, open: number): ChampionPickTendency => ({ id, count, open, wins: 0 })
 
 function stage(overrides: Partial<LcsStageTendencies> = {}): LcsStageTendencies {
   return {
     games: 0,
+    wins: 0,
     series: 0,
     bansByTeam: [],
     bansAgainstTeam: [],
