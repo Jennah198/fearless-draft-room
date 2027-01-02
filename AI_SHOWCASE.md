@@ -251,7 +251,7 @@ For each task: what was asked, what Junie did, and what the review found.
 
 ### 19. Cloud9's own numbers, and who won
 
-- **Asked for:** who won each game, and what Cloud9's current lineup plays, counted from the
+- **Asked for:** who won each game, and what Cloud9's 2026 lineup played, counted from the
   same match data (task 19 in `docs/junie-tasks.md`).
 - **Junie built:** both, with 7 new Python tests and 2 new checks on the result. The match
   data has no roles, so the script knows which player has which role. Only the roles are
