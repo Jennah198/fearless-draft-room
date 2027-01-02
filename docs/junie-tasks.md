@@ -643,7 +643,7 @@ the page as if you were on stage with 30 seconds left.
 > Read AGENTS.md. Show the numbers from task 16, and connect them to our own pools and
 > plans. Don't add a dependency. Skip the plan.
 >
-> **1. First, one fix in `scripts/scout.py`.** A file can hold two recordings: match 2885343
+> **1. First, one fix in `scripts/scout.py`.** A file can hold two recordings: one match
 > has a real one and then a broken fragment. A new recording starts with a
 > `grid-started-feed` event. Keep the last full state of each recording, and use the last
 > one that is `valid` and has a finished game. Add a test, and run `npm run scout` again. It
